@@ -592,7 +592,6 @@ body{overflow-x:hidden}
         </div>
         <div class="cal-tools">
           <button class="ghost-btn" id="icsBtn">导出 .ics 到系统日历</button>
-          <button class="ghost-btn" id="calPassBtn">授权设置</button>
         </div>
         <div class="cal-week"><span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span></div>
         <div class="cal-grid" id="calGrid"></div>
@@ -606,11 +605,6 @@ body{overflow-x:hidden}
           <div class="cal-ed-actions">
             <button class="btn-main" id="calSave">保存备注</button>
             <button class="ghost-btn" id="calDel">清除</button>
-            <button class="ghost-btn" id="calAuthBtn">输入授权码</button>
-          </div>
-          <div class="cal-auth-row" id="calAuthRow" style="display:none">
-            <input id="calAuthInput" placeholder="授权码" maxlength="24" autocomplete="off">
-            <button class="ghost-btn" id="calAuthOk">授权</button>
           </div>
         </div>
         <p class="cal-foot">红色小点＝马来西亚公共／州属假期，绿色小点＝你的备注。伊斯兰节日依月相观测可能前后一日，以 JAKIM 官方公告为准。</p>
@@ -883,8 +877,8 @@ body{overflow-x:hidden}
     <label class="auth-field" id="auPw2Wrap" style="display:none"><span>确认密码</span><input id="auPw2" type="password" maxlength="32" autocomplete="new-password" placeholder="再输一次"></label>
     <p class="auth-err" id="auErr"></p>
     <button class="btn-main auth-submit" id="auSubmit">登录</button>
-    <button class="guest-btn" id="guestBtn">先逛逛 · 只读浏览模式</button>
-    <p class="auth-note">账号走 <b>Supabase 云端登录</b>：只用 ID 和密码，不收邮箱、手机号等个人信息；ID 全局唯一，任务和画板自动云同步，手机电脑打开同一份。本机旧记录首次登录会自动合并。</p>
+    <button class="guest-btn" id="guestBtn">先逛逛 · 本机访客模式</button>
+    <p class="auth-note">登录账号走 <b>Supabase 云端同步</b>：只用 ID 和密码，不收邮箱、手机号等个人信息；任务、笔记、日历备注手机电脑同一份。不点登录的访客，内容只保存在本机浏览器，不上传、互相不可见。</p>
   </div>
 </div>
 
@@ -1834,12 +1828,7 @@ var calView = new Date(); calView.setDate(1);
 var calSel = dkey();
 var calAuthMode = 'view';
 
-function calCanEdit() {
-  if (SB_SESS) return true;
-  var pass = (state.cal && state.cal.pass) || '';
-  if (!pass) return false;
-  try { return localStorage.getItem(CAL_AUTH_KEY) === pass; } catch (e) { return false; }
-}
+function calCanEdit() { return true; }
 function calHolidayMap(y, m) {
   var map = {};
   var prefix = y + '-' + String(m + 1).padStart(2, '0');
@@ -1909,30 +1898,18 @@ function renderCalEditor() {
   document.getElementById('calEdDate').textContent = calSel + ' · 周' + WEEK_CN2[d.getDay()];
   var ta = document.getElementById('calNote');
   ta.value = notes[calSel] || '';
-  var can = calCanEdit();
-  var lock = document.getElementById('calEdLock');
-  ta.disabled = !can;
-  document.getElementById('calSave').disabled = !can;
+  ta.disabled = false;
+  document.getElementById('calSave').disabled = false;
   document.getElementById('calDel').disabled = !notes[calSel];
-  var authBtn = document.getElementById('calAuthBtn');
-  if (can) {
-    lock.textContent = '';
-    authBtn.style.display = 'none';
-    document.getElementById('calAuthRow').style.display = 'none';
-  } else {
-    lock.textContent = (state.cal && state.cal.pass) ? '浏览模式 · 点「输入授权码」解锁写备注' : '浏览模式 · 登录站长账号或向站长索取授权码后可写备注';
-    authBtn.style.display = (state.cal && state.cal.pass) ? '' : 'none';
-  }
-  var passBtn = document.getElementById('calPassBtn');
-  passBtn.style.opacity = SB_SESS ? '1' : '.45';
-  passBtn.title = SB_SESS ? '为访客设置编辑授权码' : '仅登录站长账号可设置';
+  document.getElementById('calEdLock').textContent = SB_SESS
+    ? '已登录 · 备注随账号云端同步'
+    : '访客模式 · 备注只保存在本机浏览器，不上传、他人不可见';
 }
 function calShift(delta) {
   calView.setMonth(calView.getMonth() + delta);
   renderCal();
 }
 function calSaveNote() {
-  if (!calCanEdit()) { showToast('没有编辑权限', '登录站长账号，或输入授权码后才能写日历备注。'); return; }
   var v = document.getElementById('calNote').value.trim();
   state.cal.notes = state.cal.notes || {};
   if (v) state.cal.notes[calSel] = v; else delete state.cal.notes[calSel];
@@ -1941,7 +1918,6 @@ function calSaveNote() {
   showToast('备注已保存', calSel + ' 的备注已记入，并随云端同步。');
 }
 function calClearNote() {
-  if (!calCanEdit()) return;
   if (!((state.cal.notes || {})[calSel] || '').trim()) return;
   delete state.cal.notes[calSel];
   saveState();
@@ -2005,53 +1981,11 @@ document.getElementById('calGrid').addEventListener('click', function (e) {
 document.getElementById('calSave').addEventListener('click', calSaveNote);
 document.getElementById('calDel').addEventListener('click', calClearNote);
 document.getElementById('icsBtn').addEventListener('click', downloadICS);
-document.getElementById('calAuthBtn').addEventListener('click', function () {
-  calAuthMode = 'unlock';
-  var row = document.getElementById('calAuthRow');
-  row.style.display = 'flex';
-  var inp = document.getElementById('calAuthInput');
-  inp.placeholder = '输入站长给的授权码';
-  document.getElementById('calAuthOk').textContent = '授权';
-  inp.focus();
-});
-document.getElementById('calPassBtn').addEventListener('click', function () {
-  if (!SB_SESS) { showToast('仅站长可设置', '登录你的账号后才能设置访客授权码。'); return; }
-  calAuthMode = 'setup';
-  var row = document.getElementById('calAuthRow');
-  row.style.display = 'flex';
-  var inp = document.getElementById('calAuthInput');
-  inp.placeholder = '新授权码（留空＝关闭访客写权限）';
-  inp.value = state.cal.pass || '';
-  document.getElementById('calAuthOk').textContent = '保存';
-  inp.focus();
-});
-document.getElementById('calAuthOk').addEventListener('click', function () {
-  var inp = document.getElementById('calAuthInput');
-  var code = (inp.value || '').trim();
-  if (calAuthMode === 'setup') {
-    state.cal.pass = code;
-    saveState();
-    try { if (!code) localStorage.removeItem(CAL_AUTH_KEY); } catch (e) {}
-    document.getElementById('calAuthRow').style.display = 'none';
-    renderCal();
-    showToast(code ? '授权码已设置' : '访客写权限已关闭', code ? '把这串码发给需要写备注的访客即可。' : '访客现在只能浏览日历。');
-  } else {
-    var pass = (state.cal && state.cal.pass) || '';
-    if (code && code === pass) {
-      try { localStorage.setItem(CAL_AUTH_KEY, pass); } catch (e) {}
-      document.getElementById('calAuthRow').style.display = 'none';
-      renderCal();
-      showToast('授权成功', '现在可以直接点日期写备注了。');
-    } else {
-      showToast('授权码不对', '向站长确认后再试一次。');
-    }
-  }
-});
 document.getElementById('guestBtn').addEventListener('click', function () {
   var g = document.getElementById('authGate');
   if (g) g.style.display = 'none';
   document.body.classList.remove('auth-lock');
-  showToast('浏览模式', '日历与内容可看；写备注需要登录或授权码。');
+  showToast('访客模式已进入', '日历与备注只保存在这台设备的浏览器里，不上传、其他访客看不到；登录账号可云端同步。');
 });
 
 /* ===== 提示与音效 ===== */
