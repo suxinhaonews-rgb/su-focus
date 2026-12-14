@@ -218,6 +218,8 @@ body.auth-lock{overflow:hidden}
 .rec-item.chat .rl-tag{background:#f4f0ee;color:#a2958f}
 .rec-item .rl-txt{flex:1;color:var(--ink);cursor:pointer}
 .rec-item.chat .rl-txt{color:#b0a49f}
+.rec-item .rl-del{flex:none;color:#c9bcb7;font-size:15px;line-height:1.5;padding:0 5px;border-radius:6px;cursor:pointer}
+.rec-item .rl-del:hover{color:var(--accent-deep);background:var(--accent-soft)}
 .rec-interim{font-size:12.5px;color:#c6b8b3;min-height:20px;padding-top:4px;line-height:1.7}
 .rec-stats{display:flex;flex-wrap:wrap;gap:16px;margin-top:8px;font-size:11px;letter-spacing:.08em;color:var(--mute)}
 .rec-stats b{color:var(--accent-deep);font-family:var(--serif);font-size:13px;margin-left:4px}
@@ -748,21 +750,22 @@ body{overflow-x:hidden}
             <button class="rec-close" id="recClose" aria-label="关闭">×</button>
           </div>
           <div class="rec-lines" id="recLines">
-            <p class="rec-ph" id="recPh">点下面的「开始录音」，说的话会实时变成文字，并自动分开「笔记」和「闲聊」。录完会自动整理成一份笔记草稿。</p>
+            <p class="rec-ph" id="recPh">点下面的「开始录音」，说的话会实时变成文字并全部纳入整理；写错的句子点右侧 × 删除，整段不要就点「清空语音」。</p>
           </div>
           <p class="rec-interim" id="recInterim"></p>
           <div class="rec-stats">
-            <span>笔记句<b id="recNoteN">0</b></span>
-            <span>闲聊句<b id="recChatN">0</b></span>
+            <span>语音句<b id="recNoteN">0</b></span>
+            <span style="display:none">闲聊句<b id="recChatN">0</b></span>
             <span>频道<b id="recCom">公告</b></span>
           </div>
           <div class="rec-actions">
             <button class="btn-main" id="recBtn">开始录音</button>
             <button class="ghost-btn" id="recOrganize">整理成笔记</button>
+            <button class="ghost-btn" id="recClearAll">清空语音</button>
             <button class="rec-paste-link" id="pasteToggle">粘贴现成文字</button>
           </div>
           <textarea class="rec-paste" id="recPaste" placeholder="把已有的转写文字粘进来，点「整理成笔记」，同样会自动分好笔记与闲聊。"></textarea>
-          <p class="rec-tip">识别用的是浏览器自带的听写功能（Chrome / Edge / Safari 可用，需要允许麦克风并且联网）。分类判断不准的句子，点它一下就能在「笔记」和「闲聊」之间切换。</p>
+          <p class="rec-tip">识别用浏览器自带的听写功能（Chrome / Edge / Safari 可用，需允许麦克风并联网）。所有句子都会进入笔记草稿，不再过滤闲聊；单句点 × 删除，整段重置用「清空语音」。</p>
         </div>
         <div class="editor" id="editor">
           <div class="ed-tabs" id="edTabs">
@@ -2073,36 +2076,40 @@ function setRecUI(on) {
 function renderRec() {
   var box = document.getElementById('recLines');
   var ph = document.getElementById('recPh');
+  box.querySelectorAll('.rec-item').forEach(function (n) { n.remove(); });
   if (!recItems.length) {
-    box.innerHTML = '';
-    box.appendChild(ph);
-    ph.style.display = 'block';
+    if (ph) ph.style.display = 'block';
   } else {
-    ph.style.display = 'none';
-    box.innerHTML = '';
+    if (ph) ph.style.display = 'none';
     recItems.forEach(function (it, idx) {
       var row = document.createElement('div');
-      row.className = 'rec-item' + (it.isNote ? '' : ' chat');
+      row.className = 'rec-item';
       row.dataset.idx = String(idx);
 
       var tag = document.createElement('span');
       tag.className = 'rl-tag';
-      tag.textContent = it.isNote ? '笔记' : '闲聊';
+      tag.textContent = '语音';
 
       var txt = document.createElement('span');
       txt.className = 'rl-txt';
       txt.textContent = it.text;
 
+      var del = document.createElement('button');
+      del.className = 'rl-del';
+      del.type = 'button';
+      del.textContent = '×';
+      del.title = '删除这句';
+
       row.appendChild(tag);
       row.appendChild(txt);
+      row.appendChild(del);
       box.appendChild(row);
     });
     box.scrollTop = box.scrollHeight;
   }
-  var nn = 0;
-  recItems.forEach(function (it) { if (it.isNote) nn++; });
-  document.getElementById('recNoteN').textContent = nn;
-  document.getElementById('recChatN').textContent = recItems.length - nn;
+  document.getElementById('recNoteN').textContent = recItems.length;
+  var cn = document.getElementById('recChatN');
+  if (cn) cn.textContent = '0';
 }
 function addRecItem(text) {
   var t = (text || '').trim();
@@ -2110,7 +2117,7 @@ function addRecItem(text) {
   for (var i = Math.max(0, recItems.length - 3); i < recItems.length; i++) {
     if (recItems[i].text === t) return;
   }
-  recItems.push({ text: t, isNote: classifyText(t) });
+  recItems.push({ text: t, isNote: true });
   renderRec();
 }
 function startRec() {
@@ -2196,7 +2203,7 @@ function organizeSpeech() {
   var paste = document.getElementById('recPaste').value.trim();
   var source = recItems.slice();
   if (paste) {
-    source = splitPaste(paste).map(function (t) { return { text: t, isNote: classifyText(t) }; });
+    source = splitPaste(paste).map(function (t) { return { text: t }; });
   }
   if (!source.length) {
     showToast('还没有内容', '先录一段，或把文字粘进来。');
@@ -2204,30 +2211,27 @@ function organizeSpeech() {
   }
   var seen = {};
   var lines = [];
-  var chatCount = 0;
   source.forEach(function (it) {
-    if (!it.isNote) { chatCount++; return; }
     var s = cleanText(it.text);
     if (!s || seen[s]) return;
     seen[s] = 1;
     lines.push('· ' + s);
   });
   if (!lines.length) {
-    showToast('这段全是闲聊', '没筛出可用的笔记要点，再录一次试试。');
+    showToast('没有可用文字', '再录一段，或检查粘贴内容。');
     return;
   }
   var d = new Date();
   var stamp = (d.getMonth() + 1) + '.' + String(d.getDate()).padStart(2, '0');
-  var body = '【录音整理 · ' + stamp + '】\n' + lines.join('\n');
-  if (chatCount) body += '\n\n（已自动过滤 ' + chatCount + ' 句闲聊）';
+  var body = '【语音整理 · ' + stamp + '】\n' + lines.join('\n');
 
   var c = comById(curCom);
   var cname = c ? c.cn : '笔记';
   openNoteEditor(null);
-  document.getElementById('noteTitle').value = cname + ' · 录音整理 ' + stamp;
+  document.getElementById('noteTitle').value = cname + ' · 语音整理 ' + stamp;
   document.getElementById('noteBody').value = body;
   document.getElementById('edHint').textContent = '保存到：' + cname;
-  showToast('已整理 ' + lines.length + ' 条要点', '过滤 ' + chatCount + ' 句闲聊，确认后点保存，会自动补上 EN / BM。');
+  showToast('已整理 ' + lines.length + ' 句语音', '所有句子都已纳入，确认后点保存，会自动补上 EN / BM。');
 }
 
 /* ===== 跨设备同步码 ===== */
@@ -3676,12 +3680,28 @@ document.querySelector('.rec-lang').addEventListener('click', function (e) {
   });
 });
 document.getElementById('recLines').addEventListener('click', function (e) {
+  var del = e.target.closest('.rl-del');
   var row = e.target.closest('.rec-item');
   if (!row) return;
   var idx = Number(row.dataset.idx);
   if (!recItems[idx]) return;
-  recItems[idx].isNote = !recItems[idx].isNote;
+  if (del) {
+    recItems.splice(idx, 1);
+    renderRec();
+  }
+});
+document.getElementById('recClearAll').addEventListener('click', function () {
+  if (recOn) stopRec(false);
+  var pasteEl = document.getElementById('recPaste');
+  if (!recItems.length && !pasteEl.value.trim()) {
+    showToast('已是空白', '当前没有可清空的语音内容。');
+    return;
+  }
+  if (!confirm('清空当前这段语音和粘贴文字？已整理保存进笔记的内容不受影响。')) return;
+  recItems = [];
+  pasteEl.value = '';
   renderRec();
+  showToast('已重置', '语音列表和粘贴框已清空。');
 });
 document.getElementById('saveNoteBtn').addEventListener('click', saveNote);
 document.getElementById('cancelNoteBtn').addEventListener('click', closeEditor);
