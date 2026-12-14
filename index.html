@@ -435,8 +435,10 @@ body.auth-lock{overflow:hidden}
 .bn-text:empty:before{content:'写点什么…';color:#c9bdb8}
 /* ---------- 画板图片对象：自由拖动 / 缩放 ---------- */
 .bd-imgs{position:absolute;inset:0;pointer-events:none}
-.bd-img{position:absolute;pointer-events:auto;user-select:none;-webkit-user-select:none;border-radius:8px;border:2px solid #fff;outline:1px solid #f0d6cf;box-shadow:0 12px 26px rgba(43,43,43,.16);touch-action:none;cursor:grab}
-.bd-img.sel{outline:2px solid var(--accent);box-shadow:0 14px 30px rgba(245,45,26,.22);cursor:grabbing}
+.bd-img{position:absolute;pointer-events:auto;user-select:none;-webkit-user-select:none;border-radius:8px;border:2px solid #fff;outline:1px solid #f0d6cf;box-shadow:0 12px 26px rgba(43,43,43,.16);touch-action:none;cursor:default}
+.bd-img.sel{outline:2px solid var(--accent);box-shadow:0 14px 30px rgba(245,45,26,.22)}
+#bdStage[data-toolcur="hand"] .bd-img{cursor:grab}
+#bdStage[data-toolcur="hand"] .bd-img.sel{cursor:grabbing}
 .bd-img img{display:block;width:100%;height:auto;border-radius:6px;pointer-events:none}
 .bi-del{position:absolute;top:-10px;right:-10px;width:21px;height:21px;border-radius:50%;background:var(--accent);color:#fff;border:0;font-size:12px;line-height:1;cursor:pointer;box-shadow:0 4px 10px rgba(245,45,26,.35);display:grid;place-items:center}
 .bi-del:hover{background:var(--accent-deep)}
@@ -739,7 +741,7 @@ body{overflow-x:hidden}
           <button id="bdFit" aria-label="适应窗口" title="适应窗口">⤢</button>
         </div>
       </div>
-      <p class="bd-tip">贴进来的图片可以自由拖动，拉右下角小圆点缩放，悬停滚轮也能放大缩小；便签双击改字、拖顶端的小把手挪位置。内容只存在这台设备的浏览器里，记得偶尔点「导出 PNG」留一份。</p>
+      <p class="bd-tip">选中「抓手」后按住图片可拖动、拉右下角小圆点缩放（悬停滚轮也能放大缩小）；其他工具下图片固定，方便画画。便签双击改字、拖顶端的小把手挪位置。内容只存在这台设备的浏览器里，记得偶尔点「导出 PNG」留一份。</p>
       <input type="file" id="bdFile" accept="image/*" multiple style="display:none">
     </div>
   </div>
@@ -3843,10 +3845,11 @@ function bdRenderImage(o) {
     bdPersist();
   });
 
-  /* 自由拖动：切到任何工具都能按住照片移动 */
+  /* 自由拖动：仅「抓手」工具下可移动；其他工具下图片固定 */
   o.dragging = false;
   el.addEventListener('pointerdown', function (e) {
     if (e.target === del || e.target === rs) return;
+    if (bdToolCur !== 'hand') return;
     o.dragging = true;
     select(true);
     var sx = e.clientX, sy = e.clientY, ox = o.x, oy = o.y;
@@ -3873,9 +3876,10 @@ function bdRenderImage(o) {
     window.addEventListener('pointercancel', up);
   });
 
-  /* 右下角把手缩放 */
+  /* 右下角把手缩放：仅「抓手」工具下可用 */
   o.resizing = false;
   rs.addEventListener('pointerdown', function (e) {
+    if (bdToolCur !== 'hand') return;
     o.resizing = true;
     select(true);
     e.stopPropagation();
@@ -3957,6 +3961,7 @@ function initBoard() {
   bdHint = document.getElementById('bdHint');
   bdFileInput = document.getElementById('bdFile');
   bdImgsBox = document.getElementById('bdImgs');
+  bdStage.dataset.toolcur = bdToolCur;
 
   bdCv.width = BW;
   bdCv.height = BH;
@@ -4185,6 +4190,7 @@ function initBoard() {
 }
 function bdPickTool(t) {
   bdToolCur = t;
+  if (bdStage) bdStage.dataset.toolcur = t;
   Array.prototype.forEach.call(document.querySelectorAll('.bd-tool'), function (b) {
     b.classList.toggle('on', b.dataset.tool === t);
   });
