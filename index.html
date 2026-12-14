@@ -433,6 +433,16 @@ body.auth-lock{overflow:hidden}
 .bn-del{border:0;background:none;color:var(--accent-deep);font-size:14px;line-height:1;cursor:pointer;padding:0 2px}
 .bn-text{min-height:60px;max-height:170px;overflow:auto;padding:8px 10px;font-size:12px;line-height:1.65;color:var(--ink);outline:none}
 .bn-text:empty:before{content:'写点什么…';color:#c9bdb8}
+/* ---------- 画板图片对象：自由拖动 / 缩放 ---------- */
+.bd-imgs{position:absolute;inset:0;pointer-events:none}
+.bd-img{position:absolute;pointer-events:auto;user-select:none;-webkit-user-select:none;border-radius:8px;border:2px solid #fff;outline:1px solid #f0d6cf;box-shadow:0 12px 26px rgba(43,43,43,.16)}
+.bd-img.sel{outline:2px solid var(--accent);box-shadow:0 14px 30px rgba(245,45,26,.22)}
+.bd-img img{display:block;width:100%;height:auto;border-radius:6px;pointer-events:none}
+.bi-del{position:absolute;top:-10px;right:-10px;width:21px;height:21px;border-radius:50%;background:var(--accent);color:#fff;border:0;font-size:12px;line-height:1;cursor:pointer;box-shadow:0 4px 10px rgba(245,45,26,.35);display:grid;place-items:center}
+.bi-del:hover{background:var(--accent-deep)}
+.bi-rs{position:absolute;right:-9px;bottom:-9px;width:18px;height:18px;cursor:nwse-resize;background:#fff;border:2px solid var(--accent);border-radius:50%;box-shadow:0 3px 8px rgba(43,43,43,.18)}
+.bi-tag{position:absolute;left:6px;bottom:6px;font-size:9.5px;letter-spacing:.08em;color:#fff;background:rgba(43,43,43,.55);padding:2px 7px;border-radius:10px;pointer-events:none;opacity:0;transition:.15s;white-space:nowrap}
+.bd-img.sel .bi-tag{opacity:1}
 .bd-hint{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:12px;color:#c9bdb8;text-align:center;pointer-events:none;line-height:1.9;padding:0 24px;width:100%}
 .bd-tip{font-size:10.5px;color:var(--mute);line-height:1.8;margin-top:10px}
 .board-card.bd-full{position:fixed;left:0;top:0;width:100vw;height:100vh;height:100dvh;z-index:9999;border:0;border-radius:0;padding:10px 14px 12px;display:flex;flex-direction:column;overflow:hidden;background:var(--paper)}
@@ -718,6 +728,7 @@ body{overflow-x:hidden}
       <div class="bd-stage" id="bdStage">
         <div class="bd-world" id="bdWorld">
           <canvas id="bdCanvas" data-tool="pen"></canvas>
+          <div class="bd-imgs" id="bdImgs"></div>
           <div class="bd-notes" id="bdNotes"></div>
         </div>
         <div class="bd-hint" id="bdHint">把参考图直接拖进来，或者用画笔画草稿、点「便签」贴一段字</div>
@@ -728,7 +739,7 @@ body{overflow-x:hidden}
           <button id="bdFit" aria-label="适应窗口" title="适应窗口">⤢</button>
         </div>
       </div>
-      <p class="bd-tip">画画和贴进来的图会合成一张画布，便签可以双击改字、拖顶端的小把手挪位置。内容只存在这台设备的浏览器里，记得偶尔点「导出 PNG」留一份。</p>
+      <p class="bd-tip">贴进来的图片可以自由拖动，拉右下角小圆点缩放，悬停滚轮也能放大缩小；便签双击改字、拖顶端的小把手挪位置。内容只存在这台设备的浏览器里，记得偶尔点「导出 PNG」留一份。</p>
       <input type="file" id="bdFile" accept="image/*" multiple style="display:none">
     </div>
   </div>
@@ -3560,9 +3571,9 @@ document.getElementById('skSearch').addEventListener('input', renderSk);
 /* ===== 画板 ===== */
 var BOARD_KEY = 'su_focus_board_v1' + NS;
 var BW = 1600, BH = 1000;
-var bdCv, bdCtx, bdStage, bdNotesBox, bdHint, bdFileInput, bdWorld, bdCard;
+var bdCv, bdCtx, bdStage, bdNotesBox, bdHint, bdFileInput, bdWorld, bdCard, bdImgsBox;
 var bdToolCur = 'pen', bdColorCur = '#2b2b2b', bdSizeCur = 4;
-var bdDrawing = false, bdUndo = [], bdNotesData = [], bdSaveT = null;
+var bdDrawing = false, bdUndo = [], bdNotesData = [], bdImagesData = [], bdSaveT = null;
 var BD_COLORS = ['#2b2b2b', '#f52d1a', '#ff8a3d', '#f6c445', '#4caf83', '#4a90e2', '#8e6fd8', '#9e9e9e'];
 var bdZ = 1, bdTX = 0, bdTY = 0;
 var bdPanning = false, bdPanSX = 0, bdPanSY = 0, bdPanOX = 0, bdPanOY = 0;
@@ -3574,7 +3585,10 @@ function bdPersist() {
   bdSaveT = setTimeout(function () {
     try {
       var img = bdCv.toDataURL('image/jpeg', 0.82);
-      localStorage.setItem(BOARD_KEY, JSON.stringify({ img: img, notes: bdNotesData, ts: Date.now() }));
+      var imgs = bdImagesData.map(function (o) {
+        return { id: o.id, src: o.src, x: o.x, y: o.y, w: o.w, nw: o.nw, nh: o.nh };
+      });
+      localStorage.setItem(BOARD_KEY, JSON.stringify({ img: img, notes: bdNotesData, imgs: imgs, ts: Date.now() }));
       if (typeof sbSchedulePush === 'function') sbSchedulePush();
     } catch (e) {
       showToast('画布存不下了', '图贴太多，先导出 PNG，再清掉一些。');
@@ -3783,6 +3797,126 @@ function bdRenderNote(n) {
   });
   return el;
 }
+function bdImgH(o) { return o.w * (o.nh / o.nw); }
+function bdRenderImage(o) {
+  var el = document.createElement('div');
+  el.className = 'bd-img';
+  el.dataset.id = o.id;
+  el.style.left = o.x + '%';
+  el.style.top = o.y + '%';
+  el.style.width = o.w + '%';
+
+  var img = document.createElement('img');
+  img.alt = '画板图片';
+  img.draggable = false;
+  img.src = o.src;
+
+  var del = document.createElement('button');
+  del.className = 'bi-del';
+  del.textContent = '×';
+  del.setAttribute('aria-label', '删除图片');
+
+  var rs = document.createElement('div');
+  rs.className = 'bi-rs';
+  rs.setAttribute('aria-label', '拖动缩放');
+
+  var tag = document.createElement('span');
+  tag.className = 'bi-tag';
+  tag.textContent = '拖动 · 右下角缩放';
+
+  el.appendChild(img);
+  el.appendChild(del);
+  el.appendChild(rs);
+  el.appendChild(tag);
+  bdImgsBox.appendChild(el);
+  o.el = el;
+  o.img = img;
+
+  function select(on) { el.classList.toggle('sel', on); }
+  el.addEventListener('pointerenter', function () { select(true); });
+  el.addEventListener('pointerleave', function () { if (!o.dragging && !o.resizing) select(false); });
+
+  del.addEventListener('click', function (ev) {
+    ev.stopPropagation();
+    bdImagesData = bdImagesData.filter(function (x) { return x.id !== o.id; });
+    el.remove();
+    bdPersist();
+  });
+
+  /* 自由拖动 */
+  o.dragging = false;
+  el.addEventListener('pointerdown', function (e) {
+    if (e.target === del || e.target === rs) return;
+    o.dragging = true;
+    select(true);
+    var sx = e.clientX, sy = e.clientY, ox = o.x, oy = o.y;
+    try { el.setPointerCapture(e.pointerId); } catch (err) {}
+    e.preventDefault();
+    function mv(ev) {
+      if (!o.dragging) return;
+      var r = bdCv.getBoundingClientRect();
+      o.x = Math.max(0, Math.min(100 - o.w, ox + (ev.clientX - sx) / r.width * 100));
+      o.y = Math.max(0, Math.min(100 - bdImgH(o), oy + (ev.clientY - sy) / r.height * 100));
+      el.style.left = o.x + '%';
+      el.style.top = o.y + '%';
+    }
+    function up() {
+      if (!o.dragging) return;
+      o.dragging = false;
+      el.removeEventListener('pointermove', mv);
+      el.removeEventListener('pointerup', up);
+      el.removeEventListener('pointercancel', up);
+      bdPersist();
+    }
+    el.addEventListener('pointermove', mv);
+    el.addEventListener('pointerup', up);
+    el.addEventListener('pointercancel', up);
+  });
+
+  /* 右下角把手缩放 */
+  o.resizing = false;
+  rs.addEventListener('pointerdown', function (e) {
+    o.resizing = true;
+    select(true);
+    e.stopPropagation();
+    e.preventDefault();
+    var sx = e.clientX, sw = o.w;
+    function mv(ev) {
+      if (!o.resizing) return;
+      var r = bdCv.getBoundingClientRect();
+      o.w = Math.max(4, Math.min(96, sw + (ev.clientX - sx) / r.width * 100));
+      el.style.width = o.w + '%';
+    }
+    function up() {
+      if (!o.resizing) return;
+      o.resizing = false;
+      rs.removeEventListener('pointermove', mv);
+      rs.removeEventListener('pointerup', up);
+      rs.removeEventListener('pointercancel', up);
+      bdPersist();
+    }
+    rs.addEventListener('pointermove', mv);
+    rs.addEventListener('pointerup', up);
+    rs.addEventListener('pointercancel', up);
+  });
+
+  /* 悬停滚轮：以图片中心为基准放大缩小 */
+  el.addEventListener('wheel', function (e) {
+    e.preventDefault();
+    var factor = e.deltaY < 0 ? 1.08 : 1 / 1.08;
+    var old = o.w;
+    var nw = Math.max(4, Math.min(96, old * factor));
+    var cx = o.x + old / 2, cy = o.y + bdImgH(o) / 2;
+    o.w = nw;
+    o.x = Math.max(0, Math.min(100 - nw, cx - nw / 2));
+    o.y = Math.max(0, Math.min(100 - bdImgH(o), cy - bdImgH(o) / 2));
+    el.style.width = nw + '%';
+    el.style.left = o.x + '%';
+    el.style.top = o.y + '%';
+  }, { passive: false });
+
+  return el;
+}
 function bdInsertImage(file, cx, cy) {
   if (!file || String(file.type).indexOf('image/') !== 0) {
     showToast('这不是图片', '拖 PNG / JPG / GIF 进来才可以。');
@@ -3792,19 +3926,18 @@ function bdInsertImage(file, cx, cy) {
   fr.onload = function () {
     var im = new Image();
     im.onload = function () {
-      bdPushUndo();
-      var maxW = BW * 0.5, maxH = BH * 0.6;
-      var sc = Math.min(maxW / im.width, maxH / im.height, 1);
-      var w = Math.round(im.width * sc), h = Math.round(im.height * sc);
-      var x = (typeof cx === 'number' ? cx : BW / 2) - w / 2;
-      var y = (typeof cy === 'number' ? cy : BH / 2) - h / 2;
-      x = Math.max(12, Math.min(BW - w - 12, x));
-      y = Math.max(12, Math.min(BH - h - 12, y));
-      bdCtx.globalAlpha = 1;
-      bdCtx.drawImage(im, x, y, w, h);
-      bdCtx.strokeStyle = '#f4ded9';
-      bdCtx.lineWidth = 3;
-      bdCtx.strokeRect(x, y, w, h);
+      var nw = im.naturalWidth || im.width, nh = im.naturalHeight || im.height;
+      if (!nw || !nh) { showToast('这张图读不出来', '换一张试试。'); return; }
+      /* 初始宽度：画布宽的 46% 以内，且不超过原始像素对应的宽度 */
+      var w = Math.max(8, Math.min(46, nw / BW * 100));
+      var h = w * nh / nw;
+      var x = (typeof cx === 'number' ? cx / BW * 100 : 50) - w / 2;
+      var y = (typeof cy === 'number' ? cy / BH * 100 : 50) - h / 2;
+      x = Math.max(0, Math.min(100 - w, x));
+      y = Math.max(0, Math.min(100 - h, y));
+      var o = { id: 'i' + Date.now() + Math.floor(Math.random() * 999), src: fr.result, x: x, y: y, w: w, nw: nw, nh: nh };
+      bdImagesData.push(o);
+      bdRenderImage(o);
       bdHint.style.display = 'none';
       bdPersist();
     };
@@ -3823,6 +3956,7 @@ function initBoard() {
   bdNotesBox = document.getElementById('bdNotes');
   bdHint = document.getElementById('bdHint');
   bdFileInput = document.getElementById('bdFile');
+  bdImgsBox = document.getElementById('bdImgs');
 
   bdCv.width = BW;
   bdCv.height = BH;
@@ -3855,7 +3989,7 @@ function initBoard() {
   });
 
   bdStage.addEventListener('pointerdown', function (e) {
-    if (e.target.closest('.bd-note') || e.target.closest('.bd-zoom')) return;
+    if (e.target.closest('.bd-note') || e.target.closest('.bd-img') || e.target.closest('.bd-zoom')) return;
     bdPtrs[e.pointerId] = { x: e.clientX, y: e.clientY };
     if (Object.keys(bdPtrs).length >= 2) {
       if (bdDrawing) {
@@ -3991,13 +4125,28 @@ function initBoard() {
     bdCtx.fillRect(0, 0, BW, BH);
     bdNotesData = [];
     bdNotesBox.innerHTML = '';
+    bdImagesData = [];
+    bdImgsBox.innerHTML = '';
     bdHint.style.display = '';
     bdPersist();
     showToast('画板清空了', '撤销还能找回来。');
   });
   document.getElementById('bdExport').addEventListener('click', function () {
+    var out = document.createElement('canvas');
+    out.width = BW;
+    out.height = BH;
+    var octx = out.getContext('2d');
+    octx.fillStyle = '#ffffff';
+    octx.fillRect(0, 0, BW, BH);
+    octx.drawImage(bdCv, 0, 0, BW, BH);
+    bdImagesData.forEach(function (o) {
+      if (!o.img || !o.img.complete || !o.img.naturalWidth) return;
+      var wpx = o.w / 100 * BW;
+      var hpx = wpx * o.nh / o.nw;
+      octx.drawImage(o.img, o.x / 100 * BW, o.y / 100 * BH, wpx, hpx);
+    });
     var a = document.createElement('a');
-    a.href = bdCv.toDataURL('image/png');
+    a.href = out.toDataURL('image/png');
     a.download = 'SU-Study-board-' + dkey() + '.png';
     document.body.appendChild(a);
     a.click();
@@ -4012,6 +4161,11 @@ function initBoard() {
       if (ob.notes && ob.notes.length) {
         bdNotesData = ob.notes;
         bdNotesData.forEach(function (n) { bdRenderNote(n); });
+        bdHint.style.display = 'none';
+      }
+      if (ob.imgs && ob.imgs.length) {
+        bdImagesData = ob.imgs;
+        bdImagesData.forEach(function (o) { bdRenderImage(o); });
         bdHint.style.display = 'none';
       }
       if (ob.img) {
