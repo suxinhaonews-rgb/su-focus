@@ -435,12 +435,12 @@ body.auth-lock{overflow:hidden}
 .bn-text:empty:before{content:'写点什么…';color:#c9bdb8}
 /* ---------- 画板图片对象：自由拖动 / 缩放 ---------- */
 .bd-imgs{position:absolute;inset:0;pointer-events:none}
-.bd-img{position:absolute;pointer-events:auto;user-select:none;-webkit-user-select:none;border-radius:8px;border:2px solid #fff;outline:1px solid #f0d6cf;box-shadow:0 12px 26px rgba(43,43,43,.16)}
-.bd-img.sel{outline:2px solid var(--accent);box-shadow:0 14px 30px rgba(245,45,26,.22)}
+.bd-img{position:absolute;pointer-events:auto;user-select:none;-webkit-user-select:none;border-radius:8px;border:2px solid #fff;outline:1px solid #f0d6cf;box-shadow:0 12px 26px rgba(43,43,43,.16);touch-action:none;cursor:grab}
+.bd-img.sel{outline:2px solid var(--accent);box-shadow:0 14px 30px rgba(245,45,26,.22);cursor:grabbing}
 .bd-img img{display:block;width:100%;height:auto;border-radius:6px;pointer-events:none}
 .bi-del{position:absolute;top:-10px;right:-10px;width:21px;height:21px;border-radius:50%;background:var(--accent);color:#fff;border:0;font-size:12px;line-height:1;cursor:pointer;box-shadow:0 4px 10px rgba(245,45,26,.35);display:grid;place-items:center}
 .bi-del:hover{background:var(--accent-deep)}
-.bi-rs{position:absolute;right:-9px;bottom:-9px;width:18px;height:18px;cursor:nwse-resize;background:#fff;border:2px solid var(--accent);border-radius:50%;box-shadow:0 3px 8px rgba(43,43,43,.18)}
+.bi-rs{position:absolute;right:-9px;bottom:-9px;width:18px;height:18px;cursor:nwse-resize;background:#fff;border:2px solid var(--accent);border-radius:50%;box-shadow:0 3px 8px rgba(43,43,43,.18);touch-action:none}
 .bi-tag{position:absolute;left:6px;bottom:6px;font-size:9.5px;letter-spacing:.08em;color:#fff;background:rgba(43,43,43,.55);padding:2px 7px;border-radius:10px;pointer-events:none;opacity:0;transition:.15s;white-space:nowrap}
 .bd-img.sel .bi-tag{opacity:1}
 .bd-hint{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:12px;color:#c9bdb8;text-align:center;pointer-events:none;line-height:1.9;padding:0 24px;width:100%}
@@ -2399,7 +2399,7 @@ document.getElementById('icsBtn').addEventListener('click', downloadICS);
   function block(e, focusMode) {
     if (SB_SESS) return;
     var t = e.target;
-    if (t && t.closest && t.closest('#authGate')) return;
+    if (t && t.closest && (t.closest('#authGate') || t.closest('.bd-img') || t.closest('.bd-note') || t.closest('.bd-rs'))) return;
     e.preventDefault();
     if (e.stopPropagation) e.stopPropagation();
     openGate();
@@ -3843,7 +3843,7 @@ function bdRenderImage(o) {
     bdPersist();
   });
 
-  /* 自由拖动 */
+  /* 自由拖动：切到任何工具都能按住照片移动 */
   o.dragging = false;
   el.addEventListener('pointerdown', function (e) {
     if (e.target === del || e.target === rs) return;
@@ -3863,14 +3863,14 @@ function bdRenderImage(o) {
     function up() {
       if (!o.dragging) return;
       o.dragging = false;
-      el.removeEventListener('pointermove', mv);
-      el.removeEventListener('pointerup', up);
-      el.removeEventListener('pointercancel', up);
+      window.removeEventListener('pointermove', mv);
+      window.removeEventListener('pointerup', up);
+      window.removeEventListener('pointercancel', up);
       bdPersist();
     }
-    el.addEventListener('pointermove', mv);
-    el.addEventListener('pointerup', up);
-    el.addEventListener('pointercancel', up);
+    window.addEventListener('pointermove', mv);
+    window.addEventListener('pointerup', up);
+    window.addEventListener('pointercancel', up);
   });
 
   /* 右下角把手缩放 */
@@ -3890,14 +3890,14 @@ function bdRenderImage(o) {
     function up() {
       if (!o.resizing) return;
       o.resizing = false;
-      rs.removeEventListener('pointermove', mv);
-      rs.removeEventListener('pointerup', up);
-      rs.removeEventListener('pointercancel', up);
+      window.removeEventListener('pointermove', mv);
+      window.removeEventListener('pointerup', up);
+      window.removeEventListener('pointercancel', up);
       bdPersist();
     }
-    rs.addEventListener('pointermove', mv);
-    rs.addEventListener('pointerup', up);
-    rs.addEventListener('pointercancel', up);
+    window.addEventListener('pointermove', mv);
+    window.addEventListener('pointerup', up);
+    window.addEventListener('pointercancel', up);
   });
 
   /* 悬停滚轮：以图片中心为基准放大缩小 */
