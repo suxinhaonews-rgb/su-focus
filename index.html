@@ -70,7 +70,7 @@ input,textarea{font-family:inherit;font-size:13px;color:var(--ink)}
 @keyframes sbpulse{0%,100%{opacity:1}50%{opacity:.3}}
 
 /* ---------- 登录门 ---------- */
-.auth-gate{position:fixed;inset:0;z-index:100000;background:var(--paper);display:flex;align-items:center;justify-content:center;padding:24px;overflow:auto}
+.auth-gate{position:fixed;inset:0;z-index:100000;background:rgba(253,246,244,.58);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);display:flex;align-items:center;justify-content:center;padding:24px;overflow:auto}
 .auth-gate:before{content:'';position:fixed;inset:0;background:radial-gradient(circle at 84% 14%,rgba(245,45,26,.08),transparent 44%);pointer-events:none}
 .auth-card{position:relative;width:min(430px,100%);background:#fff;border:1px solid var(--line);border-radius:18px;padding:30px 28px 24px;box-shadow:0 24px 60px rgba(150,32,20,.09);margin:auto}
 .auth-brand{display:flex;align-items:center;gap:9px;margin-bottom:22px}
@@ -162,8 +162,12 @@ body.auth-lock{overflow:hidden}
 .ns-cn{font-size:13px;color:#6b625d;letter-spacing:.02em;line-height:1.5}
 .ns-item.on .ns-cn{color:var(--ink)}
 .ns-n{font-size:10px;color:var(--accent-deep);background:var(--accent-soft);border-radius:10px;padding:1px 7px;line-height:1.7}
-.ns-en{width:100%;font-size:9px;letter-spacing:.05em;color:#c6b8b3;line-height:1.5;word-break:break-all}
-.ns-item.on .ns-en{color:#b8a49e}
+.ns-e{flex:none;margin-left:auto;width:18px;height:18px;line-height:18px;text-align:center;border-radius:50%;color:#c9bcb7;font-size:11px;cursor:pointer;flex-shrink:0}
+.ns-e:hover{color:var(--accent-deep);background:var(--accent-soft)}
+.ns-x{flex:none;margin-left:4px;width:18px;height:18px;line-height:18px;text-align:center;border-radius:50%;color:#c9bcb7;font-size:13px;cursor:pointer;flex-shrink:0}
+.ns-x:hover{color:var(--accent-deep);background:var(--accent-soft)}
+.ns-add{width:100%;margin-top:6px;padding:9px 10px;border:1px dashed rgba(217,31,16,.32);border-radius:8px;background:transparent;color:var(--accent-deep);font-size:12.5px;letter-spacing:.04em;cursor:pointer;text-align:left;transition:.2s}
+.ns-add:hover{background:var(--accent-soft)}
 .note-toolbar{display:flex;gap:10px;margin-bottom:16px}
 .note-toolbar input{flex:1;min-width:0;border:1px solid var(--line);background:#fff;border-radius:10px;padding:11px 13px;font-size:12.5px;transition:.2s}
 .note-toolbar input::placeholder{color:#b8aca7}
@@ -479,7 +483,8 @@ body{overflow-x:hidden}
   .ns-item.on{border-left-color:transparent;border-bottom-color:var(--accent);box-shadow:none}
   .ns-list{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
   .ns-list::-webkit-scrollbar{display:none}
-  .ns-en{display:none}
+  .ns-add{width:auto;flex:none;margin-top:0;border-bottom:2px solid transparent;border-radius:8px 8px 0 0;padding:8px 10px}
+  .ns-e,.ns-x{width:16px;height:16px;line-height:16px;font-size:10px}
   .note-toolbar{flex-wrap:wrap}
   .sk-grid{grid-template-columns:1fr;gap:18px}
   .sk-side{border-right:0;border-bottom:1px solid var(--line);padding:0 0 12px}
@@ -838,7 +843,7 @@ body{overflow-x:hidden}
       <a href="#board">画板</a>
       <a href="#tasks">今日任务</a>
       <a href="#notes">课堂笔记</a>
-      <a href="#shortcuts">快捷键</a>
+      <a href="#shortcuts">设计软件快捷键</a>
     </nav>
     <div class="mh-right">
       <span class="sb-dot" id="sbDot" title="云端同步状态"></span>
@@ -1121,7 +1126,7 @@ body{overflow-x:hidden}
 <!-- ===== 快捷键速查 ===== -->
 <section class="section" id="shortcuts">
   <div class="wrap">
-    <div class="sec-head"><h2>快捷键速查</h2><span class="side">Shortcuts</span></div>
+    <div class="sec-head"><h2>设计软件快捷键速查</h2><span class="side">Design Shortcuts</span></div>
     <div class="sk-grid">
       <aside class="sk-side">
         <p class="sk-k">软件 / Apps</p>
@@ -1206,8 +1211,7 @@ body{overflow-x:hidden}
     <label class="auth-field" id="auPw2Wrap" style="display:none"><span>确认密码</span><input id="auPw2" type="password" maxlength="32" autocomplete="new-password" placeholder="再输一次"></label>
     <p class="auth-err" id="auErr"></p>
     <button class="btn-main auth-submit" id="auSubmit">登录</button>
-    <button class="guest-btn" id="guestBtn">先逛逛 · 本机访客模式</button>
-    <p class="auth-note">登录账号走 <b>Supabase 云端同步</b>：只用 ID 和密码，不收邮箱、手机号等个人信息；任务、笔记、日历备注手机电脑同一份。不点登录的访客，内容只保存在本机浏览器，不上传、互相不可见。</p>
+    <p class="auth-note">注册 / 登录后才能使用任务、笔记、日历、画板等全部功能；只用 ID 和密码，不收邮箱、手机号。未登录状态下页面仅供浏览，点击功能会先回到这里。</p>
   </div>
 </div>
 
@@ -1263,7 +1267,7 @@ var state = loadState();
 var tagSel = '全部';
 var timer = { mode: 25, left: 25 * 60, running: false, tick: null, endAt: 0 };
 var baseTitle = document.title;
-var curCom = COMMUNITIES[0].id;
+var curCom = (Array.isArray(state.coms) && state.coms.length) ? state.coms[0].id : COMMUNITIES[0].id;
 var editId = null;
 var searchTerm = '';
 var viewLang = state.viewLang || 'zh';
@@ -1457,6 +1461,7 @@ function loadState() {
         sessions: typeof s.sessions === 'number' ? s.sessions : 0,
         lastQuote: typeof s.lastQuote === 'number' ? s.lastQuote : -1,
         notes: s.notes && typeof s.notes === 'object' ? s.notes : {},
+        coms: Array.isArray(s.coms) ? s.coms : null,
         cal: s.cal && typeof s.cal === 'object' ? {
           notes: s.cal.notes && typeof s.cal.notes === 'object' ? s.cal.notes : {},
           pass: typeof s.cal.pass === 'string' ? s.cal.pass : ''
@@ -1471,7 +1476,7 @@ function loadState() {
       };
     }
   } catch (e) {}
-  return { tasks: [], log: {}, sessions: 0, lastQuote: -1, notes: {}, cal: { notes: {}, pass: '' }, timer: null, viewLang: 'zh' };
+  return { tasks: [], log: {}, sessions: 0, lastQuote: -1, notes: {}, coms: null, cal: { notes: {}, pass: '' }, timer: null, viewLang: 'zh' };
 }
 function saveState() {
   try { localStorage.setItem(KEY, JSON.stringify(state)); }
@@ -1613,11 +1618,76 @@ function deleteTask(id) {
 }
 
 /* ===== 笔记 ===== */
+function comList() {
+  if (!Array.isArray(state.coms)) {
+    state.coms = COMMUNITIES.map(function (c) { return { id: c.id, cn: c.cn }; });
+  }
+  return state.coms;
+}
 function comById(id) {
-  for (var i = 0; i < COMMUNITIES.length; i++) {
-    if (COMMUNITIES[i].id === id) return COMMUNITIES[i];
+  var arr = comList();
+  for (var i = 0; i < arr.length; i++) {
+    if (arr[i].id === id) return arr[i];
   }
   return null;
+}
+function addCom() {
+  var name = (prompt('给新频道起个名字，例如：速写 / 摄影 / 英语') || '').trim();
+  if (!name) return;
+  if (name.length > 12) { showToast('名字太长', '12 个字以内就好。'); return; }
+  if (comList().some(function (c) { return c.cn === name; })) {
+    showToast('名字重复了', '换一个不一样的频道名。');
+    return;
+  }
+  var id = 'u-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  state.coms.push({ id: id, cn: name });
+  curCom = id;
+  searchTerm = '';
+  var si = document.getElementById('noteSearch');
+  if (si) si.value = '';
+  closeEditor();
+  saveState();
+  renderCommunities();
+  renderNotes();
+  updateRecCom();
+  showToast('已新建频道「' + name + '」', '现在可以写第一条笔记了。');
+}
+function removeCom(id) {
+  var list = comList();
+  var c = null;
+  list.forEach(function (x) { if (x.id === id) c = x; });
+  if (!c) return;
+  if (list.length <= 1) { showToast('至少保留一个频道', '先新建一个，再删这个。'); return; }
+  var count = (state.notes[id] || []).length;
+  var msg = count
+    ? '删除频道「' + c.cn + '」？里面 ' + count + ' 条笔记会一起删掉，无法恢复。'
+    : '删除频道「' + c.cn + '」？';
+  if (!confirm(msg)) return;
+  state.coms = list.filter(function (x) { return x.id !== id; });
+  delete state.notes[id];
+  if (curCom === id) curCom = state.coms[0].id;
+  saveState();
+  renderCommunities();
+  renderNotes();
+  updateRecCom();
+  showToast('已删除频道', count ? '该频道的笔记也一起清掉了。' : '');
+}
+function renameCom(id) {
+  var c = comById(id);
+  if (!c) return;
+  var name = (prompt('修改频道名：', c.cn) || '').trim();
+  if (!name || name === c.cn) return;
+  if (name.length > 12) { showToast('名字太长', '12 个字以内就好。'); return; }
+  if (comList().some(function (x) { return x.cn === name; })) {
+    showToast('名字重复了', '换一个不一样的频道名。');
+    return;
+  }
+  c.cn = name;
+  saveState();
+  renderCommunities();
+  renderNotes();
+  updateRecCom();
+  showToast('频道已改名', name);
 }
 function notesOf(cid) {
   if (!state.notes[cid]) state.notes[cid] = [];
@@ -1631,7 +1701,7 @@ function fmtDate(ts) {
 function renderCommunities() {
   var box = document.getElementById('nsList');
   box.innerHTML = '';
-  COMMUNITIES.forEach(function (c) {
+  comList().forEach(function (c) {
     var b = document.createElement('button');
     b.className = 'ns-item' + (c.id === curCom ? ' on' : '');
 
@@ -1643,13 +1713,29 @@ function renderCommunities() {
     n.className = 'ns-n';
     n.textContent = (state.notes[c.id] || []).length;
 
-    var en = document.createElement('span');
-    en.className = 'ns-en';
-    en.textContent = c.id;
+    var ren = document.createElement('span');
+    ren.className = 'ns-e';
+    ren.textContent = '✎';
+    ren.title = '修改频道名';
+
+    var del = document.createElement('span');
+    del.className = 'ns-x';
+    del.textContent = '×';
+    del.title = '删除频道';
 
     b.appendChild(cn);
     b.appendChild(n);
-    b.appendChild(en);
+    b.appendChild(ren);
+    b.appendChild(del);
+
+    ren.addEventListener('click', function (e) {
+      e.stopPropagation();
+      renameCom(c.id);
+    });
+    del.addEventListener('click', function (e) {
+      e.stopPropagation();
+      removeCom(c.id);
+    });
     b.addEventListener('click', function () {
       if (c.id === curCom) return;
       if (recOn) stopRec(false);
@@ -1663,6 +1749,13 @@ function renderCommunities() {
     });
     box.appendChild(b);
   });
+
+  var add = document.createElement('button');
+  add.className = 'ns-add';
+  add.type = 'button';
+  add.textContent = '＋ 新建频道';
+  add.addEventListener('click', addCom);
+  box.appendChild(add);
 }
 
 function renderNotes() {
@@ -1674,7 +1767,7 @@ function renderNotes() {
   var rows = [];
 
   if (q) {
-    COMMUNITIES.forEach(function (c) {
+    comList().forEach(function (c) {
       (state.notes[c.id] || []).forEach(function (n) {
         var hay = [n.title, n.body, n.en && n.en.body, n.ms && n.ms.body].join(' ').toLowerCase();
         if (hay.indexOf(q) >= 0) rows.push({ n: n, cid: c.id });
@@ -1937,7 +2030,7 @@ function saveNote() {
 
   var note = null;
   if (editId) {
-    COMMUNITIES.forEach(function (c) {
+    comList().forEach(function (c) {
       (state.notes[c.id] || []).forEach(function (x) {
         if (x.id === editId) note = x;
       });
@@ -2325,12 +2418,13 @@ function renderCalEditor() {
   document.getElementById('calEdDate').textContent = calSel + ' · 周' + WEEK_CN2[d.getDay()];
   var ta = document.getElementById('calNote');
   ta.value = notes[calSel] || '';
-  ta.disabled = false;
-  document.getElementById('calSave').disabled = false;
-  document.getElementById('calDel').disabled = !notes[calSel];
+  var can = !!SB_SESS;
+  ta.disabled = !can;
+  document.getElementById('calSave').disabled = !can;
+  document.getElementById('calDel').disabled = !can;
   document.getElementById('calEdLock').textContent = SB_SESS
     ? '已登录 · 备注随账号云端同步'
-    : '访客模式 · 备注只保存在本机浏览器，不上传、他人不可见';
+    : '未登录 · 注册或登录后才能写日历备注';
 }
 function calShift(delta) {
   calView.setMonth(calView.getMonth() + delta);
@@ -2408,12 +2502,36 @@ document.getElementById('calGrid').addEventListener('click', function (e) {
 document.getElementById('calSave').addEventListener('click', calSaveNote);
 document.getElementById('calDel').addEventListener('click', calClearNote);
 document.getElementById('icsBtn').addEventListener('click', downloadICS);
-document.getElementById('guestBtn').addEventListener('click', function () {
-  var g = document.getElementById('authGate');
-  if (g) g.style.display = 'none';
-  document.body.classList.remove('auth-lock');
-  showToast('访客模式已进入', '日历与备注只保存在这台设备的浏览器里，不上传、其他访客看不到；登录账号可云端同步。');
-});
+/* ===== 未登录功能锁定：页面可浏览，操作一律引导先登录 ===== */
+(function lockWhenLoggedOut() {
+  function openGate() {
+    var g = document.getElementById('authGate');
+    if (g) { g.style.display = 'flex'; }
+    document.body.classList.add('auth-lock');
+  }
+  function block(e, focusMode) {
+    if (SB_SESS) return;
+    var t = e.target;
+    if (t && t.closest && t.closest('#authGate')) return;
+    e.preventDefault();
+    if (e.stopPropagation) e.stopPropagation();
+    openGate();
+    if (focusMode) {
+      showToast('请先注册或登录', '登录后才能输入和记录内容。');
+    } else {
+      showToast('请先注册或登录', '登录后才能使用任务、笔记、日历、画板等功能。');
+    }
+    if (t && t.blur) { try { t.blur(); } catch (_) {} }
+  }
+  document.addEventListener('click', function (e) { block(e, false); }, true);
+  document.addEventListener('mousedown', function (e) { block(e, false); }, true);
+  document.addEventListener('focusin', function (e) {
+    if (SB_SESS) return;
+    var t = e.target;
+    if (t && t.closest && t.closest('#authGate')) return;
+    if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) block(e, true);
+  }, true);
+})();
 
 /* ===== 提示与音效 ===== */
 var toastTimer = null;
@@ -2684,7 +2802,9 @@ function openSync(mode) {
   document.getElementById('syncCopy').style.display = isExp ? '' : 'none';
   document.getElementById('syncOk').style.display = isExp ? 'none' : '';
   if (isExp) {
-    box.value = 'SUF1.' + b64enc(JSON.stringify(state));
+    var snap = {};
+    Object.keys(state).forEach(function (k) { if (k !== 'coms') snap[k] = state[k]; });
+    box.value = 'SUF1.' + b64enc(JSON.stringify(snap));
     box.focus();
     box.select();
   } else {
@@ -2736,6 +2856,7 @@ function mergeState(raw) {
   var incNotes = inc.notes || {};
   var newNotes = 0;
   Object.keys(incNotes).forEach(function (ch) {
+    if (!comById(ch)) return;
     if (!state.notes[ch]) state.notes[ch] = [];
     var ids = {};
     state.notes[ch].forEach(function (n) { ids[n.id] = 1; });
@@ -3431,7 +3552,7 @@ var SK = [
 ];
 
 var skApp = 'all';
-var skCollapsed = false;
+var skCollapsed = true;
 var skTotal = 0;
 
 function renderSk() {
@@ -4196,7 +4317,7 @@ document.getElementById('noteList').addEventListener('click', function (e) {
   var tr = e.target.closest('.tr');
   if (tr) {
     var target = null;
-    COMMUNITIES.forEach(function (c) {
+    comList().forEach(function (c) {
       (state.notes[c.id] || []).forEach(function (n) { if (n.id === id) target = n; });
     });
     if (!target) return;
@@ -4217,7 +4338,7 @@ document.getElementById('noteList').addEventListener('click', function (e) {
 
   if (e.target.closest('.ne')) {
     var found = null;
-    COMMUNITIES.forEach(function (c) {
+    comList().forEach(function (c) {
       (state.notes[c.id] || []).forEach(function (n) { if (n.id === id) found = n; });
     });
     if (!found) return;
@@ -4475,15 +4596,21 @@ function sbBoot() {
 function initAuth() {
   var gate = document.getElementById('authGate');
   var nameEl = document.getElementById('userName');
-  if (nameEl) nameEl.textContent = SU_USER ? '@' + SU_USER : '@访客';
+  if (nameEl) nameEl.textContent = SU_USER ? '@' + SU_USER : '未登录';
   if (SB_SESS) {
     if (gate) gate.style.display = 'none';
     document.body.classList.remove('auth-lock');
   } else {
     document.body.classList.add('auth-lock');
     if (gate) gate.style.display = 'flex';
+    // 未登录：禁用主要输入与操作控件，点击/聚焦一律回到登录门（捕获拦截器兜底其余控件）
+    ['mkDate', 'mkMin', 'bdSize', 'taskInput', 'noteSearch', 'recPaste', 'noteTitle', 'noteBody', 'skSearch', 'syncCode']
+      .forEach(function (id) { var el = document.getElementById(id); if (el) el.disabled = true; });
+    ['addBtn', 'newNoteBtn', 'recBtn', 'recClearAll', 'icsBtn', 'noteImgBtn']
+      .forEach(function (id) { var el = document.getElementById(id); if (el) el.disabled = true; });
   }
   var lo = document.getElementById('logoutBtn');
+  if (lo) lo.style.display = SB_SESS ? '' : 'none';
   if (lo) lo.addEventListener('click', function () {
     if (!confirm('退出后数据会留在云端账号「' + (SU_USER || '当前账号') + '」里，重新登录就能接着用。确定退出？')) return;
     sbLogout().then(function () { sbClearSess(); auGo(); });
