@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
-<head><base href="/p/VRn1hj6nOtbdROmeNG4lIlozggc/" data-html-page-server-bootstrap="true">
-<script defer src="https://sf16-short-sg.bytedapm.com/slardar/fe/sdk-web/browser.sg.js" crossorigin="anonymous" data-html-page-server-bootstrap="true"></script>
-<script data-html-page-server-bootstrap="true">(function(){var started=false;function start(){if(started||!window.Slardar)return;started=true;Slardar("context.merge",{html_token:"VRn1hj6nOtbdROmeNG4lIlozggc"});Slardar("init",{bid:"flow_web",env:"oversea-release-production-samantha",pid:"/p/:token"});Slardar("start")}var sdk=document.currentScript&&document.currentScript.previousElementSibling;if(sdk)sdk.addEventListener("load",start,{once:true});if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start,{once:true});start()})()</script>
-<script data-html-page-server-bootstrap="true">(function(e,t){e.LogAnalyticsObject=t;if(!e[t]){function c(){c.q.push(arguments)}c.q=[];e[t]=c}e[t].l=+new Date;e[t]("init",{app_id:495671,channel:"sg"});e[t]("start")})(window,"collectEvent")</script>
-<script defer src="https://lf-global-static.iapplogcdn.com/obj/applog-sdk-static-sg/log-sdk/collect/5/collect.js" crossorigin="anonymous" data-html-page-server-bootstrap="true"></script>
+<head>
+
+
+
+
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -168,6 +168,18 @@ body.auth-lock{overflow:hidden}
 .ns-x:hover{color:var(--accent-deep);background:var(--accent-soft)}
 .ns-add{width:100%;margin-top:6px;padding:9px 10px;border:1px dashed rgba(217,31,16,.32);border-radius:8px;background:transparent;color:var(--accent-deep);font-size:12.5px;letter-spacing:.04em;cursor:pointer;text-align:left;transition:.2s}
 .ns-add:hover{background:var(--accent-soft)}
+.ns-arrow{flex:none;width:15px;height:18px;line-height:18px;text-align:center;color:#c9bcb7;font-size:10px;cursor:pointer;flex-shrink:0;border-radius:4px}
+.ns-arrow:hover{color:var(--accent-deep);background:var(--accent-soft)}
+.ns-sadd{flex:none;width:18px;height:18px;line-height:18px;text-align:center;border-radius:50%;color:#c9bcb7;font-size:12px;cursor:pointer;flex-shrink:0}
+.ns-sadd:hover{color:var(--accent-deep);background:var(--accent-soft)}
+.ns-sub{display:flex;align-items:center;gap:5px;width:100%;padding:6px 10px 6px 30px;border-radius:8px;border:0;background:transparent;text-align:left;font-size:12px;color:#8a7f79;cursor:pointer;transition:.15s}
+.ns-sub:hover{background:rgba(255,255,255,.72)}
+.ns-sub.on{color:var(--ink);background:rgba(255,255,255,.85)}
+.ns-sub .ns-cn{font-size:12px}
+.ns-sub .ns-n{font-size:9.5px;padding:0 6px;line-height:1.7}
+.ed-sub-row{display:flex;align-items:center;gap:8px;margin:0 0 8px}
+.ed-sub-row label{font-size:11px;color:var(--mute);letter-spacing:.08em;flex:none}
+.ed-sub-row select{min-width:0;flex:1;border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 10px;font-size:12.5px}
 .note-toolbar{display:flex;gap:10px;margin-bottom:16px}
 .note-toolbar input{flex:1;min-width:0;border:1px solid var(--line);background:#fff;border-radius:10px;padding:11px 13px;font-size:12.5px;transition:.2s}
 .note-toolbar input::placeholder{color:#b8aca7}
@@ -485,6 +497,8 @@ body{overflow-x:hidden}
   .ns-list::-webkit-scrollbar{display:none}
   .ns-add{width:auto;flex:none;margin-top:0;border-bottom:2px solid transparent;border-radius:8px 8px 0 0;padding:8px 10px}
   .ns-e,.ns-x{width:16px;height:16px;line-height:16px;font-size:10px}
+  .ns-sub{width:auto;flex:none;padding:6px 10px 6px 14px}
+  .ns-arrow,.ns-sadd{width:15px;flex:none}
   .note-toolbar{flex-wrap:wrap}
   .sk-grid{grid-template-columns:1fr;gap:18px}
   .sk-side{border-right:0;border-bottom:1px solid var(--line);padding:0 0 12px}
@@ -525,306 +539,7 @@ body{overflow-x:hidden}
   .cal-tools .ghost-btn{flex:1 1 auto;text-align:center}
 }
 </style>
-<script data-html-page-server-watermark="true">(function (config) {
-  'use strict';
 
-  var hostSelector = '[data-html-page-server-watermark-host="true"]';
-  var downloadText = config.downloadText || 'Download Dola Desktop';
-  var reportText = config.reportText || 'Report';
-  var reportSuccessText = config.reportSuccessText || 'Report submitted';
-  var reportFailureText = config.reportFailureText || 'System error. Try again later.';
-  var dismissText = config.dismissText || "Don't show again";
-  var closeText = config.closeText || 'Close';
-  var direction = config.direction === 'rtl' ? 'rtl' : 'ltr';
-  var reportInFlight = false;
-  var reportSubmitted = false;
-  var icons = {
-    close: '<svg viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M9.92 2.08a.75.75 0 0 1 0 1.06L7.06 6l2.86 2.86a.75.75 0 1 1-1.06 1.06L6 7.06 3.14 9.92a.75.75 0 1 1-1.06-1.06L4.94 6 2.08 3.14a.75.75 0 1 1 1.06-1.06L6 4.94l2.86-2.86a.75.75 0 0 1 1.06 0Z" fill="currentColor"/></svg>',
-    download: '<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2a1 1 0 0 1 1 1v12.17l3.59-3.58A1 1 0 0 1 18 13l-5.3 5.3a1 1 0 0 1-1.4 0L6 13a1 1 0 0 1 1.41-1.41L11 15.17V3a1 1 0 0 1 1-1ZM4 20a1 1 0 0 1 1-1h14a1 1 0 1 1 0 2H5a1 1 0 0 1-1-1Z" fill="currentColor"/></svg>',
-    report: '<svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7.13 2.5a1 1 0 0 1 1.74 0l5.2 9A1 1 0 0 1 13.2 13H2.8a1 1 0 0 1-.87-1.5l5.2-9Z" stroke="currentColor" stroke-width="1.2"/><path d="M8 6.17v2.66" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><circle cx="8" cy="10.67" r=".67" fill="currentColor"/></svg>'
-  };
-
-  function isMobile() {
-    var ua = navigator.userAgent;
-    var mobile = /(phone|pad|pod|iPhone|iPod|ios|iPad|Android|Mobile|BlackBerry|IEMobile|MQQBrowser|JUC|Fennec|wOSBrowser|BrowserNG|WebOS|Symbian|Windows Phone)/i.test(ua);
-    var tablet = /iPad|Tab|Tablet/i.test(ua) && navigator.maxTouchPoints > 1;
-    return mobile || tablet;
-  }
-
-  function openExternal(url) {
-    window.open(url, '_blank', 'noopener,noreferrer');
-  }
-
-  function showReportToast(message, success) {
-    var existing = document.querySelector('[data-html-page-server-report-toast="true"]');
-    if (existing) existing.remove();
-
-    var host = document.createElement('div');
-    host.setAttribute('data-html-page-server-report-toast', 'true');
-    host.setAttribute('dir', direction);
-    var root = host.attachShadow ? host.attachShadow({ mode: 'open' }) : host;
-    var style = document.createElement('style');
-    style.textContent = ':host{all:initial!important;display:block!important;position:fixed!important;top:24px!important;left:50%!important;z-index:2147483647!important;transform:translateX(-50%)!important;unicode-bidi:isolate!important}.hps-report-toast{box-sizing:border-box;display:flex;align-items:center;gap:8px;max-width:min(480px,calc(100vw - 32px));min-height:40px;padding:9px 16px;border:1px solid rgba(0,0,0,.08);border-radius:8px;background:#fff;box-shadow:0 8px 24px rgba(0,0,0,.12);color:#1f2329;font:400 14px/22px "PingFang SC",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;direction:inherit}.hps-report-toast-status{display:inline-flex;flex:0 0 auto;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:#34c724;color:#fff;font:700 12px/18px sans-serif}.hps-report-toast-error .hps-report-toast-status{background:#f54a45}.hps-report-toast-message{overflow-wrap:anywhere}';
-    var toast = document.createElement('div');
-    toast.className = success ? 'hps-report-toast' : 'hps-report-toast hps-report-toast-error';
-    toast.setAttribute('role', success ? 'status' : 'alert');
-    toast.setAttribute('aria-live', success ? 'polite' : 'assertive');
-    var status = document.createElement('span');
-    status.className = 'hps-report-toast-status';
-    status.setAttribute('aria-hidden', 'true');
-    status.textContent = success ? '\u2713' : '!';
-    var text = document.createElement('span');
-    text.className = 'hps-report-toast-message';
-    text.textContent = message;
-    toast.appendChild(status);
-    toast.appendChild(text);
-    root.appendChild(style);
-    root.appendChild(toast);
-    document.body.appendChild(host);
-    window.setTimeout(function () { host.remove(); }, 3000);
-  }
-
-  function submitReport(button) {
-    if (reportInFlight || reportSubmitted || !config.reportEndpoint || !config.reportEntityID) return;
-    reportInFlight = true;
-    button.disabled = true;
-    button.setAttribute('aria-busy', 'true');
-
-    var request = Promise.resolve().then(function () {
-      return window.fetch(config.reportEndpoint, {
-        method: 'POST',
-        credentials: 'include',
-        cache: 'no-store',
-        headers: {
-          'Accept': 'application/json',
-          'Content-Type': 'application/json'
-        },
-        body: JSON.stringify({
-          report_type: config.reportType,
-          entity_id: config.reportEntityID
-        })
-      });
-    }).then(function (response) {
-      if (!response.ok) throw new Error('report request failed');
-      return response.json();
-    }).then(function (payload) {
-      if (!payload || Number(payload.code) !== 0) throw new Error('report was rejected');
-      reportSubmitted = true;
-      showReportToast(reportSuccessText, true);
-    }).catch(function () {
-      showReportToast(reportFailureText, false);
-    });
-
-    request.then(function () {
-      reportInFlight = false;
-      button.removeAttribute('aria-busy');
-      button.disabled = reportSubmitted;
-      if (reportSubmitted) button.setAttribute('aria-disabled', 'true');
-    });
-  }
-
-  function makeIcon(name, size) {
-    var icon = document.createElement('span');
-    icon.className = 'icon';
-    icon.style.width = size + 'px';
-    icon.style.height = size + 'px';
-    icon.innerHTML = icons[name];
-    return icon;
-  }
-
-  function buildMenuRow(label, iconName, action, marker) {
-    var row = document.createElement('button');
-    row.type = 'button';
-    row.className = 'item';
-    row.setAttribute('role', 'menuitem');
-    row.setAttribute(marker, 'true');
-    row.appendChild(makeIcon(iconName, 16));
-    var text = document.createElement('span');
-    text.textContent = label;
-    text.dir = direction;
-    row.appendChild(text);
-    if (!action) {
-      row.disabled = true;
-      row.setAttribute('aria-disabled', 'true');
-      return row;
-    }
-    row.addEventListener('click', function (event) {
-      event.stopPropagation();
-      action(row);
-    });
-    return row;
-  }
-
-  function buildDownloadRow() {
-    var action = config.downloadURL ? function () { openExternal(config.downloadURL); } : null;
-    return buildMenuRow(downloadText, 'download', action, 'data-html-page-server-watermark-download');
-  }
-
-  function buildReportRow() {
-    var action = config.reportEndpoint && config.reportEntityID ? submitReport : null;
-    return buildMenuRow(reportText, 'report', action, 'data-html-page-server-watermark-report');
-  }
-
-  function buildDismissRow(onDismiss) {
-    var row = document.createElement('button');
-    row.type = 'button';
-    row.className = 'item';
-    row.setAttribute('role', 'menuitem');
-    row.setAttribute('data-html-page-server-watermark-dismiss', 'true');
-    row.appendChild(makeIcon('close', 16));
-    var text = document.createElement('span');
-    text.textContent = dismissText;
-    text.dir = direction;
-    row.appendChild(text);
-    row.addEventListener('click', function (event) {
-      event.stopPropagation();
-      onDismiss();
-    });
-    return row;
-  }
-
-  function buildMenu(primaryItems, dismissItem) {
-    var menu = document.createElement('div');
-    menu.className = 'menu';
-    menu.setAttribute('role', 'menu');
-    menu.setAttribute('data-html-page-server-watermark-menu', 'true');
-    primaryItems.forEach(function (item) { menu.appendChild(item); });
-    if (dismissItem) {
-      if (primaryItems.length) {
-        var divider = document.createElement('div');
-        divider.className = 'divider';
-        menu.appendChild(divider);
-      }
-      menu.appendChild(dismissItem);
-    }
-    return menu;
-  }
-
-  function buildPill(desktop, onDismiss) {
-    var pill = document.createElement('div');
-    pill.className = 'pill';
-    pill.setAttribute('role', desktop ? 'group' : 'button');
-    pill.setAttribute('aria-label', config.text);
-    if (!desktop) pill.setAttribute('aria-expanded', 'false');
-
-    var label = document.createElement('span');
-    label.className = 'label';
-    label.textContent = config.text;
-    if (config.imageURL) {
-      var image = document.createElement('img');
-      image.src = config.imageURL;
-      image.alt = config.text;
-      image.draggable = false;
-      label.style.display = 'none';
-      image.addEventListener('error', function () {
-        image.remove();
-        label.style.display = 'block';
-      });
-      pill.appendChild(image);
-    }
-    pill.appendChild(label);
-
-    if (desktop) {
-      var close = document.createElement('button');
-      close.type = 'button';
-      close.className = 'pill-close';
-      close.setAttribute('aria-label', closeText);
-      close.setAttribute('data-watermark-close', 'true');
-      close.appendChild(makeIcon('close', 12));
-      close.addEventListener('click', function (event) {
-        event.stopPropagation();
-        onDismiss();
-      });
-      pill.appendChild(close);
-    }
-    return pill;
-  }
-
-  function createHost(mobile) {
-    var host = document.createElement('div');
-    host.setAttribute('data-html-page-server-watermark-host', 'true');
-    host.setAttribute('data-custom-element', mobile ? 'dola-watermark-mobile' : 'dola-watermark');
-    host.setAttribute('dir', direction);
-    var root = host.attachShadow ? host.attachShadow({ mode: 'open' }) : host;
-    var style = document.createElement('style');
-    style.textContent = ':host{all:initial!important;display:block!important;position:fixed!important;right:12px!important;bottom:12px!important;z-index:9999!important;unicode-bidi:isolate!important}.root{all:initial;display:flex;flex-direction:column;align-items:flex-end;gap:8px;font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;direction:inherit;unicode-bidi:isolate}.pill{box-sizing:border-box;display:inline-flex;align-items:center;gap:6px;min-height:24px;padding:6px 8px;border-radius:6px;background:rgba(77,77,77,.7);box-shadow:0 8px 32px rgba(0,0,0,.08),0 4px 16px rgba(0,0,0,.04),0 2px 4px rgba(0,0,0,.02);color:rgba(255,255,255,.92);font-family:inherit;font-size:12px;font-weight:500;line-height:14px;white-space:nowrap;cursor:pointer}.pill img{display:block;height:14px;width:auto;max-width:180px}.label{display:block}.pill-close{display:none;align-items:center;justify-content:center;width:12px;height:12px;padding:0;border:0;background:transparent;color:rgba(255,255,255,.5);cursor:pointer}.icon{display:inline-flex;flex:0 0 auto}.icon svg{display:block;width:100%;height:100%}.menu{box-sizing:border-box;display:none;flex-direction:column;min-width:160px;padding:4px;overflow:hidden;border:.5px solid rgba(0,0,0,.1);border-radius:10px;background:#fff;box-shadow:0 4px 16px rgba(0,0,0,.03),0 4px 10px rgba(0,0,0,.03),0 2px 4px rgba(0,0,0,.02)}.menu.open{display:flex}.item{appearance:none;box-sizing:border-box;display:flex;align-items:center;gap:8px;width:100%;min-height:38px;padding:4px 10px;border:0;border-radius:6px;background:transparent;color:#000;font:400 14px/22px "PingFang SC",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;text-align:start;white-space:nowrap;cursor:pointer}.item:hover{background:rgba(0,0,0,.04)}.item:disabled{color:rgba(0,0,0,.35);cursor:not-allowed}.item:disabled:hover{background:transparent}.item:focus-visible,.pill-close:focus-visible{outline:2px solid #3370ff;outline-offset:1px}.divider{height:1px;margin:0 10px;background:rgba(0,0,0,.08)}';
-    var container = document.createElement('div');
-    container.className = 'root';
-    root.appendChild(style);
-    root.appendChild(container);
-    return { host: host, container: container };
-  }
-
-  function buildDesktopWatermark() {
-    var elements = createHost(false);
-    var host = elements.host;
-    var container = elements.container;
-    var items = [
-      buildDownloadRow(),
-      buildReportRow()
-    ];
-    var menu = buildMenu(items, null);
-    var pill = buildPill(true, function () { host.remove(); });
-    var close = pill.querySelector('[data-watermark-close]');
-    container.appendChild(menu);
-    container.appendChild(pill);
-
-    var hideTimer = null;
-    container.addEventListener('mouseenter', function () {
-      if (hideTimer) clearTimeout(hideTimer);
-      menu.classList.add('open');
-      close.style.display = 'inline-flex';
-    });
-    container.addEventListener('mouseleave', function () {
-      hideTimer = setTimeout(function () {
-        menu.classList.remove('open');
-        close.style.display = 'none';
-      }, 100);
-    });
-    return host;
-  }
-
-  function buildMobileWatermark() {
-    var elements = createHost(true);
-    var host = elements.host;
-    var container = elements.container;
-    var items = [];
-    // Miaoda's Doubao mobile watermark intentionally omits the download row.
-    items.push(buildReportRow());
-    function cleanup() {
-      document.removeEventListener('click', onOutsideClick);
-      host.remove();
-    }
-    var menu = buildMenu(items, buildDismissRow(cleanup));
-    var pill = buildPill(false, cleanup);
-    container.appendChild(menu);
-    container.appendChild(pill);
-
-    function setOpen(open) {
-      menu.classList.toggle('open', open);
-      pill.setAttribute('aria-expanded', open ? 'true' : 'false');
-    }
-    pill.addEventListener('click', function (event) {
-      event.stopPropagation();
-      setOpen(!menu.classList.contains('open'));
-    });
-    function onOutsideClick() { setOpen(false); }
-    document.addEventListener('click', onOutsideClick);
-    return host;
-  }
-
-  function mount() {
-    if (!document.body || document.querySelector(hostSelector)) return;
-    document.body.appendChild(isMobile() ? buildMobileWatermark() : buildDesktopWatermark());
-  }
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', mount, { once: true });
-  } else {
-    mount();
-  }
-})
-({"text":"Dola AI 生成","imageURL":"https://sf16-sg.tiktokcdn.com/obj/eden-sg/ulogpquha/Dola AI.svg","downloadURL":"https://www.dola.com/download","reportEndpoint":"/alice/report/create","reportEntityID":"VRn1hj6nOtbdROmeNG4lIlozggc","reportType":35,"downloadText":"Download Dola Desktop","reportText":"Report","reportSuccessText":"Report submitted","reportFailureText":"System error. Try again later.","dismissText":"Don't show again","closeText":"Close","direction":"ltr"});</script>
 </head>
 <body>
 
@@ -1101,6 +816,10 @@ body{overflow-x:hidden}
           </div>
           <input id="noteTitle" maxlength="90" placeholder="标题，例如：版式作业评分标准">
           <textarea id="noteBody" placeholder="记下老师原话、deadline、评分点、参考链接……"></textarea>
+          <div class="ed-sub-row">
+            <label>子区域</label>
+            <select id="edSub"></select>
+          </div>
           <div class="ed-imgbar">
             <button type="button" class="ghost-btn" id="noteImgBtn">＋ 插入图片</button>
             <span class="ed-img-n" id="noteImgN"></span>
@@ -1268,6 +987,8 @@ var tagSel = '全部';
 var timer = { mode: 25, left: 25 * 60, running: false, tick: null, endAt: 0 };
 var baseTitle = document.title;
 var curCom = (Array.isArray(state.coms) && state.coms.length) ? state.coms[0].id : COMMUNITIES[0].id;
+var curSub = '';
+var openComs = {};
 var editId = null;
 var searchTerm = '';
 var viewLang = state.viewLang || 'zh';
@@ -1620,8 +1341,9 @@ function deleteTask(id) {
 /* ===== 笔记 ===== */
 function comList() {
   if (!Array.isArray(state.coms)) {
-    state.coms = COMMUNITIES.map(function (c) { return { id: c.id, cn: c.cn }; });
+    state.coms = COMMUNITIES.map(function (c) { return { id: c.id, cn: c.cn, subs: [] }; });
   }
+  state.coms.forEach(function (c) { if (!Array.isArray(c.subs)) c.subs = []; });
   return state.coms;
 }
 function comById(id) {
@@ -1630,6 +1352,67 @@ function comById(id) {
     if (arr[i].id === id) return arr[i];
   }
   return null;
+}
+function subById(cid, sid) {
+  var c = comById(cid);
+  if (!c) return null;
+  for (var i = 0; i < c.subs.length; i++) {
+    if (c.subs[i].id === sid) return c.subs[i];
+  }
+  return null;
+}
+function subNoteCount(cid, sid) {
+  return (state.notes[cid] || []).filter(function (n) { return n.sub === sid; }).length;
+}
+function addSub(cid) {
+  var c = comById(cid);
+  if (!c) return;
+  var name = (prompt('给「' + c.cn + '」建一个子区域，例如：第1周 / 作业 / 课堂练习') || '').trim();
+  if (!name) return;
+  if (name.length > 10) { showToast('名字太长', '10 个字以内就好。'); return; }
+  if (c.subs.some(function (s) { return s.cn === name; })) { showToast('名字重复了', '这个子区域已经存在。'); return; }
+  var sid = 's-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  c.subs.push({ id: sid, cn: name });
+  openComs[cid] = true;
+  curCom = cid;
+  curSub = sid;
+  saveState();
+  renderCommunities();
+  renderNotes();
+  updateRecCom();
+  showToast('已新建子区域「' + name + '」', '新笔记会默认保存到这里。');
+}
+function renameSub(cid, sid) {
+  var c = comById(cid);
+  var s = subById(cid, sid);
+  if (!c || !s) return;
+  var name = (prompt('修改子区域名：', s.cn) || '').trim();
+  if (!name || name === s.cn) return;
+  if (name.length > 10) { showToast('名字太长', '10 个字以内就好。'); return; }
+  if (c.subs.some(function (x) { return x.cn === name; })) { showToast('名字重复了', '换一个不一样的名字。'); return; }
+  s.cn = name;
+  saveState();
+  renderCommunities();
+  renderNotes();
+  showToast('子区域已改名', name);
+}
+function removeSub(cid, sid) {
+  var s = subById(cid, sid);
+  if (!s) return;
+  var used = subNoteCount(cid, sid);
+  var msg = used
+    ? '删除子区域「' + s.cn + '」？其中 ' + used + ' 条笔记会移到频道默认分组（笔记本身不会删）。'
+    : '删除子区域「' + s.cn + '」？';
+  if (!confirm(msg)) return;
+  (state.notes[cid] || []).forEach(function (n) { if (n.sub === sid) n.sub = ''; });
+  var c = comById(cid);
+  c.subs = c.subs.filter(function (x) { return x.id !== sid; });
+  if (curSub === sid) curSub = '';
+  saveState();
+  renderCommunities();
+  renderNotes();
+  updateRecCom();
+  showToast('已删除子区域', used ? '相关笔记保留在频道默认分组里。' : '');
 }
 function addCom() {
   var name = (prompt('给新频道起个名字，例如：速写 / 摄影 / 英语') || '').trim();
@@ -1640,8 +1423,9 @@ function addCom() {
     return;
   }
   var id = 'u-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
-  state.coms.push({ id: id, cn: name });
+  state.coms.push({ id: id, cn: name, subs: [] });
   curCom = id;
+  curSub = '';
   searchTerm = '';
   var si = document.getElementById('noteSearch');
   if (si) si.value = '';
@@ -1666,6 +1450,7 @@ function removeCom(id) {
   state.coms = list.filter(function (x) { return x.id !== id; });
   delete state.notes[id];
   if (curCom === id) curCom = state.coms[0].id;
+  curSub = '';
   saveState();
   renderCommunities();
   renderNotes();
@@ -1703,7 +1488,13 @@ function renderCommunities() {
   box.innerHTML = '';
   comList().forEach(function (c) {
     var b = document.createElement('button');
-    b.className = 'ns-item' + (c.id === curCom ? ' on' : '');
+    b.type = 'button';
+    b.className = 'ns-item' + (c.id === curCom && !curSub ? ' on' : '');
+
+    var arrow = document.createElement('span');
+    arrow.className = 'ns-arrow';
+    arrow.textContent = openComs[c.id] ? '▾' : '▸';
+    arrow.title = '展开 / 收起子区域';
 
     var cn = document.createElement('span');
     cn.className = 'ns-cn';
@@ -1712,6 +1503,11 @@ function renderCommunities() {
     var n = document.createElement('span');
     n.className = 'ns-n';
     n.textContent = (state.notes[c.id] || []).length;
+
+    var sadd = document.createElement('span');
+    sadd.className = 'ns-sadd';
+    sadd.textContent = '＋';
+    sadd.title = '在这个频道里新建子区域';
 
     var ren = document.createElement('span');
     ren.className = 'ns-e';
@@ -1723,11 +1519,22 @@ function renderCommunities() {
     del.textContent = '×';
     del.title = '删除频道';
 
+    b.appendChild(arrow);
     b.appendChild(cn);
     b.appendChild(n);
+    b.appendChild(sadd);
     b.appendChild(ren);
     b.appendChild(del);
 
+    arrow.addEventListener('click', function (e) {
+      e.stopPropagation();
+      openComs[c.id] = !openComs[c.id];
+      renderCommunities();
+    });
+    sadd.addEventListener('click', function (e) {
+      e.stopPropagation();
+      addSub(c.id);
+    });
     ren.addEventListener('click', function (e) {
       e.stopPropagation();
       renameCom(c.id);
@@ -1737,9 +1544,9 @@ function renderCommunities() {
       removeCom(c.id);
     });
     b.addEventListener('click', function () {
-      if (c.id === curCom) return;
       if (recOn) stopRec(false);
       curCom = c.id;
+      curSub = '';
       searchTerm = '';
       document.getElementById('noteSearch').value = '';
       closeEditor();
@@ -1748,6 +1555,46 @@ function renderCommunities() {
       updateRecCom();
     });
     box.appendChild(b);
+
+    if (openComs[c.id]) {
+      c.subs.forEach(function (s) {
+        var sb = document.createElement('button');
+        sb.type = 'button';
+        sb.className = 'ns-sub' + (c.id === curCom && curSub === s.id ? ' on' : '');
+        var scn = document.createElement('span');
+        scn.className = 'ns-cn';
+        scn.textContent = s.cn;
+        var sn = document.createElement('span');
+        sn.className = 'ns-n';
+        sn.textContent = subNoteCount(c.id, s.id);
+        var sren = document.createElement('span');
+        sren.className = 'ns-e';
+        sren.textContent = '✎';
+        sren.title = '修改子区域名';
+        var sdel = document.createElement('span');
+        sdel.className = 'ns-x';
+        sdel.textContent = '×';
+        sdel.title = '删除子区域';
+        sb.appendChild(scn);
+        sb.appendChild(sn);
+        sb.appendChild(sren);
+        sb.appendChild(sdel);
+        sren.addEventListener('click', function (e) { e.stopPropagation(); renameSub(c.id, s.id); });
+        sdel.addEventListener('click', function (e) { e.stopPropagation(); removeSub(c.id, s.id); });
+        sb.addEventListener('click', function () {
+          if (recOn) stopRec(false);
+          curCom = c.id;
+          curSub = s.id;
+          searchTerm = '';
+          document.getElementById('noteSearch').value = '';
+          closeEditor();
+          renderCommunities();
+          renderNotes();
+          updateRecCom();
+        });
+        box.appendChild(sb);
+      });
+    }
   });
 
   var add = document.createElement('button');
@@ -1770,19 +1617,22 @@ function renderNotes() {
     comList().forEach(function (c) {
       (state.notes[c.id] || []).forEach(function (n) {
         var hay = [n.title, n.body, n.en && n.en.body, n.ms && n.ms.body].join(' ').toLowerCase();
-        if (hay.indexOf(q) >= 0) rows.push({ n: n, cid: c.id });
+        if (hay.indexOf(q) >= 0) rows.push({ n: n, cid: c.id, sub: n.sub || '' });
       });
     });
     rows.sort(function (a, b) { return b.n.ts - a.n.ts; });
   } else {
     notesOf(curCom).slice().sort(function (a, b) { return b.ts - a.ts; }).forEach(function (n) {
-      rows.push({ n: n, cid: curCom });
+      if (curSub && n.sub !== curSub) return;
+      rows.push({ n: n, cid: curCom, sub: n.sub || '' });
     });
   }
 
   if (!rows.length) {
     empty.style.display = 'block';
-    document.getElementById('noteEmptyTitle').textContent = q ? '没有找到相关笔记' : '这个频道还没笔记';
+    document.getElementById('noteEmptyTitle').textContent = q
+      ? '没有找到相关笔记'
+      : (curSub && subById(curCom, curSub) ? '这个子区域还没笔记' : '这个频道还没笔记');
     return;
   }
   empty.style.display = 'none';
@@ -1848,7 +1698,8 @@ function renderNotes() {
 
     var ncm = document.createElement('span');
     ncm.className = 'ncm';
-    ncm.textContent = c ? c.cn : '其他';
+    var sn = r.sub ? subById(r.cid, r.sub) : null;
+    ncm.textContent = c ? (c.cn + (sn ? ' · ' + sn.cn : '')) : '其他';
 
     var tag = document.createElement('span');
     if (miss.length) {
@@ -2002,7 +1853,28 @@ function openNoteEditor(n) {
   ed.classList.add('open');
   setEdLang('zh', true);
   var c = comById(curCom);
-  document.getElementById('edHint').textContent = '保存到：' + (c ? c.cn : '—');
+  var sel = document.getElementById('edSub');
+  sel.innerHTML = '';
+  var opt0 = document.createElement('option');
+  opt0.value = '';
+  opt0.textContent = '默认分组（不分子区域）';
+  sel.appendChild(opt0);
+  if (c) c.subs.forEach(function (s) {
+    var o = document.createElement('option');
+    o.value = s.id;
+    o.textContent = s.cn;
+    sel.appendChild(o);
+  });
+  var wantSub = n ? (n.sub || '') : curSub;
+  if (wantSub && !subById(curCom, wantSub)) {
+    var ox = document.createElement('option');
+    ox.value = wantSub;
+    ox.textContent = '（旧分组）';
+    sel.appendChild(ox);
+  }
+  sel.value = wantSub;
+  var sn = sel.value ? subById(curCom, sel.value) : null;
+  document.getElementById('edHint').textContent = '保存到：' + (c ? c.cn : '—') + (sn ? ' · ' + sn.cn : '');
   ed.scrollIntoView({ behavior: 'smooth', block: 'center' });
   setTimeout(function () {
     document.getElementById('noteTitle').focus();
@@ -2044,16 +1916,20 @@ function saveNote() {
     note.en = { title: (edBuf.en.title || '').trim(), body: edBuf.en.body || '' };
     note.ms = { title: (edBuf.ms.title || '').trim(), body: edBuf.ms.body || '' };
     note.imgs = edImgs.slice();
+    note.sub = document.getElementById('edSub').value || '';
     showToast('已更新', '这条笔记改好了。');
   } else {
     note = {
       id: Date.now(), title: title || '无标题', body: body, ts: Date.now(),
+      sub: document.getElementById('edSub').value || '',
       imgs: edImgs.slice(),
       en: { title: (edBuf.en.title || '').trim(), body: edBuf.en.body || '' },
       ms: { title: (edBuf.ms.title || '').trim(), body: edBuf.ms.body || '' }
     };
     notesOf(curCom).unshift(note);
-    showToast('已保存到「' + (comById(curCom) ? comById(curCom).cn : '笔记') + '」', title || body.slice(0, 20));
+    var sc = comById(curCom);
+    var ss = note.sub ? subById(curCom, note.sub) : null;
+    showToast('已保存到「' + (sc ? sc.cn : '笔记') + (ss ? ' · ' + ss.cn : '') + '」', title || body.slice(0, 20));
   }
 
   document.getElementById('noteTitle').value = '';
@@ -2605,7 +2481,8 @@ function cleanText(t) {
 function updateRecCom() {
   var el = document.getElementById('recCom');
   var c = comById(curCom);
-  if (el) el.textContent = c ? c.cn : '—';
+  var s = curSub ? subById(curCom, curSub) : null;
+  if (el) el.textContent = c ? (c.cn + (s ? ' · ' + s.cn : '')) : '—';
 }
 function setRecUI(on) {
   var dot = document.getElementById('recDot');
@@ -2772,7 +2649,6 @@ function organizeSpeech() {
   openNoteEditor(null);
   document.getElementById('noteTitle').value = cname + ' · 语音整理 ' + stamp;
   document.getElementById('noteBody').value = body;
-  document.getElementById('edHint').textContent = '保存到：' + cname;
   showToast('已整理 ' + lines.length + ' 句语音', '所有句子都已纳入，确认后点保存，会自动补上 EN / BM。');
 }
 
@@ -4342,6 +4218,7 @@ document.getElementById('noteList').addEventListener('click', function (e) {
       (state.notes[c.id] || []).forEach(function (n) { if (n.id === id) found = n; });
     });
     if (!found) return;
+    curSub = found.sub || '';
     if (cid !== curCom) {
       curCom = cid;
       searchTerm = '';
@@ -4604,7 +4481,7 @@ function initAuth() {
     document.body.classList.add('auth-lock');
     if (gate) gate.style.display = 'flex';
     // 未登录：禁用主要输入与操作控件，点击/聚焦一律回到登录门（捕获拦截器兜底其余控件）
-    ['mkDate', 'mkMin', 'bdSize', 'taskInput', 'noteSearch', 'recPaste', 'noteTitle', 'noteBody', 'skSearch', 'syncCode']
+    ['mkDate', 'mkMin', 'bdSize', 'taskInput', 'noteSearch', 'recPaste', 'noteTitle', 'noteBody', 'skSearch', 'syncCode', 'edSub']
       .forEach(function (id) { var el = document.getElementById(id); if (el) el.disabled = true; });
     ['addBtn', 'newNoteBtn', 'recBtn', 'recClearAll', 'icsBtn', 'noteImgBtn']
       .forEach(function (id) { var el = document.getElementById(id); if (el) el.disabled = true; });
