@@ -298,9 +298,9 @@ body.auth-lock{overflow:hidden}
 .mode:hover{border-color:#e9bcb3}
 .mode.on{background:var(--accent);border-color:var(--accent);color:#fff}
 .mode:disabled{opacity:.5;cursor:not-allowed}
-.timer{font-family:var(--serif);font-size:clamp(60px,11vw,96px);font-weight:600;line-height:1;color:var(--ink);letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.timer{font-family:var(--serif);font-size:84px;font-weight:600;line-height:1;color:var(--ink);letter-spacing:.02em;font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1;width:min(300px,78vw);aspect-ratio:1/1;margin:0 auto;display:grid;place-items:center}
 .timer.run{color:var(--accent-deep)}
-.timer-line{height:2px;background:#f7e4df;border-radius:1px;margin:20px auto 22px;max-width:320px;overflow:hidden}
+.timer-line{height:2px;background:#f7e4df;border-radius:1px;margin:12px auto 22px;width:min(300px,78vw);overflow:hidden}
 .timer-line i{display:block;height:100%;width:0;background:var(--accent);transition:width .9s linear}
 .focus-actions{display:flex;justify-content:center;gap:10px}
 .focus-hint{font-size:11.5px;color:var(--mute);margin-top:16px;line-height:1.9}
@@ -326,6 +326,9 @@ body.auth-lock{overflow:hidden}
 .cal-cell.today{border-color:var(--accent);background:var(--accent-soft)}
 .cal-cell.sel{background:#fff;border-color:var(--accent-deep);box-shadow:0 4px 12px rgba(217,31,16,.12)}
 .cal-cell .hn{font-size:8.5px;line-height:1.2;color:var(--accent-deep);letter-spacing:.02em;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cal-cell .mn{font-size:8.5px;line-height:1.2;color:#2f8f6b;letter-spacing:.02em;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cal-hol.note b{color:#2f8f6b}
+.cal-hol.note span{color:#5c6f66}
 .cal-month-list{margin:12px 0 6px;border-top:1px dashed var(--line);padding-top:10px;display:flex;flex-direction:column;gap:5px;max-height:96px;overflow:auto}
 .cal-hol{display:flex;gap:8px;font-size:11px;line-height:1.5;color:#6b625d}
 .cal-hol b{flex:none;font-size:10.5px;color:var(--accent-deep);font-weight:500;min-width:36px}
@@ -343,6 +346,31 @@ body.auth-lock{overflow:hidden}
 .cal-auth-row input{flex:1;min-width:0;border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:12.5px;outline:none}
 .cal-auth-row input:focus{border-color:var(--accent)}
 .cal-foot{font-size:10px;color:var(--mute);line-height:1.7;margin-top:10px}
+.rec-form{background:#fffdfc;border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:12px}
+.rec-row{display:flex;gap:10px;align-items:center;margin-bottom:8px;flex-wrap:wrap}
+#recTitle{flex:1;min-width:180px;border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-size:12.5px;background:#fff;color:var(--ink);outline:none}
+.rec-allday{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;color:#6b625d;white-space:nowrap}
+#recTime{border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:12.5px;background:#fff;color:var(--ink)}
+#recTime:disabled{background:#f7efed;color:#b0a49f}
+#recDetail{width:100%;border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-size:12.5px;background:#fff;color:var(--ink);resize:vertical;outline:none}
+#recTitle:focus,#recDetail:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(245,45,26,.08)}
+.rec-actions{display:flex;align-items:center;gap:12px;margin-top:10px;flex-wrap:wrap}
+.rec-hint{font-size:10.5px;color:var(--mute)}
+.rec-list{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.rec-empty{font-size:11.5px;color:var(--mute);border:1px dashed #f0d4cd;border-radius:10px;padding:14px;text-align:center}
+.rec-card{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:11px;padding:11px 13px}
+.rec-badge{flex:none;font-size:9.5px;letter-spacing:.08em;border-radius:10px;padding:3px 8px;background:var(--accent-soft);color:var(--accent-deep);white-space:nowrap}
+.rec-badge.time{background:#e8f3ef;color:#2f8f6b}
+.rec-mini{flex:none;font-size:9.5px;border-radius:9px;padding:1px 7px;background:#e8f3ef;color:#2f8f6b;white-space:nowrap}
+.rec-main{flex:1;min-width:0}
+.rec-title{font-size:12.5px;font-weight:600;color:var(--ink);line-height:1.5;word-break:break-word}
+.rec-detail{font-size:11.5px;color:#6b625d;line-height:1.7;white-space:pre-wrap;word-break:break-word;margin-top:2px}
+.rec-del{flex:none;color:#c8bbb5;font-size:15px;padding:0 2px;line-height:1.4}
+.rec-del:hover{color:var(--accent-deep)}
+.legacy-note{border-top:1px dashed var(--line);padding-top:10px}
+.legacy-head{font-size:10.5px;letter-spacing:.12em;color:var(--mute);margin-bottom:8px}
+.legacy-note textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-size:12.5px;background:#fffdfc;resize:vertical;outline:none}
+@media (max-width:640px){.rec-row #recTitle{flex:1 1 100%}}
 .guest-btn{width:100%;margin-top:10px;border:1px solid var(--line);background:#fff;border-radius:22px;padding:10px 20px;font-size:12.5px;letter-spacing:.08em;color:#6b625d;cursor:pointer;transition:.2s}
 .guest-btn:hover{border-color:var(--accent);color:var(--accent-deep)}
 @media (max-width:720px){.cal-cell{min-height:28px;padding:2px 3px;font-size:10.5px}.cal-cell .hn{display:none}}
@@ -572,7 +600,8 @@ body{overflow-x:hidden}
   .add-row input{flex:1 1 100%}
   .add-row .btn-main{flex:1 1 100%}
   .modal-box{padding:16px}
-  .timer{font-size:clamp(44px,15vw,80px)}
+  .timer{font-size:56px;width:min(260px,82vw)}
+  .timer-line{width:min(260px,82vw)}
   .cards-zone .btn-main{width:100%}
   .cal-tools .ghost-btn{flex:1 1 auto;text-align:center}
 }
@@ -684,13 +713,29 @@ body{overflow-x:hidden}
             <b id="calEdDate">—</b>
             <span class="cal-ed-lock" id="calEdLock"></span>
           </div>
-          <textarea id="calNote" rows="2" maxlength="300" placeholder="给这一天写备注：作业截止、约练、纪念日……"></textarea>
-          <div class="cal-ed-actions">
-            <button class="btn-main" id="calSave">保存备注</button>
-            <button class="ghost-btn" id="calDel">清除</button>
+          <div class="rec-form">
+            <div class="rec-row">
+              <input id="recTitle" maxlength="60" placeholder="记录标题，例如：交 VI 第 2 稿">
+              <label class="rec-allday"><input type="checkbox" id="recAllDay" checked>全天</label>
+              <input type="time" id="recTime" disabled aria-label="记录时间">
+            </div>
+            <textarea id="recDetail" rows="2" maxlength="300" placeholder="补充内容（可选）：要求、地点、提醒……"></textarea>
+            <div class="rec-actions">
+              <button class="btn-main" id="recAdd">添加记录</button>
+              <span class="rec-hint">同一天可以不限条数继续添加</span>
+            </div>
+          </div>
+          <div class="rec-list" id="recList"></div>
+          <div class="legacy-note">
+            <div class="legacy-head">旧版单日备注（自动保留）</div>
+            <textarea id="calNote" rows="2" maxlength="300" placeholder="给这一天写备注：作业截止、约练、纪念日……"></textarea>
+            <div class="cal-ed-actions">
+              <button class="ghost-btn" id="calSave">保存旧备注</button>
+              <button class="ghost-btn" id="calDel">清除旧备注</button>
+            </div>
           </div>
         </div>
-        <p class="cal-foot">红色小点＝马来西亚公共／州属假期，绿色小点＝你的备注。「导入 .ics」只追加日程到对应日期，不会覆盖或删除原有备注；伊斯兰节日依月相观测可能前后一日，以 JAKIM 官方公告为准。</p>
+        <p class="cal-foot">红色点＝马来西亚公共／州属假期，绿色记录＝当天事项。点日期后可添加「全天」或指定时间的记录，同一天不限条数；旧版备注自动保留。「导入 .ics」只追加记录，不覆盖旧备注；伊斯兰节日依月相观测可能前后一日，以 JAKIM 官方公告为准。</p>
       </div>
     </div>
   </div>
@@ -1258,8 +1303,9 @@ function loadState() {
         coms: Array.isArray(s.coms) ? s.coms : null,
         cal: s.cal && typeof s.cal === 'object' ? {
           notes: s.cal.notes && typeof s.cal.notes === 'object' ? s.cal.notes : {},
+          days: s.cal.days && typeof s.cal.days === 'object' ? s.cal.days : {},
           pass: typeof s.cal.pass === 'string' ? s.cal.pass : ''
-        } : { notes: {}, pass: '' },
+        } : { notes: {}, days: {}, pass: '' },
         timer: s.timer && typeof s.timer === 'object' ? {
           mode: typeof s.timer.mode === 'number' ? s.timer.mode : 25,
           left: typeof s.timer.left === 'number' ? s.timer.left : 25 * 60,
@@ -1271,7 +1317,7 @@ function loadState() {
       };
     }
   } catch (e) {}
-  return { tasks: [], log: {}, sessions: 0, lastQuote: -1, notes: {}, coms: null, cal: { notes: {}, pass: '' }, timer: null, viewLang: 'zh', pubWall: [] };
+  return { tasks: [], log: {}, sessions: 0, lastQuote: -1, notes: {}, coms: null, cal: { notes: {}, days: {}, pass: '' }, timer: null, viewLang: 'zh', pubWall: [] };
 }
 function saveState() {
   try { localStorage.setItem(KEY, JSON.stringify(state)); }
@@ -2307,6 +2353,20 @@ function calHolidayMap(y, m) {
   });
   return map;
 }
+function calDays() {
+  state.cal.days = state.cal.days || {};
+  return state.cal.days;
+}
+function calRecords(k) {
+  var out = (calDays()[k] || []).slice();
+  var legacy = (state.cal.notes || {})[k] || '';
+  if (legacy.trim()) out.push({ id: 'legacy-' + k, title: '旧备注', detail: legacy, time: '', allDay: true, legacy: true });
+  out.sort(function (a, b) {
+    if (!!a.allDay !== !!b.allDay) return a.allDay ? -1 : 1;
+    return (a.time || '99:99').localeCompare(b.time || '99:99');
+  });
+  return out;
+}
 function renderCal() {
   var y = calView.getFullYear(), m = calView.getMonth();
   document.getElementById('calTitle').textContent = y + '年' + (m + 1) + '月';
@@ -2326,18 +2386,20 @@ function renderCal() {
     else { dayNum = i - startDow + 1; k = y + '-' + String(m + 1).padStart(2, '0') + '-' + String(dayNum).padStart(2, '0'); }
     cell.className = 'cal-cell';
     if (!inMonth) cell.classList.add('out');
-    if (k && holMap[k]) {
-      cell.classList.add('hol');
-      cell.title = holMap[k].map(function (h) { return h.zh + ' · ' + h.ms; }).join('\n');
-    }
-    if (k && (state.cal.notes || {})[k] && (state.cal.notes[k] || '').trim()) cell.classList.add('mine');
+    if (k && holMap[k]) cell.classList.add('hol');
+    if (k && calRecords(k).length) cell.classList.add('mine');
     if (k === dkey()) cell.classList.add('today');
     if (k === calSel) cell.classList.add('sel');
     cell.dataset.k = k;
     var n = document.createElement('span'); n.textContent = dayNum; cell.appendChild(n);
-    if (k && holMap[k]) {
-      var hn = document.createElement('span'); hn.className = 'hn'; hn.textContent = holMap[k][0].zh; cell.appendChild(hn);
-    }
+    var recs = k ? calRecords(k) : [];
+    var tips = [];
+    if (k && holMap[k]) tips.push(holMap[k].map(function (h) { return h.zh + ' · ' + h.ms; }).join('\n'));
+    recs.forEach(function (r) {
+      var main = r.title || calShortText(r.detail, 38);
+      tips.push((r.allDay ? '全天' : (r.time || '时间')) + ' ' + main);
+    });
+    if (tips.length) cell.title = tips.join('\n');
     g.appendChild(cell);
   }
   renderCalList(y, m);
@@ -2345,14 +2407,18 @@ function renderCal() {
 }
 function renderCalList(y, m) {
   var map = calHolidayMap(y, m);
-  var keys = Object.keys(map).sort();
   var el = document.getElementById('calList');
   el.innerHTML = '';
-  if (!keys.length) {
-    el.innerHTML = '<div class="cal-hol"><b>—</b><span>本月没有公共假期安排</span></div>';
+  var prefix = y + '-' + String(m + 1).padStart(2, '0');
+  var recRows = [];
+  Object.keys(calDays()).filter(function (k) { return k.indexOf(prefix) === 0; }).forEach(function (k) {
+    calRecords(k).forEach(function (r) { recRows.push({ k: k, r: r }); });
+  });
+  if (!Object.keys(map).length && !recRows.length) {
+    el.innerHTML = '<div class="cal-hol"><b>—</b><span>本月没有公共假期安排，也没有日历记录</span></div>';
     return;
   }
-  keys.forEach(function (k) {
+  Object.keys(map).sort().forEach(function (k) {
     map[k].forEach(function (h) {
       var row = document.createElement('div');
       row.className = 'cal-hol' + (h.type === 'state' ? ' state' : '');
@@ -2361,20 +2427,112 @@ function renderCalList(y, m) {
       row.appendChild(b); row.appendChild(t); el.appendChild(row);
     });
   });
+  recRows.sort(function (a, b) {
+    if (a.k !== b.k) return a.k.localeCompare(b.k);
+    return (a.r.time || '99:99').localeCompare(b.r.time || '99:99');
+  }).forEach(function (o) {
+    var row = document.createElement('div');
+    row.className = 'cal-hol note rec';
+    var b = document.createElement('b'); b.textContent = o.k.slice(5).replace('-', '/');
+    var badge = document.createElement('span');
+    badge.className = 'rec-mini';
+    badge.textContent = o.r.allDay ? '全天' : (o.r.time || '');
+    var t = document.createElement('span');
+    var main = o.r.title || calShortText(o.r.detail, 38);
+    if (o.r.title && o.r.detail) main += ' — ' + calShortText(o.r.detail, 26);
+    t.textContent = main;
+    row.appendChild(b); row.appendChild(badge); row.appendChild(t); el.appendChild(row);
+  });
 }
 function renderCalEditor() {
   var notes = (state.cal && state.cal.notes) || {};
   var d = new Date(calSel + 'T00:00:00');
   document.getElementById('calEdDate').textContent = calSel + ' · 周' + WEEK_CN2[d.getDay()];
+  var list = document.getElementById('recList');
+  var recs = calRecords(calSel);
+  list.innerHTML = '';
+  if (!recs.length) {
+    list.innerHTML = '<div class="rec-empty">这一天还没有记录：可勾「全天」，或选择具体时间后添加。</div>';
+  }
+  recs.forEach(function (r) {
+    var card = document.createElement('div');
+    card.className = 'rec-card';
+    var badge = document.createElement('span');
+    badge.className = 'rec-badge' + (r.allDay ? '' : ' time');
+    badge.textContent = r.allDay ? '全天' : (r.time || '');
+    var main = document.createElement('div');
+    main.className = 'rec-main';
+    if (r.title) {
+      var t = document.createElement('div');
+      t.className = 'rec-title';
+      t.textContent = r.title;
+      main.appendChild(t);
+    }
+    if (r.detail) {
+      var dt = document.createElement('div');
+      dt.className = 'rec-detail';
+      dt.textContent = r.detail;
+      main.appendChild(dt);
+    }
+    card.appendChild(badge);
+    card.appendChild(main);
+    if (!r.legacy) {
+      var del = document.createElement('button');
+      del.className = 'rec-del';
+      del.type = 'button';
+      del.textContent = '×';
+      del.title = '删除这条记录';
+      del.addEventListener('click', function () { calDeleteRecord(r.id); });
+      card.appendChild(del);
+    }
+    list.appendChild(card);
+  });
   var ta = document.getElementById('calNote');
   ta.value = notes[calSel] || '';
   var can = !!SB_SESS;
   ta.disabled = !can;
   document.getElementById('calSave').disabled = !can;
   document.getElementById('calDel').disabled = !can;
+  ['recTitle', 'recDetail', 'recTime', 'recAllDay', 'recAdd'].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) el.disabled = !can;
+  });
+  document.getElementById('recTime').disabled = document.getElementById('recAllDay').checked || !can;
   document.getElementById('calEdLock').textContent = SB_SESS
-    ? '已登录 · 备注随账号云端同步'
-    : '未登录 · 注册或登录后才能写日历备注';
+    ? '已登录 · 记录随账号云端同步'
+    : '未登录 · 注册或登录后才能添加日历记录';
+}
+function calClearRecForm() {
+  document.getElementById('recTitle').value = '';
+  document.getElementById('recDetail').value = '';
+  document.getElementById('recTime').value = '';
+  document.getElementById('recAllDay').checked = true;
+  document.getElementById('recTime').disabled = true;
+}
+function calAddRecord() {
+  if (!SB_SESS) { showToast('请先登录', '登录后才能添加日历记录。'); return; }
+  var title = document.getElementById('recTitle').value.trim();
+  var detail = document.getElementById('recDetail').value.trim();
+  var allDay = document.getElementById('recAllDay').checked;
+  var time = allDay ? '' : document.getElementById('recTime').value;
+  if (!title && !detail) { showToast('先写标题或内容', '例如：交稿、练琴、小组讨论。'); return; }
+  if (!allDay && !time) { showToast('选择时间', '勾选「全天」，或点时间框选择具体时刻。'); return; }
+  var list = calDays()[calSel] || [];
+  list.push({ id: 'r' + Date.now() + Math.floor(Math.random() * 9999), title: title, detail: detail, time: time, allDay: allDay });
+  calDays()[calSel] = list;
+  saveState();
+  renderCal();
+  calClearRecForm();
+  showToast('记录已添加', '同一天还可以继续添加多条。');
+}
+function calDeleteRecord(id) {
+  var list = calDays()[calSel] || [];
+  var next = list.filter(function (r) { return r.id !== id; });
+  if (next.length) calDays()[calSel] = next;
+  else delete calDays()[calSel];
+  saveState();
+  renderCal();
+  showToast('记录已删除', '旧版备注和其他记录不受影响。');
 }
 function calShift(delta) {
   calView.setMonth(calView.getMonth() + delta);
@@ -2426,6 +2584,20 @@ function downloadICS() {
     ev.push('DESCRIPTION:' + calEscape(t));
     ev.push('END:VEVENT');
   });
+  Object.keys(calDays()).forEach(function (k) {
+    (calDays()[k] || []).forEach(function (r) {
+      var title = (r.title || '').trim() || calShortText(r.detail, 80);
+      if (!title) return;
+      ev.push('BEGIN:VEVENT');
+      ev.push('UID:rec-' + r.id + '@sustudy.local');
+      ev.push('DTSTAMP:20260101T000000Z');
+      if (r.allDay) ev.push('DTSTART;VALUE=DATE:' + calIcsDate(k));
+      else ev.push('DTSTART;TZID=Asia/Kuala_Lumpur:' + calIcsDate(k) + 'T' + (r.time || '09:00').replace(':', '') + '00');
+      ev.push('SUMMARY:' + calEscape(title));
+      if (r.detail) ev.push('DESCRIPTION:' + calEscape(r.detail));
+      ev.push('END:VEVENT');
+    });
+  });
   ev.push('END:VCALENDAR');
   var blob = new Blob([ev.join('\r\n')], { type: 'text/calendar;charset=utf-8' });
   var a = document.createElement('a');
@@ -2447,15 +2619,36 @@ function calUnfoldICS(text) {
   if (cur) out.push(cur);
   return out;
 }
+function calShortText(t, max) {
+  var s = String(t || '').split('\n').map(function (x) { return x.trim(); }).filter(Boolean).join(' ');
+  return s.length > max ? s.slice(0, max) + '…' : s;
+}
 function calUnescapeICS(s) {
   return String(s || '').replace(/\\,/g, ',').replace(/\\;/g, ';').replace(/\\n/gi, '\n').replace(/\\\\/g, '\\');
 }
 function calICSDate(v) {
-  var m = String(v || '').match(/^(\d{4})(\d{2})(\d{2})/);
+  v = String(v || '').trim();
+  var m = v.match(/^(\d{4})-(\d{2})-(\d{2})/) || v.match(/^(\d{4})(\d{2})(\d{2})/);
   if (!m) return '';
   var y = +m[1], mo = +m[2], d = +m[3];
   if (y < 1900 || y > 2100 || mo < 1 || mo > 12 || d < 1 || d > 31) return '';
   return m[1] + '-' + m[2] + '-' + m[3];
+}
+function calCleanInviteText(text, location) {
+  var s = calUnescapeICS(text || '');
+  var lines = s.split(/\r?\n/).map(function (x) { return x.trim(); }).filter(function (x) {
+    if (!x) return false;
+    if (/^[~:\-\s()（）]+$/.test(x)) return false;
+    if (/^-::~/.test(x)) return false;
+    if (x.indexOf('如需详细了解 Google Meet') >= 0) return false;
+    if (x.indexOf('请勿修改此部分') >= 0) return false;
+    return true;
+  });
+  var seen = {}, out = [];
+  lines.forEach(function (x) { if (!seen[x]) { seen[x] = 1; out.push(x); } });
+  var hasLoc = out.some(function (x) { return location && x.indexOf(location) >= 0; });
+  if (location && !hasLoc) out.unshift('地点：' + location);
+  return out.join('\n');
 }
 function parseICS(text) {
   var lines = calUnfoldICS(text), events = [], ev = null;
@@ -2474,12 +2667,21 @@ function parseICS(text) {
     }
   });
   return events.map(function (ev) {
+    if (((ev.fields.STATUS || [''])[0] || '').toUpperCase() === 'CANCELLED') return null;
     var uid = (ev.fields.UID || [''])[0];
-    var date = calICSDate((ev.fields.DTSTART || [''])[0]);
-    var desc = calUnescapeICS((ev.fields.DESCRIPTION || [''])[0] || '').trim();
+    var startLine = (ev.fields.DTSTART || [''])[0];
+    var date = calICSDate(startLine);
+    var allDay = /VALUE=DATE/i.test(startLine) || !/T\d{4}/i.test(startLine);
+    var tm = '';
+    if (!allDay) {
+      var hm = String(startLine).match(/T(\d{2})(\d{2})/);
+      tm = hm ? hm[1] + ':' + hm[2] : '';
+    }
+    var loc = calUnescapeICS((ev.fields.LOCATION || [''])[0] || '').trim();
+    var desc = calCleanInviteText((ev.fields.DESCRIPTION || [''])[0] || '', loc);
     var summary = calUnescapeICS((ev.fields.SUMMARY || [''])[0] || '').replace(/^📝\s*/, '').trim();
-    return { uid: uid, date: date, text: desc || summary };
-  }).filter(function (e) { return e.date && e.text; });
+    return { uid: uid, date: date, allDay: allDay, time: tm, title: summary, detail: desc };
+  }).filter(function (e) { return e && e.date && (e.title || e.detail); });
 }
 function calImportFile(file) {
   if (!file) return;
@@ -2491,22 +2693,30 @@ function calImportFile(file) {
       return;
     }
     state.cal.notes = state.cal.notes || {};
-    var before = Object.keys(state.cal.notes).length;
-    var added = 0, merged = 0;
+    var beforeNotes = Object.keys(state.cal.notes).filter(function (k) { return (state.cal.notes[k] || '').trim(); }).length;
+    var added = 0;
     events.forEach(function (e) {
       if (/^myhol-/.test(e.uid)) return;
-      if (!state.cal.notes[e.date]) {
-        state.cal.notes[e.date] = e.text;
+      var list = calDays()[e.date] || [];
+      var exists = list.some(function (r) {
+        return r.uid === e.uid || (r.title === e.title && r.detail === e.detail && (r.time || '') === (e.time || ''));
+      });
+      if (!exists) {
+        list.push({
+          id: 'imp-' + Date.now() + '-' + list.length,
+          uid: e.uid || '',
+          title: e.title,
+          detail: e.detail,
+          time: e.time || '',
+          allDay: !!e.allDay
+        });
         added++;
-      } else {
-        merged++;
-        var old = state.cal.notes[e.date];
-        if (old.indexOf(e.text) < 0) state.cal.notes[e.date] = old.replace(/\s+$/, '') + '\n· ' + e.text;
       }
+      calDays()[e.date] = list;
     });
     saveState();
     renderCal();
-    showToast('日历已导入', '原有 ' + before + ' 条备注全部保留；新增 ' + added + ' 条，同日合并 ' + merged + ' 条。');
+    showToast('日历已导入', '原有 ' + beforeNotes + ' 条旧备注全部保留；新增 ' + added + ' 条记录，同一天可多条。');
   };
   fr.onerror = function () { showToast('文件读不出来', '换一个 .ics 文件再试。'); };
   fr.readAsText(file);
@@ -2522,6 +2732,13 @@ document.getElementById('calGrid').addEventListener('click', function (e) {
   if (!c || !c.dataset.k) return;
   calSel = c.dataset.k;
   renderCal();
+});
+document.getElementById('recAdd').addEventListener('click', calAddRecord);
+document.getElementById('recAllDay').addEventListener('change', function () {
+  document.getElementById('recTime').disabled = this.checked;
+});
+document.getElementById('recTitle').addEventListener('keydown', function (e) {
+  if (e.key === 'Enter') calAddRecord();
 });
 document.getElementById('calSave').addEventListener('click', calSaveNote);
 document.getElementById('calDel').addEventListener('click', calClearNote);
@@ -4970,9 +5187,9 @@ function initAuth() {
     document.body.classList.add('auth-lock');
     if (gate) gate.style.display = 'flex';
     // 未登录：禁用主要输入与操作控件，点击/聚焦一律回到登录门（捕获拦截器兜底其余控件）
-    ['mkDate', 'mkMin', 'bdSize', 'taskInput', 'noteSearch', 'recPaste', 'noteTitle', 'noteBody', 'skSearch', 'syncCode', 'edSub', 'wallText']
+    ['mkDate', 'mkMin', 'bdSize', 'taskInput', 'noteSearch', 'recPaste', 'noteTitle', 'noteBody', 'skSearch', 'syncCode', 'edSub', 'wallText', 'recTitle', 'recDetail', 'recTime', 'recAllDay']
       .forEach(function (id) { var el = document.getElementById(id); if (el) el.disabled = true; });
-    ['addBtn', 'newNoteBtn', 'recBtn', 'recClearAll', 'icsBtn', 'calImport', 'noteImgBtn', 'wallPick', 'wallPost', 'wallRefresh']
+    ['addBtn', 'newNoteBtn', 'recBtn', 'recClearAll', 'icsBtn', 'calImport', 'recAdd', 'noteImgBtn', 'wallPick', 'wallPost', 'wallRefresh']
       .forEach(function (id) { var el = document.getElementById(id); if (el) el.disabled = true; });
   }
   var lo = document.getElementById('logoutBtn');
