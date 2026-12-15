@@ -152,6 +152,32 @@ body.auth-lock{overflow:hidden}
 .empty .e2{font-size:12.5px;line-height:2;color:var(--mute)}
 .list-foot{display:flex;justify-content:flex-end;margin-top:14px}
 
+/* ---------- 公共打卡墙 ---------- */
+.wall-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:18px;box-shadow:0 14px 28px rgba(150,32,20,.06)}
+.wall-compose textarea{width:100%;min-height:88px;border:1px solid var(--line);background:#fffdfc;border-radius:10px;padding:12px 14px;font-size:13px;line-height:1.8;resize:vertical;color:var(--ink)}
+.wall-compose textarea::placeholder{color:#b8aca7}
+.wall-compose textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(245,45,26,.08)}
+.wall-tools{display:flex;align-items:center;gap:12px;margin-top:12px;flex-wrap:wrap}
+.wall-note{font-size:10.5px;letter-spacing:.06em;color:var(--mute)}
+.wall-tools .btn-main{margin-left:auto}
+.wall-prev{position:relative;width:64px;height:64px;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:#fff}
+.wall-prev img{width:100%;height:100%;object-fit:cover;display:block}
+.wall-prev button{position:absolute;top:2px;right:2px;width:18px;height:18px;border-radius:50%;background:rgba(40,20,18,.62);color:#fff;font-size:11px;line-height:1;padding:0;cursor:pointer}
+.wall-meta{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:18px 2px 10px}
+#wallCount{font-size:10.5px;letter-spacing:.14em;color:var(--mute);text-transform:uppercase}
+.wall-feed{display:flex;flex-direction:column;gap:12px}
+.wall-item{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.wall-text{font-size:13.5px;line-height:1.85;color:var(--ink);white-space:pre-wrap;word-break:break-word;margin:0 0 8px}
+.wall-img{max-width:220px;max-height:180px;border-radius:10px;border:1px solid var(--line);cursor:zoom-in;object-fit:cover;background:#fff}
+.wall-foot{display:flex;gap:10px;align-items:center;margin-top:10px;color:var(--mute);font-size:10.5px}
+.w-anon{color:var(--accent-deep);background:var(--accent-soft);border-radius:10px;padding:2px 8px;letter-spacing:.08em;white-space:nowrap}
+.w-local{font-size:9.5px;border:1px dashed #e0b89e;color:#b0764f;border-radius:10px;padding:1px 7px;white-space:nowrap}
+.wall-empty{margin-top:14px}
+@media (max-width:640px){
+  .wall-tools .btn-main{width:100%;margin-left:0}
+  .wall-img{max-width:100%}
+}
+
 /* ---------- 笔记 ---------- */
 .notes-grid{display:grid;grid-template-columns:238px 1fr;gap:30px;align-items:start}
 .note-side{border-right:1px solid var(--line);padding-right:22px}
@@ -567,6 +593,7 @@ body{overflow-x:hidden}
       <a href="#focus" class="on">专注</a>
       <a href="#stats">战绩</a>
       <a href="#cards">应援卡</a>
+      <a href="#wall">打卡墙</a>
       <a href="#board">画板</a>
       <a href="#tasks">今日任务</a>
       <a href="#notes">课堂笔记</a>
@@ -645,6 +672,8 @@ body{overflow-x:hidden}
           <button class="ghost-btn cal-today" id="calToday">今天</button>
         </div>
         <div class="cal-tools">
+          <button class="ghost-btn" id="calImport">导入 .ics（保留原备注）</button>
+          <input type="file" id="calFile" accept=".ics,text/calendar,text/plain" hidden>
           <button class="ghost-btn" id="icsBtn">导出 .ics 到系统日历</button>
         </div>
         <div class="cal-week"><span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span></div>
@@ -661,7 +690,7 @@ body{overflow-x:hidden}
             <button class="ghost-btn" id="calDel">清除</button>
           </div>
         </div>
-        <p class="cal-foot">红色小点＝马来西亚公共／州属假期，绿色小点＝你的备注。伊斯兰节日依月相观测可能前后一日，以 JAKIM 官方公告为准。</p>
+        <p class="cal-foot">红色小点＝马来西亚公共／州属假期，绿色小点＝你的备注。「导入 .ics」只追加日程到对应日期，不会覆盖或删除原有备注；伊斯兰节日依月相观测可能前后一日，以 JAKIM 官方公告为准。</p>
       </div>
     </div>
   </div>
@@ -697,6 +726,37 @@ body{overflow-x:hidden}
       <span class="mk-k">分享</span>
       <button class="btn-main share-btn" id="shareBtn">生成打卡图</button>
       <span class="sync-note">一键出竖版长图，小红书 / 朋友圈直接贴。</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 公共打卡墙 ===== -->
+<section class="section" id="wall">
+  <div class="wrap">
+    <div class="sec-head"><h2>公共学习打卡墙</h2><span class="side">Public check-in</span></div>
+    <div class="wall-card">
+      <div class="wall-compose">
+        <textarea id="wallText" maxlength="220" placeholder="匿名写下今天的进度：练了什么、完成了几张稿、卡在哪一步……图片可不加。"></textarea>
+        <div class="wall-tools">
+          <button type="button" class="ghost-btn" id="wallPick">加图片（可不加）</button>
+          <input type="file" id="wallFile" accept="image/*" hidden>
+          <div class="wall-prev" id="wallPrev" hidden>
+            <img id="wallPrevImg" alt="待发布图片预览" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==">
+            <button type="button" id="wallPrevDel" aria-label="移除图片">×</button>
+          </div>
+          <span class="wall-note">匿名发布 · 不显示账号 · 所有打开页面的人都能看到</span>
+          <button class="btn-main" id="wallPost">发出打卡</button>
+        </div>
+      </div>
+      <div class="wall-meta">
+        <span id="wallCount">0 条打卡</span>
+        <button class="ghost-btn" id="wallRefresh">刷新</button>
+      </div>
+      <div class="wall-feed" id="wallFeed"></div>
+      <div class="empty wall-empty" id="wallEmpty">
+        <p class="e1">还没有人打卡</p>
+        <p class="e2">第一条就从你开始，写一句话、配一张练习截图都行；图片可以不放。</p>
+      </div>
     </div>
   </div>
 </section>
@@ -1206,11 +1266,12 @@ function loadState() {
           running: !!s.timer.running,
           endAt: typeof s.timer.endAt === 'number' ? s.timer.endAt : 0
         } : null,
-        viewLang: s.viewLang === 'en' || s.viewLang === 'ms' ? s.viewLang : 'zh'
+        viewLang: s.viewLang === 'en' || s.viewLang === 'ms' ? s.viewLang : 'zh',
+        pubWall: Array.isArray(s.pubWall) ? s.pubWall : []
       };
     }
   } catch (e) {}
-  return { tasks: [], log: {}, sessions: 0, lastQuote: -1, notes: {}, coms: null, cal: { notes: {}, pass: '' }, timer: null, viewLang: 'zh' };
+  return { tasks: [], log: {}, sessions: 0, lastQuote: -1, notes: {}, coms: null, cal: { notes: {}, pass: '' }, timer: null, viewLang: 'zh', pubWall: [] };
 }
 function saveState() {
   try { localStorage.setItem(KEY, JSON.stringify(state)); }
@@ -1266,7 +1327,7 @@ function renderTasks() {
   if (!state.tasks.length) {
     empty.style.display = 'block';
     empty.querySelector('.e1').textContent = '清单还是空的';
-    empty.querySelector('.e2').innerHTML = '先写下第一件小事吧，比如「把版式草图拉出来」。<br>写完一条，今天就正式开机了。';
+    empty.querySelector('.e2').innerHTML = (SB_SESS && SU_USER ? '这份清单只属于当前账号，其他登录账号看不到、需自己新建。<br>' : '') + '先写下第一件小事吧，比如「把版式草图拉出来」。<br>写完一条，今天就正式开机了。';
   } else if (!filtered.length) {
     empty.style.display = 'block';
     empty.querySelector('.e1').textContent = '这个分类还没有任务';
@@ -2376,6 +2437,80 @@ function downloadICS() {
   setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
   showToast('日历文件已导出', 'iPhone 用「文件」打开导入日历；Google Calendar 用「设置→导入→上传」；Outlook 用「添加日历→上传日历」。');
 }
+function calUnfoldICS(text) {
+  var lines = String(text || '').replace(/\r?\n/g, '\n').split('\n');
+  var out = [], cur = '';
+  lines.forEach(function (line) {
+    if (/^[ \t]/.test(line)) cur += line.slice(1);
+    else { if (cur) out.push(cur); cur = line; }
+  });
+  if (cur) out.push(cur);
+  return out;
+}
+function calUnescapeICS(s) {
+  return String(s || '').replace(/\\,/g, ',').replace(/\\;/g, ';').replace(/\\n/gi, '\n').replace(/\\\\/g, '\\');
+}
+function calICSDate(v) {
+  var m = String(v || '').match(/^(\d{4})(\d{2})(\d{2})/);
+  if (!m) return '';
+  var y = +m[1], mo = +m[2], d = +m[3];
+  if (y < 1900 || y > 2100 || mo < 1 || mo > 12 || d < 1 || d > 31) return '';
+  return m[1] + '-' + m[2] + '-' + m[3];
+}
+function parseICS(text) {
+  var lines = calUnfoldICS(text), events = [], ev = null;
+  lines.forEach(function (raw) {
+    var line = raw.replace(/\s+$/, '');
+    if (!line) return;
+    if (/^BEGIN:VEVENT/i.test(line)) ev = { fields: {} };
+    else if (/^END:VEVENT/i.test(line)) { if (ev) events.push(ev); ev = null; }
+    else if (ev) {
+      var idx = line.indexOf(':');
+      if (idx < 0) return;
+      var name = line.slice(0, idx).split(';')[0].toUpperCase();
+      var val = line.slice(idx + 1);
+      ev.fields[name] = ev.fields[name] || [];
+      ev.fields[name].push(val);
+    }
+  });
+  return events.map(function (ev) {
+    var uid = (ev.fields.UID || [''])[0];
+    var date = calICSDate((ev.fields.DTSTART || [''])[0]);
+    var desc = calUnescapeICS((ev.fields.DESCRIPTION || [''])[0] || '').trim();
+    var summary = calUnescapeICS((ev.fields.SUMMARY || [''])[0] || '').replace(/^📝\s*/, '').trim();
+    return { uid: uid, date: date, text: desc || summary };
+  }).filter(function (e) { return e.date && e.text; });
+}
+function calImportFile(file) {
+  if (!file) return;
+  var fr = new FileReader();
+  fr.onload = function () {
+    var events = parseICS(fr.result);
+    if (!events.length) {
+      showToast('没有可导入的日程', '文件里没有可识别的日期事件，确认是 .ics 日历文件。');
+      return;
+    }
+    state.cal.notes = state.cal.notes || {};
+    var before = Object.keys(state.cal.notes).length;
+    var added = 0, merged = 0;
+    events.forEach(function (e) {
+      if (/^myhol-/.test(e.uid)) return;
+      if (!state.cal.notes[e.date]) {
+        state.cal.notes[e.date] = e.text;
+        added++;
+      } else {
+        merged++;
+        var old = state.cal.notes[e.date];
+        if (old.indexOf(e.text) < 0) state.cal.notes[e.date] = old.replace(/\s+$/, '') + '\n· ' + e.text;
+      }
+    });
+    saveState();
+    renderCal();
+    showToast('日历已导入', '原有 ' + before + ' 条备注全部保留；新增 ' + added + ' 条，同日合并 ' + merged + ' 条。');
+  };
+  fr.onerror = function () { showToast('文件读不出来', '换一个 .ics 文件再试。'); };
+  fr.readAsText(file);
+}
 
 document.getElementById('calPrev').addEventListener('click', function () { calShift(-1); });
 document.getElementById('calNext').addEventListener('click', function () { calShift(1); });
@@ -2391,6 +2526,12 @@ document.getElementById('calGrid').addEventListener('click', function (e) {
 document.getElementById('calSave').addEventListener('click', calSaveNote);
 document.getElementById('calDel').addEventListener('click', calClearNote);
 document.getElementById('icsBtn').addEventListener('click', downloadICS);
+document.getElementById('calImport').addEventListener('click', function () { document.getElementById('calFile').click(); });
+document.getElementById('calFile').addEventListener('change', function () {
+  var f = this.files && this.files[0];
+  calImportFile(f);
+  this.value = '';
+});
 /* ===== 未登录功能锁定：页面可浏览，操作一律引导先登录 ===== */
 (function lockWhenLoggedOut() {
   function openGate() {
@@ -4499,6 +4640,218 @@ function sbLogout() {
   if (!SB_SESS) return Promise.resolve();
   return sbApi('/auth/v1/logout', { method: 'POST' }).catch(function () {});
 }
+
+/* ===== 公共打卡墙（匿名文字 + 可选图片，公开同步） ===== */
+var WALL_ROW = '11111111-1111-4111-8111-111111111111';
+var WALL_KEY = 'su_focus_wall_v1';
+var wallData = [];
+var wallDraftImg = '';
+var wallBusy = false;
+function wallRead() {
+  try {
+    var a = JSON.parse(localStorage.getItem(WALL_KEY) || '[]');
+    wallData = Array.isArray(a) ? a : [];
+  } catch (e) { wallData = []; }
+}
+function wallWrite() {
+  try { localStorage.setItem(WALL_KEY, JSON.stringify(wallData.slice(-150))); } catch (e) {}
+}
+function wallTime(ts) {
+  var d = new Date(ts);
+  function p(n) { return (n < 10 ? '0' : '') + n; }
+  return (d.getMonth() + 1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
+}
+function wallRender() {
+  var feed = document.getElementById('wallFeed');
+  var empty = document.getElementById('wallEmpty');
+  if (!feed) return;
+  feed.innerHTML = '';
+  var list = wallData.slice().sort(function (a, b) { return a.ts - b.ts; }).reverse();
+  list.forEach(function (e) {
+    var item = document.createElement('article');
+    item.className = 'wall-item';
+    if (e.text) {
+      var p = document.createElement('p');
+      p.className = 'wall-text';
+      p.textContent = e.text;
+      item.appendChild(p);
+    }
+    if (e.img) {
+      var im = new Image();
+      im.className = 'wall-img';
+      im.alt = '打卡配图';
+      im.src = e.img;
+      im.addEventListener('click', function () { openImgBox(e.img); });
+      item.appendChild(im);
+    }
+    var foot = document.createElement('div');
+    foot.className = 'wall-foot';
+    var anon = document.createElement('span');
+    anon.className = 'w-anon';
+    anon.textContent = '匿名同学';
+    foot.appendChild(anon);
+    var time = document.createElement('span');
+    time.textContent = wallTime(e.ts);
+    foot.appendChild(time);
+    if (e.local) {
+      var pend = document.createElement('span');
+      pend.className = 'w-local';
+      pend.textContent = '待同步';
+      foot.appendChild(pend);
+    }
+    item.appendChild(foot);
+    feed.appendChild(item);
+  });
+  if (empty) empty.style.display = list.length ? 'none' : 'block';
+  var c = document.getElementById('wallCount');
+  if (c) c.textContent = list.length + ' 条打卡 · 公开可见';
+}
+function wallMerge(cloud) {
+  if (!Array.isArray(cloud)) return;
+  var map = {};
+  wallData.forEach(function (e) { map[e.id] = e; });
+  cloud.forEach(function (e) {
+    if (!e || !e.id) return;
+    if (map[e.id] && map[e.id].ts > e.ts) { e.local = true; } else { e.local = false; map[e.id] = e; }
+  });
+  wallData = Object.keys(map).map(function (k) { return map[k]; }).sort(function (a, b) { return a.ts - b.ts; });
+  wallWrite(); wallRender();
+}
+function wallFetch() {
+  var fixed = sbApi('/rest/v1/su_state?select=data&user_id=eq.' + encodeURIComponent(WALL_ROW)).then(function (rows) {
+    return rows && rows.length && rows[0].data && Array.isArray(rows[0].data.wall) ? rows[0].data.wall : [];
+  }).catch(function () { return []; });
+  var all = sbApi('/rest/v1/su_state?select=data&limit=80').then(function (rows) {
+    var out = [];
+    (rows || []).forEach(function (r) {
+      if (r && r.data && Array.isArray(r.data.pubWall)) out = out.concat(r.data.pubWall);
+    });
+    return out;
+  }).catch(function () { return []; });
+  return Promise.all([fixed, all]).then(function (pair) { wallMerge(pair[0].concat(pair[1])); });
+}
+function wallCompress(file) {
+  return new Promise(function (resolve, reject) {
+    if (!file || String(file.type).indexOf('image/') !== 0) { reject(new Error('not-image')); return; }
+    var fr = new FileReader();
+    fr.onload = function () {
+      var im = new Image();
+      im.onload = function () {
+        var ow = im.naturalWidth || im.width, oh = im.naturalHeight || im.height;
+        if (!ow || !oh) { reject(new Error('read')); return; }
+        var scale = Math.min(1, 520 / ow);
+        var w = Math.max(1, Math.round(ow * scale));
+        var h = Math.max(1, Math.round(oh * scale));
+        var cv = document.createElement('canvas');
+        cv.width = w; cv.height = h;
+        var ctx = cv.getContext('2d');
+        ctx.fillStyle = '#fff';
+        ctx.fillRect(0, 0, w, h);
+        ctx.drawImage(im, 0, 0, w, h);
+        var mime = file.type === 'image/png' ? 'image/png' : 'image/jpeg';
+        var q = 0.78, out = cv.toDataURL(mime, q);
+        while (out.length > 220000 && q > 0.35) { q -= 0.15; out = cv.toDataURL(mime, q); }
+        resolve(out);
+      };
+      im.onerror = function () { reject(new Error('read')); };
+      im.src = fr.result;
+    };
+    fr.onerror = function () { reject(new Error('read')); };
+    fr.readAsDataURL(file);
+  });
+}
+function wallSync() {
+  if (wallBusy) return Promise.resolve();
+  if (!wallData.some(function (e) { return e.local; })) return Promise.resolve();
+  wallBusy = true;
+  var payload = {
+    user_id: WALL_ROW,
+    data: { wall: wallData.slice(-150), ts: Date.now() },
+    updated_at: new Date().toISOString()
+  };
+  return sbApi('/rest/v1/su_state', {
+    method: 'POST',
+    headers: { 'Prefer': 'resolution=merge-duplicates' },
+    body: JSON.stringify(payload)
+  }).then(function () {
+    wallData.forEach(function (e) { e.local = false; });
+    wallWrite(); wallRender();
+    return wallFetch();
+  }).catch(function () {
+    wallWrite(); wallRender();
+  }).then(function () { wallBusy = false; });
+}
+function wallPost() {
+  var ta = document.getElementById('wallText');
+  var text = (ta.value || '').trim();
+  if (!text && !wallDraftImg) {
+    showToast('先写一句话', '哪怕只写「今天完成第 1 稿」也可以。');
+    ta.focus();
+    return;
+  }
+  var entry = { id: 'w' + Date.now() + Math.floor(Math.random() * 9999), ts: Date.now(), text: text, img: wallDraftImg || '', local: !SB_SESS };
+  wallData.push(entry);
+  state.pubWall = Array.isArray(state.pubWall) ? state.pubWall : [];
+  state.pubWall.push(entry);
+  state.pubWall = state.pubWall.slice(-150);
+  wallWrite(); wallRender();
+  saveState();
+  ta.value = '';
+  wallDraftImg = '';
+  var pv = document.getElementById('wallPrev');
+  if (pv) pv.hidden = true;
+  showToast('打卡已发出', '公开墙上所有打开页面的人都能看到。');
+  wallSync();
+}
+function initWall() {
+  wallRead();
+  wallRender();
+  wallFetch();
+  setInterval(wallFetch, 45000);
+  var ta = document.getElementById('wallText');
+  var file = document.getElementById('wallFile');
+  document.getElementById('wallPick').addEventListener('click', function () { file.click(); });
+  file.addEventListener('change', function () {
+    var f = file.files && file.files[0];
+    if (!f) return;
+    wallCompress(f).then(function (data) {
+      wallDraftImg = data;
+      document.getElementById('wallPrev').hidden = false;
+      document.getElementById('wallPrevImg').src = data;
+    }).catch(function () { showToast('图片读不出来', '换一张 PNG / JPG 试试。'); });
+    file.value = '';
+  });
+  document.getElementById('wallPrevDel').addEventListener('click', function () {
+    wallDraftImg = '';
+    document.getElementById('wallPrev').hidden = true;
+  });
+  ta.addEventListener('keydown', function (e) {
+    if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') wallPost();
+  });
+  ta.addEventListener('paste', function (e) {
+    var items = e.clipboardData && e.clipboardData.items;
+    if (!items) return;
+    for (var i = 0; i < items.length; i++) {
+      if (items[i].type.indexOf('image/') === 0) {
+        var f = items[i].getAsFile();
+        if (f) {
+          e.preventDefault();
+          wallCompress(f).then(function (data) {
+            wallDraftImg = data;
+            document.getElementById('wallPrev').hidden = false;
+            document.getElementById('wallPrevImg').src = data;
+          });
+          break;
+        }
+      }
+    }
+  });
+  document.getElementById('wallPost').addEventListener('click', wallPost);
+  document.getElementById('wallRefresh').addEventListener('click', function () {
+    wallFetch().then(function () { showToast('已刷新', '最新公开打卡已同步。'); });
+  });
+}
+
 function sbSetDot(st) {
   var d = document.getElementById('sbDot');
   if (!d) return;
@@ -4571,33 +4924,9 @@ function sbPickLocal(kind) {
 function sbMigrateLocal() {
   if (!SB_SESS) return Promise.resolve();
   if (localStorage.getItem(SB_MIG_KEY) === SB_SESS.uid) return Promise.resolve();
-  return sbCloudGet().then(function (rows) {
-    if (rows && rows.length && rows[0].data) {
-      try { localStorage.setItem(SB_MIG_KEY, SB_SESS.uid); } catch (e) {}
-      return;
-    }
-    var sRaw = sbPickLocal('state');
-    var bRaw = sbPickLocal('board');
-    if (!sRaw && !bRaw) {
-      try { localStorage.setItem(SB_MIG_KEY, SB_SESS.uid); } catch (e) {}
-      return;
-    }
-    var data = { state: null, board: null, ts: Date.now() };
-    if (sRaw) { try { data.state = JSON.parse(sRaw); localStorage.setItem(KEY, sRaw); } catch (e) {} }
-    if (bRaw) { try { data.board = JSON.parse(bRaw); localStorage.setItem(BOARD_KEY, bRaw); } catch (e) {} }
-    return sbToken().then(function () {
-      return sbApi('/rest/v1/su_state', {
-        method: 'POST',
-        headers: { 'Prefer': 'resolution=merge-duplicates' },
-        body: JSON.stringify({ user_id: SB_SESS.uid, data: data, updated_at: new Date().toISOString() })
-      });
-    }).then(function () {
-      try {
-        localStorage.setItem(SB_MIG_KEY, SB_SESS.uid);
-        localStorage.setItem(SB_LASTCLOUD_KEY, String(data.ts));
-      } catch (e) {}
-      auGo();
-    });
+  /* 账号隔离：只拉取本人云端清单，不把本机上其他账号/访客的旧任务搬进新账号；新账号从空清单开始自己建 */
+  return sbCloudGet().then(function () {
+    try { localStorage.setItem(SB_MIG_KEY, SB_SESS.uid); } catch (e) {}
   }).catch(function (e) {
     if (e && e.status === 401) { sbClearSess(); auGo(); }
   });
@@ -4641,9 +4970,9 @@ function initAuth() {
     document.body.classList.add('auth-lock');
     if (gate) gate.style.display = 'flex';
     // 未登录：禁用主要输入与操作控件，点击/聚焦一律回到登录门（捕获拦截器兜底其余控件）
-    ['mkDate', 'mkMin', 'bdSize', 'taskInput', 'noteSearch', 'recPaste', 'noteTitle', 'noteBody', 'skSearch', 'syncCode', 'edSub']
+    ['mkDate', 'mkMin', 'bdSize', 'taskInput', 'noteSearch', 'recPaste', 'noteTitle', 'noteBody', 'skSearch', 'syncCode', 'edSub', 'wallText']
       .forEach(function (id) { var el = document.getElementById(id); if (el) el.disabled = true; });
-    ['addBtn', 'newNoteBtn', 'recBtn', 'recClearAll', 'icsBtn', 'noteImgBtn']
+    ['addBtn', 'newNoteBtn', 'recBtn', 'recClearAll', 'icsBtn', 'calImport', 'noteImgBtn', 'wallPick', 'wallPost', 'wallRefresh']
       .forEach(function (id) { var el = document.getElementById(id); if (el) el.disabled = true; });
   }
   var lo = document.getElementById('logoutBtn');
@@ -4756,6 +5085,7 @@ renderStats();
 initSkChips();
 renderSk();
 initBoard();
+initWall();
 restoreTimer();
 var yd = new Date();
 yd.setDate(yd.getDate() - 1);
