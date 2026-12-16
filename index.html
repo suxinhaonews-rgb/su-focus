@@ -137,6 +137,8 @@ body.auth-lock{overflow:hidden}
 .bar i{display:block;height:100%;width:0;background:var(--accent);border-radius:2px;transition:width .45s ease}
 .bar-wrap span{font-size:10.5px;letter-spacing:.14em;color:var(--mute);white-space:nowrap}
 .task-list{margin-top:6px}
+.task-toggle{flex:none;margin-left:10px;padding:6px 12px;font-size:10.5px}
+.task-body.collapsed{display:none}
 .task{display:flex;align-items:center;gap:14px;padding:15px 4px;border-bottom:1px solid var(--line);transition:.2s}
 .task:hover{background:rgba(255,255,255,.62)}
 .check{width:22px;height:22px;border-radius:50%;border:1px solid #e8c9c2;background:#fff;flex:none;display:grid;place-items:center;color:transparent;font-size:11px;line-height:1;transition:.2s}
@@ -855,22 +857,24 @@ body{overflow-x:hidden}
 <!-- ===== 今日任务 ===== -->
 <section class="section" id="tasks">
   <div class="wrap">
-    <div class="sec-head"><h2>今日任务</h2><span class="side">Task list</span></div>
+    <div class="sec-head"><h2>今日任务</h2><span class="side">Task list</span><button class="ghost-btn task-toggle" id="taskToggle" type="button">收起清单</button></div>
     <div class="add-row">
       <input id="taskInput" maxlength="60" placeholder="今天要交什么？例如：品牌 VI 提案第 2 稿">
       <button class="btn-main" id="addBtn">加入清单</button>
     </div>
-    <div class="tags" id="tags"></div>
-    <div class="bar-wrap">
-      <span id="barLabel">完成度 0%</span>
-      <div class="bar"><i id="barFill"></i></div>
+    <div class="task-body" id="taskBody">
+      <div class="tags" id="tags"></div>
+      <div class="bar-wrap">
+        <span id="barLabel">完成度 0%</span>
+        <div class="bar"><i id="barFill"></i></div>
+      </div>
+      <div class="task-list" id="taskList"></div>
+      <div class="empty" id="emptyBox">
+        <p class="e1">清单还是空的</p>
+        <p class="e2">先写下第一件小事吧，比如「把版式草图拉出来」。<br>写完一条，今天就正式开机了。</p>
+      </div>
+      <div class="list-foot"><button class="ghost-btn" id="clearDone">清空已完成</button></div>
     </div>
-    <div class="task-list" id="taskList"></div>
-    <div class="empty" id="emptyBox">
-      <p class="e1">清单还是空的</p>
-      <p class="e2">先写下第一件小事吧，比如「把版式草图拉出来」。<br>写完一条，今天就正式开机了。</p>
-    </div>
-    <div class="list-foot"><button class="ghost-btn" id="clearDone">清空已完成</button></div>
   </div>
 </section>
 
@@ -1313,11 +1317,12 @@ function loadState() {
           endAt: typeof s.timer.endAt === 'number' ? s.timer.endAt : 0
         } : null,
         viewLang: s.viewLang === 'en' || s.viewLang === 'ms' ? s.viewLang : 'zh',
-        pubWall: Array.isArray(s.pubWall) ? s.pubWall : []
+        pubWall: Array.isArray(s.pubWall) ? s.pubWall : [],
+        taskOpen: s.taskOpen === true
       };
     }
   } catch (e) {}
-  return { tasks: [], log: {}, sessions: 0, lastQuote: -1, notes: {}, coms: null, cal: { notes: {}, days: {}, pass: '' }, timer: null, viewLang: 'zh', pubWall: [] };
+  return { tasks: [], log: {}, sessions: 0, lastQuote: -1, notes: {}, coms: null, cal: { notes: {}, days: {}, pass: '' }, timer: null, viewLang: 'zh', pubWall: [], taskOpen: false };
 }
 function saveState() {
   try { localStorage.setItem(KEY, JSON.stringify(state)); }
@@ -1420,6 +1425,8 @@ function renderTasks() {
   document.getElementById('doneTxt').textContent = done + ' / ' + total;
   document.getElementById('ringTxt').textContent = pct + '%';
   document.getElementById('ring').style.setProperty('--p', pct);
+  document.getElementById('taskToggle').textContent = (state.taskOpen ? '收起清单' : '展开清单') + '（' + total + '）';
+  document.getElementById('taskBody').classList.toggle('collapsed', !state.taskOpen);
 
   var today = dayLog().min;
   document.getElementById('minTxt').textContent = today + ' 分钟';
@@ -1438,6 +1445,7 @@ function addTask() {
   }
   var useTag = tagSel === '全部' ? '其他' : tagSel;
   state.tasks.unshift({ id: Date.now(), text: text, tag: useTag, done: false });
+  state.taskOpen = true;
   input.value = '';
   tagSel = useTag;
   renderTags();
@@ -4583,6 +4591,10 @@ document.getElementById('taskList').addEventListener('click', function (e) {
   var id = Number(row.dataset.id);
   if (e.target.closest('.check')) toggleTask(id);
   else if (e.target.closest('.del')) deleteTask(id);
+});
+document.getElementById('taskToggle').addEventListener('click', function () {
+  state.taskOpen = !state.taskOpen;
+  renderTasks();
 });
 document.getElementById('clearDone').addEventListener('click', function () {
   var before = state.tasks.length;
