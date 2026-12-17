@@ -259,7 +259,7 @@ body.auth-lock{overflow:hidden}
 #imgBox.open{display:flex}
 #imgBox img{max-width:100%;max-height:100%;border-radius:10px;box-shadow:0 20px 60px rgba(0,0,0,.45)}
 
-/* ---------- 语音整理 ---------- */
+/* ---------- 语音记录 ---------- */
 .rec-panel{display:none;background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px 14px;margin-bottom:16px;box-shadow:0 14px 28px rgba(150,32,20,.06)}
 .rec-panel.open{display:block}
 .rec-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:0 24px 10px 0;border-bottom:1px solid var(--line);position:relative}
@@ -891,7 +891,7 @@ body{overflow-x:hidden}
       <div class="note-main">
         <div class="note-toolbar">
           <input id="noteSearch" maxlength="40" placeholder="搜索标题或内容，三语都能搜到">
-          <button class="ghost-btn" id="voiceBtn">语音整理</button>
+          <button class="ghost-btn" id="voiceBtn">语音记录</button>
           <button class="ghost-btn" id="transAll">全部翻译</button>
           <div class="lang-switch" id="viewLang">
             <button class="vl on" data-vl="zh">中</button>
@@ -903,31 +903,30 @@ body{overflow-x:hidden}
         <div class="rec-panel" id="recPanel">
           <div class="rec-head">
             <span class="rec-dot" id="recDot"></span>
-            <span class="rec-title" id="recState">语音整理 · 准备就绪</span>
+            <span class="rec-title" id="recState">语音记录 · 准备就绪</span>
             <span class="rec-time" id="recTime">00:00</span>
-            <span class="rec-lang">
+            <span class="rec-lang" title="中文和英文可同时点亮，中英混说一起转写">
               <button class="lang on" data-lang="zh">中文</button>
-              <button class="lang" data-lang="en">EN</button>
+              <button class="lang on" data-lang="en">EN</button>
             </span>
             <button class="rec-close" id="recClose" aria-label="关闭">×</button>
           </div>
           <div class="rec-lines" id="recLines">
-            <p class="rec-ph" id="recPh">点下面的「开始录音」，说的话会实时变成文字并全部纳入整理；写错的句子点右侧 × 删除，整段不要就点「清空语音」。</p>
+            <p class="rec-ph" id="recPh">点下面的「开始录音」，中文和英文会一起识别、原文照录；说错的句子点右侧 × 删除，整段不要就点「清空语音」。</p>
           </div>
           <p class="rec-interim" id="recInterim"></p>
           <div class="rec-stats">
             <span>语音句<b id="recNoteN">0</b></span>
-            <span style="display:none">闲聊句<b id="recChatN">0</b></span>
             <span>频道<b id="recCom">公告</b></span>
           </div>
           <div class="rec-actions">
             <button class="btn-main" id="recBtn">开始录音</button>
-            <button class="ghost-btn" id="recOrganize">整理成笔记</button>
+            <button class="ghost-btn" id="recOrganize">生成笔记草稿</button>
             <button class="ghost-btn" id="recClearAll">清空语音</button>
             <button class="rec-paste-link" id="pasteToggle">粘贴现成文字</button>
           </div>
-          <textarea class="rec-paste" id="recPaste" placeholder="把已有的转写文字粘进来，点「整理成笔记」，同样会自动分好笔记与闲聊。"></textarea>
-          <p class="rec-tip">识别用浏览器自带的听写功能（Chrome / Edge / Safari 可用，需允许麦克风并联网）。所有句子都会进入笔记草稿，不再过滤闲聊；单句点 × 删除，整段重置用「清空语音」。</p>
+          <textarea class="rec-paste" id="recPaste" placeholder="把已有的转写文字粘进来，点「生成笔记草稿」，原文照录进草稿。"></textarea>
+          <p class="rec-tip">识别用浏览器自带的听写功能（Chrome / Edge / Safari 可用，需允许麦克风并联网）。中文、英文同时识别、原文照录，不做重点筛选；单句点 × 删除，整段重置用「清空语音」。保存后仍会自动补上 EN / BM 译文。</p>
         </div>
         <div class="editor" id="editor">
           <div class="ed-tabs" id="edTabs">
@@ -1672,7 +1671,7 @@ function renderCommunities() {
       removeCom(c.id);
     });
     b.addEventListener('click', function () {
-      if (recOn) stopRec(false);
+      if (recOn) stopRec();
       curCom = c.id;
       curSub = '';
       searchTerm = '';
@@ -1710,7 +1709,7 @@ function renderCommunities() {
         sren.addEventListener('click', function (e) { e.stopPropagation(); renameSub(c.id, s.id); });
         sdel.addEventListener('click', function (e) { e.stopPropagation(); removeSub(c.id, s.id); });
         sb.addEventListener('click', function () {
-          if (recOn) stopRec(false);
+          if (recOn) stopRec();
           curCom = c.id;
           curSub = s.id;
           searchTerm = '';
@@ -2819,43 +2818,17 @@ function chime() {
   } catch (e) {}
 }
 
-/* ===== 语音整理 ===== */
+/* ===== 语音记录（中英同录、原文照录） ===== */
 var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
 var recOn = false;
-var rec = null;
+var recList = [];
 var recTimer = null;
 var recSec = 0;
 var recItems = [];
-var recLang = 'zh';
+var recLangs = { zh: true, en: true };
 
-var NOTE_WORDS = ['分','评分','分数','得分','占','权重','deadline','due','截止','交','提交','submission','submit','作业','课题','assignment','project','报告','report','要求','注意','重点','必须','记得','要带','准备','材料','参考','reference','链接','格式','尺寸','文件','pdf','ai文件','psd','图层','导出','export','打印','标准','criteria','rubric','这周','下周','下週','明天','后天','礼拜','星期','号','点前','早','下午','课堂','老师','讲师','lecturer','tutor','教授','课程','course','软件','步骤','step','快捷键','不要','不能','禁止','建议','规则','分组','presentation','评图','critique','草图','sketch','草稿','扣分','加分','复习','考试','exam','ppt','演示','录影','拍摄'];
-var CHAT_WORDS = ['哈哈','笑死','好好笑','吃饭','午餐','晚餐','早餐','好吃','奶茶','咖啡','好困','好累','你好','嗨','在吗','谢谢','thank','感谢','拜拜','再见','晚安','早安','可爱','好帅','好看','喜欢','讨厌','是吗','真的吗','我也是','对啊','嗯嗯','哦哦','收到','了解','没问题','没关系','抱歉','对不起','等下','稍等','等一下','我先','我去','我在','你们','大家','一起','要不要','怎么样','lol','haha','yeah','yep','wow','omg','天啊','哇','ok','okay','好的'];
-
-function countWords(t, arr) {
-  var c = 0;
-  for (var i = 0; i < arr.length; i++) {
-    if (t.indexOf(arr[i]) >= 0) c++;
-  }
-  return c;
-}
-function classifyText(text) {
-  var t = text.toLowerCase();
-  var n = countWords(t, NOTE_WORDS);
-  var c = countWords(t, CHAT_WORDS);
-  var digits = (t.match(/[0-9]/g) || []).length;
-  var noteScore = n * 2 + (digits > 0 ? 1 : 0) + (text.length >= 18 ? 1 : 0);
-  var chatScore = c * 2;
-  if (noteScore === 0 && chatScore === 0) return text.length >= 12;
-  if (noteScore > chatScore) return true;
-  if (noteScore === chatScore) return n > 0 && text.length >= 14;
-  return false;
-}
-function cleanText(t) {
-  t = t.replace(/^(嗯+|呃+|啊+|哦+|那个|就是说|然后呢|那么)[，,、\s]*/, '');
-  t = t.replace(/(嗯|呃|啊){2,}/g, '');
-  t = t.replace(/\s+/g, ' ').trim();
-  if (t && !/[。！？!?.…]$/.test(t)) t += '。';
-  return t;
+function normLine(t) {
+  return (t || '').toLowerCase().replace(/[\s，。！？、,.!?;：:~～·…\-—]/g, '');
 }
 function updateRecCom() {
   var el = document.getElementById('recCom');
@@ -2868,8 +2841,8 @@ function setRecUI(on) {
   var btn = document.getElementById('recBtn');
   var state = document.getElementById('recState');
   dot.classList.toggle('on', on);
-  btn.textContent = on ? '停止并整理' : '开始录音';
-  state.textContent = on ? '正在录音 · 实时转文字' : '语音整理 · 已停止';
+  btn.textContent = on ? '停止录音' : '开始录音';
+  state.textContent = on ? '正在录音 · 中英实时转写' : '语音记录 · 已停止';
 }
 function renderRec() {
   var box = document.getElementById('recLines');
@@ -2906,56 +2879,73 @@ function renderRec() {
     box.scrollTop = box.scrollHeight;
   }
   document.getElementById('recNoteN').textContent = recItems.length;
-  var cn = document.getElementById('recChatN');
-  if (cn) cn.textContent = '0';
 }
 function addRecItem(text) {
   var t = (text || '').trim();
   if (t.length < 2) return;
-  for (var i = Math.max(0, recItems.length - 3); i < recItems.length; i++) {
-    if (recItems[i].text === t) return;
+  var key = normLine(t);
+  if (!key) return;
+  for (var i = Math.max(0, recItems.length - 6); i < recItems.length; i++) {
+    if (normLine(recItems[i].text) === key) return;
   }
-  recItems.push({ text: t, isNote: true });
+  recItems.push({ text: t });
   renderRec();
+}
+function renderRecInterim() {
+  var parts = recList.map(function (r) { return r._interim || ''; }).filter(Boolean);
+  document.getElementById('recInterim').textContent = parts.join(' ');
+}
+function makeRecognizer(locale, tag) {
+  var r = new SR();
+  r.lang = locale;
+  r.continuous = true;
+  r.interimResults = true;
+  r._interim = '';
+  r.onresult = function (e) {
+    var interim = '';
+    for (var i = e.resultIndex; i < e.results.length; i++) {
+      var res = e.results[i];
+      if (res.isFinal) addRecItem(res[0].transcript);
+      else interim += res[0].transcript;
+    }
+    r._interim = interim;
+    renderRecInterim();
+  };
+  r.onerror = function (e) {
+    var err = e.error;
+    if (err === 'not-allowed' || err === 'service-not-allowed') {
+      showToast('麦克风被拒绝', '请在地址栏允许麦克风，再点一次「开始录音」。');
+      stopRec();
+    } else if (err === 'network') {
+      showToast('识别服务连不上', '换个网络重试，或用「粘贴现成文字」。');
+    } else if (err === 'audio-capture') {
+      showToast('找不到麦克风', '检查一下设备，再试一次。');
+    }
+  };
+  r.onend = function () {
+    if (recOn && recLangs[tag]) {
+      try { r.start(); } catch (err) {}
+    }
+  };
+  recList.push(r);
+  return r;
 }
 function startRec() {
   if (recOn) return;
   if (!SR) {
     document.getElementById('recPaste').classList.add('open');
-    showToast('这台设备不支持实时转写', '可以点「粘贴现成文字」，照样能自动整理成笔记。');
+    showToast('这台设备不支持实时转写', '可以点「粘贴现成文字」，照样能生成草稿。');
+    return;
+  }
+  if (!recLangs.zh && !recLangs.en) {
+    showToast('请至少选一种语言', '点亮「中文」或「EN」再开始录音。');
     return;
   }
   try {
-    rec = new SR();
-    rec.lang = recLang === 'en' ? 'en-US' : 'zh-CN';
-    rec.continuous = true;
-    rec.interimResults = true;
-    rec.onresult = function (e) {
-      var interim = '';
-      for (var i = e.resultIndex; i < e.results.length; i++) {
-        var r = e.results[i];
-        if (r.isFinal) addRecItem(r[0].transcript);
-        else interim += r[0].transcript;
-      }
-      document.getElementById('recInterim').textContent = interim;
-    };
-    rec.onerror = function (e) {
-      var err = e.error;
-      if (err === 'not-allowed' || err === 'service-not-allowed') {
-        showToast('麦克风被拒绝', '请在地址栏允许麦克风，再点一次「开始录音」。');
-        stopRec(false);
-      } else if (err === 'network') {
-        showToast('识别服务连不上', '换个网络重试，或用「粘贴现成文字」。');
-      } else if (err === 'audio-capture') {
-        showToast('找不到麦克风', '检查一下设备，再试一次。');
-      }
-    };
-    rec.onend = function () {
-      if (recOn) {
-        try { rec.start(); } catch (err) {}
-      }
-    };
-    rec.start();
+    recList = [];
+    if (recLangs.zh) makeRecognizer('zh-CN', 'zh');
+    if (recLangs.en) makeRecognizer('en-US', 'en');
+    recList.forEach(function (r) { try { r.start(); } catch (err) {} });
     recOn = true;
     recSec = 0;
     document.getElementById('recTime').textContent = '00:00';
@@ -2970,18 +2960,14 @@ function startRec() {
     showToast('启动失败', '再点一次「开始录音」，或改用粘贴文字。');
   }
 }
-function stopRec(autoOrganize) {
+function stopRec() {
   recOn = false;
   clearInterval(recTimer);
   recTimer = null;
-  if (rec) {
-    try { rec.stop(); } catch (e) {}
-  }
+  recList.forEach(function (r) { try { r.stop(); } catch (e) {} });
+  recList = [];
   setRecUI(false);
   document.getElementById('recInterim').textContent = '';
-  if (autoOrganize !== false && recItems.length) {
-    setTimeout(function () { organizeSpeech(); }, 350);
-  }
 }
 function openRecPanel() {
   var p = document.getElementById('recPanel');
@@ -2991,7 +2977,7 @@ function openRecPanel() {
   p.scrollIntoView({ behavior: 'smooth', block: 'center' });
 }
 function closeRecPanel() {
-  if (recOn) stopRec(false);
+  if (recOn) stopRec();
   document.getElementById('recPanel').classList.remove('open');
 }
 function splitPaste(txt) {
@@ -3010,10 +2996,10 @@ function organizeSpeech() {
   var seen = {};
   var lines = [];
   source.forEach(function (it) {
-    var s = cleanText(it.text);
+    var s = (it.text || '').trim();
     if (!s || seen[s]) return;
     seen[s] = 1;
-    lines.push('· ' + s);
+    lines.push(s);
   });
   if (!lines.length) {
     showToast('没有可用文字', '再录一段，或检查粘贴内容。');
@@ -3021,14 +3007,13 @@ function organizeSpeech() {
   }
   var d = new Date();
   var stamp = (d.getMonth() + 1) + '.' + String(d.getDate()).padStart(2, '0');
-  var body = '【语音整理 · ' + stamp + '】\n' + lines.join('\n');
 
   var c = comById(curCom);
   var cname = c ? c.cn : '笔记';
   openNoteEditor(null);
-  document.getElementById('noteTitle').value = cname + ' · 语音整理 ' + stamp;
-  document.getElementById('noteBody').value = body;
-  showToast('已整理 ' + lines.length + ' 句语音', '所有句子都已纳入，确认后点保存，会自动补上 EN / BM。');
+  document.getElementById('noteTitle').value = cname + ' · 语音记录 ' + stamp;
+  document.getElementById('noteBody').value = lines.join('\n');
+  showToast('已生成草稿 ' + lines.length + ' 句', '原文照录、未做重点筛选；确认后点保存，会自动补上 EN / BM。');
 }
 
 /* ===== 跨设备同步码 ===== */
@@ -4634,11 +4619,11 @@ document.addEventListener('keydown', function (e) {
   if (e.key === 'Escape') closeImgBox();
 });
 
-/* 语音整理 */
+/* 语音记录 */
 document.getElementById('voiceBtn').addEventListener('click', openRecPanel);
 document.getElementById('recClose').addEventListener('click', closeRecPanel);
 document.getElementById('recBtn').addEventListener('click', function () {
-  if (recOn) stopRec(true);
+  if (recOn) stopRec();
   else startRec();
 });
 document.getElementById('recOrganize').addEventListener('click', organizeSpeech);
@@ -4651,13 +4636,17 @@ document.querySelector('.rec-lang').addEventListener('click', function (e) {
   var b = e.target.closest('.lang');
   if (!b) return;
   if (recOn) {
-    showToast('先停止录音', '切换语言会重新开始一段转写。');
+    showToast('先停止录音', '语言开关会在下次录音时生效。');
     return;
   }
-  recLang = b.dataset.lang;
-  document.querySelectorAll('.lang').forEach(function (x) {
-    x.classList.toggle('on', x === b);
-  });
+  var tag = b.dataset.lang;
+  recLangs[tag] = !recLangs[tag];
+  if (!recLangs.zh && !recLangs.en) {
+    recLangs[tag] = true;
+    showToast('至少保留一种语言', '中文和 EN 可以同时点亮。');
+    return;
+  }
+  b.classList.toggle('on', recLangs[tag]);
 });
 document.getElementById('recLines').addEventListener('click', function (e) {
   var del = e.target.closest('.rl-del');
@@ -4671,7 +4660,7 @@ document.getElementById('recLines').addEventListener('click', function (e) {
   }
 });
 document.getElementById('recClearAll').addEventListener('click', function () {
-  if (recOn) stopRec(false);
+  if (recOn) stopRec();
   var pasteEl = document.getElementById('recPaste');
   if (!recItems.length && !pasteEl.value.trim()) {
     showToast('已是空白', '当前没有可清空的语音内容。');
