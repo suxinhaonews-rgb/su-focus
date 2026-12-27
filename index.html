@@ -180,117 +180,9 @@ body.auth-lock{overflow:hidden}
   .wall-img{max-width:100%}
 }
 
-/* ---------- 笔记 ---------- */
-.notes-grid{display:grid;grid-template-columns:238px 1fr;gap:30px;align-items:start}
-.note-side{border-right:1px solid var(--line);padding-right:22px}
-.ns-k{font-size:10px;letter-spacing:.24em;color:var(--mute);text-transform:uppercase;margin-bottom:12px}
-.ns-item{display:flex;flex-wrap:wrap;align-items:center;gap:6px;width:100%;text-align:left;padding:9px 10px;border-radius:8px;border-left:2px solid transparent;transition:.2s;margin-bottom:2px}
-.ns-item:hover{background:rgba(255,255,255,.72)}
-.ns-item.on{background:#fff;border-left-color:var(--accent);box-shadow:0 6px 16px rgba(150,32,20,.05)}
-.ns-cn{font-size:13px;color:#6b625d;letter-spacing:.02em;line-height:1.5}
-.ns-item.on .ns-cn{color:var(--ink)}
-.ns-n{font-size:10px;color:var(--accent-deep);background:var(--accent-soft);border-radius:10px;padding:1px 7px;line-height:1.7}
-.ns-e{flex:none;margin-left:auto;width:18px;height:18px;line-height:18px;text-align:center;border-radius:50%;color:#c9bcb7;font-size:11px;cursor:pointer;flex-shrink:0}
-.ns-e:hover{color:var(--accent-deep);background:var(--accent-soft)}
-.ns-x{flex:none;margin-left:4px;width:18px;height:18px;line-height:18px;text-align:center;border-radius:50%;color:#c9bcb7;font-size:13px;cursor:pointer;flex-shrink:0}
-.ns-x:hover{color:var(--accent-deep);background:var(--accent-soft)}
-.ns-add{width:100%;margin-top:6px;padding:9px 10px;border:1px dashed rgba(217,31,16,.32);border-radius:8px;background:transparent;color:var(--accent-deep);font-size:12.5px;letter-spacing:.04em;cursor:pointer;text-align:left;transition:.2s}
-.ns-add:hover{background:var(--accent-soft)}
-.ns-arrow{flex:none;width:15px;height:18px;line-height:18px;text-align:center;color:#c9bcb7;font-size:10px;cursor:pointer;flex-shrink:0;border-radius:4px}
-.ns-arrow:hover{color:var(--accent-deep);background:var(--accent-soft)}
-.ns-sadd{flex:none;width:18px;height:18px;line-height:18px;text-align:center;border-radius:50%;color:#c9bcb7;font-size:12px;cursor:pointer;flex-shrink:0}
-.ns-sadd:hover{color:var(--accent-deep);background:var(--accent-soft)}
-.ns-sub{display:flex;align-items:center;gap:5px;width:100%;padding:6px 10px 6px 30px;border-radius:8px;border:0;background:transparent;text-align:left;font-size:12px;color:#8a7f79;cursor:pointer;transition:.15s}
-.ns-sub:hover{background:rgba(255,255,255,.72)}
-.ns-sub.on{color:var(--ink);background:rgba(255,255,255,.85)}
-.ns-sub .ns-cn{font-size:12px}
-.ns-sub .ns-n{font-size:9.5px;padding:0 6px;line-height:1.7}
-.ed-sub-row{display:flex;align-items:center;gap:8px;margin:0 0 8px}
-.ed-sub-row label{font-size:11px;color:var(--mute);letter-spacing:.08em;flex:none}
-.ed-sub-row select{min-width:0;flex:1;border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 10px;font-size:12.5px}
-.note-toolbar{display:flex;gap:10px;margin-bottom:16px}
-.note-toolbar input{flex:1;min-width:0;border:1px solid var(--line);background:#fff;border-radius:10px;padding:11px 13px;font-size:12.5px;transition:.2s}
-.note-toolbar input::placeholder{color:#b8aca7}
-.note-toolbar input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(245,45,26,.08)}
-.editor{display:none;background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:18px;box-shadow:0 14px 28px rgba(150,32,20,.06)}
-.editor.open{display:block}
-.editor input,.editor textarea{width:100%;border:1px solid var(--line);background:#fffaf8;border-radius:8px;padding:10px 12px;font-size:13px;line-height:1.85;resize:vertical}
-.editor input{margin-bottom:8px;font-family:var(--serif);font-size:14.5px}
-.editor textarea{min-height:104px}
-.editor input:focus,.editor textarea:focus{outline:none;border-color:var(--accent);background:#fff}
-.ed-actions{display:flex;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap}
-.ed-hint{margin-left:auto;font-size:10.5px;letter-spacing:.1em;color:var(--mute)}
-.note{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:12px;transition:.2s}
-.note:hover{border-color:#eed3cc;box-shadow:0 12px 24px rgba(150,32,20,.06)}
-.nh{display:flex;align-items:baseline;gap:12px;margin-bottom:6px}
-.nt{flex:1;min-width:0;font-family:var(--serif);font-size:15.5px;font-weight:600;color:var(--ink);line-height:1.55;word-break:break-word}
-.nd{font-size:9.5px;letter-spacing:.12em;color:var(--mute);white-space:nowrap}
-.nb{font-size:12.5px;line-height:1.95;color:#6b625d;white-space:pre-wrap;word-break:break-word;cursor:pointer}
-.nb.clip{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
-.nf{display:flex;align-items:center;gap:12px;margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
-.ncm{font-size:9.5px;letter-spacing:.1em;color:var(--accent-deep);background:var(--accent-soft);border-radius:4px;padding:2px 7px;white-space:nowrap}
-.nf .sp{flex:1}
-.ne,.nx{font-size:11px;letter-spacing:.06em;color:#a2958f;transition:.2s;white-space:nowrap}
-.ne:hover,.nx:hover{color:var(--accent-deep)}
-.lang-switch{display:flex;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff;flex:none}
-.vl{padding:6px 11px;font-size:11px;letter-spacing:.06em;color:#8a807a;transition:.2s}
-.vl+.vl{border-left:1px solid var(--line)}
-.vl.on{background:var(--accent-soft);color:var(--accent-deep)}
-.ntag{font-size:9px;letter-spacing:.08em;border-radius:4px;padding:1px 6px;border:1px solid var(--line);color:#a2958f;white-space:nowrap}
-.ntag.miss{color:#c5685a;border-color:#f3d3ca;background:#fdf3f0}
-.nf .tr{font-size:11px;letter-spacing:.06em;color:#a2958f;transition:.2s;white-space:nowrap}
-.nf .tr:hover{color:var(--accent-deep)}
-.nf .tr.busy{opacity:.45;pointer-events:none}
-.ed-tabs{display:flex;align-items:center;gap:6px;margin-bottom:10px;flex-wrap:wrap}
-.ed-tab{border:1px solid var(--line);background:#fff;border-radius:14px;padding:4px 11px;font-size:11px;color:#8a807a;transition:.2s}
-.ed-tab.on{background:var(--accent-soft);border-color:#f3c3bb;color:var(--accent-deep)}
-.ed-auto{margin-left:auto;font-size:10.5px;color:var(--accent-deep);border-bottom:1px solid rgba(217,31,16,.3);padding-bottom:1px}
-.ed-imgbar{margin-top:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.ed-img-n{font-size:10.5px;color:var(--mute);letter-spacing:.06em}
-.ed-imgs{display:flex;flex-wrap:wrap;gap:10px;width:100%}
-.ed-chip{position:relative;width:88px;height:88px;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:#fff;flex:none}
-.ed-chip img{width:100%;height:100%;object-fit:cover;display:block}
-.ed-chip button{position:absolute;top:3px;right:3px;width:20px;height:20px;border:none;border-radius:50%;background:rgba(40,20,18,.62);color:#fff;font-size:12px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
-.ed-chip button:hover{background:var(--accent)}
-.nimgs{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
-.nimg{width:86px;height:86px;object-fit:cover;border-radius:10px;border:1px solid var(--line);cursor:zoom-in;background:#fff;transition:.2s}
-.nimg:hover{border-color:var(--accent);box-shadow:0 8px 18px rgba(150,32,20,.12)}
 #imgBox{position:fixed;inset:0;z-index:120;background:rgba(35,18,16,.86);display:none;align-items:center;justify-content:center;padding:24px;cursor:zoom-out}
 #imgBox.open{display:flex}
 #imgBox img{max-width:100%;max-height:100%;border-radius:10px;box-shadow:0 20px 60px rgba(0,0,0,.45)}
-
-/* ---------- 语音记录 ---------- */
-.rec-panel{display:none;background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px 14px;margin-bottom:16px;box-shadow:0 14px 28px rgba(150,32,20,.06)}
-.rec-panel.open{display:block}
-.rec-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:0 24px 10px 0;border-bottom:1px solid var(--line);position:relative}
-.rec-dot{width:8px;height:8px;border-radius:50%;background:#e2cdc7;flex:none}
-.rec-dot.on{background:var(--accent);box-shadow:0 0 0 4px rgba(245,45,26,.14);animation:rpulse 1.4s infinite}
-@keyframes rpulse{0%,100%{opacity:1}50%{opacity:.3}}
-.rec-title{font-size:12.5px;color:var(--ink);letter-spacing:.04em}
-.rec-time{font-family:var(--serif);font-size:13px;color:var(--accent-deep);letter-spacing:.06em;font-variant-numeric:tabular-nums}
-.rec-lang{display:flex;gap:4px;margin-left:auto}
-.lang{border:1px solid var(--line);background:#fff;border-radius:12px;padding:2px 9px;font-size:10.5px;color:#8a807a;transition:.2s}
-.lang.on{background:var(--accent-soft);border-color:#f3c3bb;color:var(--accent-deep)}
-.rec-close{color:#cbbdb8;font-size:17px;line-height:1;padding:0 2px;transition:.2s;position:absolute;right:0;top:0}
-.rec-close:hover{color:var(--accent-deep)}
-.rec-lines{max-height:236px;overflow-y:auto;margin-top:10px;padding-right:4px}
-.rec-ph{font-size:12.5px;color:#b8aca7;line-height:1.9;padding:10px 0}
-.rec-item{display:flex;gap:9px;align-items:flex-start;padding:5px 0;font-size:12.5px;line-height:1.75;word-break:break-word}
-.rec-item .rl-tag{font-size:9px;letter-spacing:.1em;border-radius:4px;padding:1px 6px;flex:none;margin-top:4px;background:var(--accent-soft);color:var(--accent-deep);cursor:pointer}
-.rec-item.chat .rl-tag{background:#f4f0ee;color:#a2958f}
-.rec-item .rl-txt{flex:1;color:var(--ink);cursor:pointer}
-.rec-item.chat .rl-txt{color:#b0a49f}
-.rec-item .rl-del{flex:none;color:#c9bcb7;font-size:15px;line-height:1.5;padding:0 5px;border-radius:6px;cursor:pointer}
-.rec-item .rl-del:hover{color:var(--accent-deep);background:var(--accent-soft)}
-.rec-interim{font-size:12.5px;color:#c6b8b3;min-height:20px;padding-top:4px;line-height:1.7}
-.rec-stats{display:flex;flex-wrap:wrap;gap:16px;margin-top:8px;font-size:11px;letter-spacing:.08em;color:var(--mute)}
-.rec-stats b{color:var(--accent-deep);font-family:var(--serif);font-size:13px;margin-left:4px}
-.rec-actions{display:flex;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap}
-.rec-paste-link{font-size:10.5px;color:var(--accent-deep);border-bottom:1px solid rgba(217,31,16,.3);padding-bottom:1px;margin-left:auto}
-.rec-tip{font-size:10.5px;color:var(--mute);line-height:1.9;margin-top:10px}
-.rec-paste{display:none;width:100%;min-height:82px;border:1px solid var(--line);background:#fffaf8;border-radius:8px;padding:10px 12px;font-size:12.5px;line-height:1.85;margin-top:10px;resize:vertical}
-.rec-paste.open{display:block}
-.rec-paste:focus{outline:none;border-color:var(--accent);background:#fff}
 
 /* ---------- 专注 ---------- */
 .focus-grid{display:grid;grid-template-columns:1fr 1.08fr;gap:24px;align-items:stretch}
@@ -417,7 +309,7 @@ body.auth-lock{overflow:hidden}
 .share-box{max-width:400px}
 .share-stage{max-height:54vh;overflow:auto;border-radius:12px;border:1px solid var(--line);background:var(--paper)}
 .share-stage img{display:block;width:100%;height:auto}
-/* ---------- 快捷键（课堂笔记式两栏） ---------- */
+/* ---------- 快捷键 ---------- */
 .sk-grid{display:grid;grid-template-columns:238px 1fr;gap:30px;align-items:start}
 .sk-side{border-right:1px solid var(--line);padding-right:22px}
 .sk-k{font-size:10px;letter-spacing:.24em;color:var(--mute);text-transform:uppercase;margin-bottom:12px}
@@ -510,7 +402,7 @@ body.auth-lock{overflow:hidden}
 .board-card.bd-full .bd-world{box-shadow:0 14px 40px rgba(43,43,43,.16)}
 body.bd-lock{overflow:hidden}
 /* 窄屏防撑宽：网格子项允许收缩，内部横滑列表自己滚动 */
-.hero-grid>*, .focus-grid>*, .notes-grid>*, .sk-grid>*, .stats>* { min-width: 0; }
+.hero-grid>*, .focus-grid>*, .sk-grid>*, .stats>* { min-width: 0; }
 body{overflow-x:hidden}
 @media (max-width:900px){
   .sk-group{grid-template-columns:1fr}
@@ -556,18 +448,6 @@ body{overflow-x:hidden}
   .today-card{max-width:420px}
   .focus-grid{grid-template-columns:1fr}
   .stats{grid-template-columns:repeat(2,1fr)}
-  .notes-grid{grid-template-columns:1fr;gap:18px}
-  .note-side{border-right:0;border-bottom:1px solid var(--line);padding:0 0 12px}
-  .ns-k{margin-bottom:10px}
-  .ns-item{width:auto;flex:none;border-left:0;border-bottom:2px solid transparent;border-radius:8px 8px 0 0;padding:8px 10px}
-  .ns-item.on{border-left-color:transparent;border-bottom-color:var(--accent);box-shadow:none}
-  .ns-list{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
-  .ns-list::-webkit-scrollbar{display:none}
-  .ns-add{width:auto;flex:none;margin-top:0;border-bottom:2px solid transparent;border-radius:8px 8px 0 0;padding:8px 10px}
-  .ns-e,.ns-x{width:16px;height:16px;line-height:16px;font-size:10px}
-  .ns-sub{width:auto;flex:none;padding:6px 10px 6px 14px}
-  .ns-arrow,.ns-sadd{width:15px;flex:none}
-  .note-toolbar{flex-wrap:wrap}
   .sk-grid{grid-template-columns:1fr;gap:18px}
   .sk-side{border-right:0;border-bottom:1px solid var(--line);padding:0 0 12px}
   .sk-k{margin-bottom:10px}
@@ -577,15 +457,12 @@ body{overflow-x:hidden}
   .sk-app-item.on{border-left-color:transparent;border-bottom-color:var(--accent);box-shadow:none}
   .sk-app-item .si-code{margin-left:0}
   .sk-tip{display:none}
-  .sk-side, .note-side{min-width:0}
+  .sk-side{min-width:0}
   .sk-toolbar{flex-wrap:wrap}
   .sk-toolbar input{flex:1 1 100%}
   .sk-toolbar .ghost-btn{flex:1 1 100%;text-align:center}
 }
 @media (max-width:720px){
-  .note-toolbar{flex-wrap:wrap}
-  .note-toolbar input{flex:1 1 100%}
-  .note-toolbar .btn-main,.note-toolbar .ghost-btn{flex:1;text-align:center}
   .mh-nav{display:none}
   .brand .sub{display:none}
   .section{padding:38px 0 6px}
@@ -595,7 +472,6 @@ body{overflow-x:hidden}
   .stat .sv{font-size:26px}
   .task{gap:11px}
   .task .tag{display:none}
-  .ed-hint{margin-left:0;width:100%}
   .mh-right{flex-wrap:wrap;gap:6px}
   .owner-chip{padding:4px 9px;font-size:10px}
   .add-row{flex-wrap:wrap}
@@ -627,7 +503,6 @@ body{overflow-x:hidden}
       <a href="#wall">打卡墙</a>
       <a href="#board">画板</a>
       <a href="#tasks">今日任务</a>
-      <a href="#notes">课堂笔记</a>
       <a href="#shortcuts">设计软件快捷键</a>
     </nav>
     <div class="mh-right">
@@ -639,7 +514,7 @@ body{overflow-x:hidden}
   </div>
 </header>
 
-<div id="imgBox"><img alt="笔记大图" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg=="></div>
+<div id="imgBox"><img alt="图片大图" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg=="></div>
 
 <!-- ===== 首屏 ===== -->
 <section class="hero">
@@ -767,7 +642,7 @@ body{overflow-x:hidden}
       <span class="mk-k">跨设备</span>
       <button class="ghost-btn" id="expBtn">导出同步码</button>
       <button class="ghost-btn" id="impBtn">导入同步码</button>
-      <span class="sync-note">复制一串码贴到另一台设备，任务/笔记/战绩就合并过去。</span>
+      <span class="sync-note">复制一串码贴到另一台设备，任务/战绩就合并过去。</span>
     </div>
     <div class="makeup">
       <span class="mk-k">分享</span>
@@ -879,90 +754,6 @@ body{overflow-x:hidden}
 </section>
 
 
-<!-- ===== 笔记 ===== -->
-<section class="section" id="notes">
-  <div class="wrap">
-    <div class="sec-head"><h2>课堂笔记</h2><span class="side">Class notes</span></div>
-    <div class="notes-grid">
-      <aside class="note-side">
-        <p class="ns-k">课程 / 频道</p>
-        <div class="ns-list" id="nsList"></div>
-      </aside>
-      <div class="note-main">
-        <div class="note-toolbar">
-          <input id="noteSearch" maxlength="40" placeholder="搜索标题或内容，三语都能搜到">
-          <button class="ghost-btn" id="voiceBtn">语音记录</button>
-          <button class="ghost-btn" id="transAll">全部翻译</button>
-          <div class="lang-switch" id="viewLang">
-            <button class="vl on" data-vl="zh">中</button>
-            <button class="vl" data-vl="en">EN</button>
-            <button class="vl" data-vl="ms">BM</button>
-          </div>
-          <button class="btn-main" id="newNoteBtn">写一条笔记</button>
-        </div>
-        <div class="rec-panel" id="recPanel">
-          <div class="rec-head">
-            <span class="rec-dot" id="recDot"></span>
-            <span class="rec-title" id="recState">语音记录 · 准备就绪</span>
-            <span class="rec-time" id="recTime">00:00</span>
-            <span class="rec-lang" title="中文和英文可同时点亮，中英混说一起转写">
-              <button class="lang on" data-lang="zh">中文</button>
-              <button class="lang on" data-lang="en">EN</button>
-            </span>
-            <button class="rec-close" id="recClose" aria-label="关闭">×</button>
-          </div>
-          <div class="rec-lines" id="recLines">
-            <p class="rec-ph" id="recPh">点下面的「开始录音」，中文和英文会一起识别、原文照录；说错的句子点右侧 × 删除，整段不要就点「清空语音」。</p>
-          </div>
-          <p class="rec-interim" id="recInterim"></p>
-          <div class="rec-stats">
-            <span>语音句<b id="recNoteN">0</b></span>
-            <span>频道<b id="recCom">公告</b></span>
-          </div>
-          <div class="rec-actions">
-            <button class="btn-main" id="recBtn">开始录音</button>
-            <button class="ghost-btn" id="recOrganize">生成笔记草稿</button>
-            <button class="ghost-btn" id="recClearAll">清空语音</button>
-            <button class="rec-paste-link" id="pasteToggle">粘贴现成文字</button>
-          </div>
-          <textarea class="rec-paste" id="recPaste" placeholder="把已有的转写文字粘进来，点「生成笔记草稿」，原文照录进草稿。"></textarea>
-          <p class="rec-tip">识别用浏览器自带的听写功能（Chrome / Edge / Safari 可用，需允许麦克风并联网）。中文、英文同时识别、原文照录，不做重点筛选；单句点 × 删除，整段重置用「清空语音」。保存后仍会自动补上 EN / BM 译文。</p>
-        </div>
-        <div class="editor" id="editor">
-          <div class="ed-tabs" id="edTabs">
-            <button class="ed-tab on" data-el="zh">中文</button>
-            <button class="ed-tab" data-el="en">English</button>
-            <button class="ed-tab" data-el="ms">Bahasa Melayu</button>
-            <button class="ed-auto" id="autoTrans">自动翻译另外两语</button>
-          </div>
-          <input id="noteTitle" maxlength="90" placeholder="标题，例如：版式作业评分标准">
-          <textarea id="noteBody" placeholder="记下老师原话、deadline、评分点、参考链接……"></textarea>
-          <div class="ed-sub-row">
-            <label>子区域</label>
-            <select id="edSub"></select>
-          </div>
-          <div class="ed-imgbar">
-            <button type="button" class="ghost-btn" id="noteImgBtn">＋ 插入图片</button>
-            <span class="ed-img-n" id="noteImgN"></span>
-            <input type="file" id="noteFile" accept="image/*" multiple hidden>
-          </div>
-          <div class="ed-imgs" id="edImgs"></div>
-          <div class="ed-actions">
-            <button class="btn-main" id="saveNoteBtn">保存笔记</button>
-            <button class="ghost-btn" id="cancelNoteBtn">取消</button>
-            <span class="ed-hint" id="edHint">保存到：—</span>
-          </div>
-        </div>
-        <div class="note-list" id="noteList"></div>
-        <div class="empty" id="noteEmpty">
-          <p class="e1" id="noteEmptyTitle">这个频道还没笔记</p>
-          <p class="e2">课件重点、老师原话、deadline、软件技巧，都可以先扔进来。<br>点卡片正文可以展开或收起长笔记。</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- ===== 快捷键速查 ===== -->
 <section class="section" id="shortcuts">
   <div class="wrap">
@@ -1051,7 +842,7 @@ body{overflow-x:hidden}
     <label class="auth-field" id="auPw2Wrap" style="display:none"><span>确认密码</span><input id="auPw2" type="password" maxlength="32" autocomplete="new-password" placeholder="再输一次"></label>
     <p class="auth-err" id="auErr"></p>
     <button class="btn-main auth-submit" id="auSubmit">登录</button>
-    <p class="auth-note">注册 / 登录后才能使用任务、笔记、日历、画板等全部功能；只用 ID 和密码，不收邮箱、手机号。未登录状态下页面仅供浏览，点击功能会先回到这里。</p>
+    <p class="auth-note">注册 / 登录后才能使用任务、日历、画板等全部功能；只用 ID 和密码，不收邮箱、手机号。未登录状态下页面仅供浏览，点击功能会先回到这里。</p>
   </div>
 </div>
 
@@ -1059,8 +850,8 @@ body{overflow-x:hidden}
 
 <script>
 /* ===== 账号（Supabase 云端登录：ID + 密码，不收集个人信息） ===== */
-var SB_URL = 'https://ometygfcequlxhayzxeq.supabase.co';
-var SB_KEY = 'sb_publishable_BzGGQ0wM0UsNUoCKkntdgg__tZIkvQT';
+var SB_URL = 'https://pfvxgqhhihczcaimsxrg.supabase.co';
+var SB_KEY = 'sb_publishable_yL1vtv2kpdEMe1WPYhfYJA_1dcmomDz';
 var SB_SESS_KEY = 'su_sb_session_v1';
 var SB_LASTCLOUD_KEY = 'su_sb_last_cloud_v1';
 var SB_MIG_KEY = 'su_sb_migrated_v1';
@@ -1093,203 +884,10 @@ var QUOTES = [
   '把真心放进画面里，也把今天这一页认真写完。',
   '你好好努力，他好好发光，谁都不辜负这段时间。'
 ];
-var COMMUNITIES = [
-  { id: '2026a-announcement', cn: '公告' },
-  { id: '2026a-assessment', cn: '考核' },
-  { id: '2026a-applied-visual-arts', cn: '应用视觉' },
-  { id: '2026a-design-in-motion', cn: '动态设计' },
-  { id: '2026a-digital-illustration', cn: '数字插画' },
-  { id: '2026a-digital-photography', cn: '数字摄影' },
-  { id: '2026a-figure-art', cn: '人体结构' }
-];
-
 var state = loadState();
 var tagSel = '全部';
 var timer = { mode: 25, left: 25 * 60, running: false, tick: null, endAt: 0 };
 var baseTitle = document.title;
-var curCom = (Array.isArray(state.coms) && state.coms.length) ? state.coms[0].id : COMMUNITIES[0].id;
-var curSub = '';
-var openComs = {};
-var editId = null;
-var searchTerm = '';
-var viewLang = state.viewLang || 'zh';
-var LANG_LABEL = { zh: '中文', en: 'English', ms: 'Bahasa Melayu' };
-
-/* ===== 翻译 ===== */
-function fetchT(url, ms) {
-  var ctrl = new AbortController();
-  var timer = setTimeout(function () { ctrl.abort(); }, ms || 15000);
-  return fetch(url, { signal: ctrl.signal }).then(function (r) {
-    clearTimeout(timer);
-    if (!r.ok) throw new Error('http ' + r.status);
-    return r.text();
-  }, function (e) {
-    clearTimeout(timer);
-    throw e;
-  });
-}
-function chunkByLen(arr, max) {
-  var out = [];
-  var cur = [];
-  var len = 0;
-  arr.forEach(function (s) {
-    var n = encodeURIComponent(s).length + 4;
-    if (cur.length && len + n > max) {
-      out.push(cur);
-      cur = [];
-      len = 0;
-    }
-    cur.push(s);
-    len += n;
-  });
-  if (cur.length) out.push(cur);
-  return out;
-}
-function transChunk(lines, target) {
-  var url = 'https://clients5.google.com/translate_a/t?client=dict-chrome-ex&sl=auto&tl=' + target +
-    '&q=' + lines.map(encodeURIComponent).join('&q=');
-  return fetchT(url, 15000).then(function (txt) {
-    var j = JSON.parse(txt);
-    if (!Array.isArray(j)) throw new Error('bad');
-    var out = j.map(function (it) { return Array.isArray(it) ? it[0] : String(it); });
-    if (out.length !== lines.length) throw new Error('len');
-    return out;
-  });
-}
-function transOne(line, target) {
-  var url = 'https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=' + target +
-    '&dt=t&q=' + encodeURIComponent(line);
-  return fetchT(url, 12000).then(function (txt) {
-    var j = JSON.parse(txt);
-    var s = '';
-    if (j && j[0]) {
-      j[0].forEach(function (p) { if (p && p[0]) s += p[0]; });
-    }
-    if (!s) throw new Error('empty');
-    return s;
-  });
-}
-function translateLines(lines, target) {
-  var chunks = chunkByLen(lines, 1200);
-  var results = [];
-  var i = 0;
-  function step() {
-    if (i >= chunks.length) return Promise.resolve(results);
-    var chunk = chunks[i++];
-    return transChunk(chunk, target).catch(function () {
-      var failed = false;
-      return Promise.all(chunk.map(function (l) {
-        return transOne(l, target).catch(function () { failed = true; return l; });
-      })).then(function (arr) {
-        if (failed) throw new Error('fail');
-        return arr;
-      });
-    }).then(function (arr) {
-      results = results.concat(arr);
-      return step();
-    });
-  }
-  return step();
-}
-function translateBody(text, target) {
-  var lines = (text || '').split('\n');
-  var payload = [];
-  var meta = [];
-  lines.forEach(function (ln, idx) {
-    var m = ln.match(/^([·•\-]\s*)([\s\S]*)$/);
-    var prefix = m ? m[1] : '';
-    var core = m ? m[2] : ln;
-    if (!core.trim()) return;
-    payload.push(core);
-    meta.push({ idx: idx, prefix: prefix });
-  });
-  if (!payload.length) return Promise.resolve(text || '');
-  return translateLines(payload, target).then(function (arr) {
-    var out = lines.slice();
-    arr.forEach(function (t, k) {
-      out[meta[k].idx] = meta[k].prefix + t;
-    });
-    return out.join('\n');
-  });
-}
-function ensureNoteLangs(note, langs) {
-  var list = langs || ['en', 'ms'];
-  var missing = list.filter(function (l) {
-    return !note[l] || !(note[l].body || '').trim();
-  });
-  if (!missing.length) return Promise.resolve(note);
-  return Promise.all(missing.map(function (l) {
-    return translateBody(note.body || '', l).then(function (body) {
-      var titleSrc = (note.title || '').trim();
-      var titleP = titleSrc ? translateLines([titleSrc], l).catch(function () { return [titleSrc]; }) : Promise.resolve(['']);
-      return titleP.then(function (t) {
-        note[l] = { title: (t[0] || '').replace(/\n/g, ' ').trim(), body: body };
-      });
-    });
-  })).then(function () {
-    saveState();
-    renderNotes();
-    return note;
-  });
-}
-function autoTranslateEditor() {
-  stashEd();
-  var src = (edBuf.zh.body || '').trim() ? 'zh' : ((edBuf.en.body || '').trim() ? 'en' : 'ms');
-  var srcBody = edBuf[src].body || '';
-  var srcTitle = edBuf[src].title || '';
-  if (!srcBody.trim() && !srcTitle.trim()) {
-    showToast('还没内容', '先写一段中文，再点自动翻译。');
-    return;
-  }
-  var targets = ['en', 'ms'].filter(function (l) { return l !== src; });
-  var btn = document.getElementById('autoTrans');
-  btn.textContent = '翻译中…';
-  Promise.all(targets.map(function (l) {
-    return translateBody(srcBody, l).then(function (body) {
-      var titleP = srcTitle ? translateLines([srcTitle], l).catch(function () { return [srcTitle]; }) : Promise.resolve(['']);
-      return titleP.then(function (t) {
-        edBuf[l] = { title: (t[0] || '').trim(), body: body };
-      });
-    });
-  })).then(function () {
-    document.getElementById('noteTitle').value = edBuf[edLang].title || '';
-    document.getElementById('noteBody').value = edBuf[edLang].body || '';
-    btn.textContent = '自动翻译另外两语';
-    showToast('翻译完成', '切到 English / Bahasa Melayu 标签可以手动润色。');
-  }).catch(function () {
-    btn.textContent = '自动翻译另外两语';
-    showToast('翻译失败', '网络或翻译服务不可用，可以手动填写。');
-  });
-}
-function translateAllNotes() {
-  var list = (state.notes[curCom] || []).filter(function (n) {
-    return !(n.en && n.en.body) || !(n.ms && n.ms.body);
-  });
-  if (!list.length) {
-    showToast('都齐了', '这个频道的笔记已经有中文 / English / BM。');
-    return;
-  }
-  var btn = document.getElementById('transAll');
-  btn.disabled = true;
-  var i = 0;
-  function step() {
-    if (i >= list.length) {
-      btn.disabled = false;
-      btn.textContent = '全部翻译';
-      saveState();
-      renderNotes();
-      showToast('翻译完成', '这个频道的笔记都补上了 EN 和 BM。');
-      return;
-    }
-    var n = list[i];
-    btn.textContent = '翻译中 ' + (i + 1) + '/' + list.length;
-    ensureNoteLangs(n).catch(function () {}).then(function () {
-      i++;
-      step();
-    });
-  }
-  step();
-}
 
 /* ===== 存储 ===== */
 function loadState() {
@@ -1297,13 +895,12 @@ function loadState() {
     var raw = localStorage.getItem(KEY);
     if (raw) {
       var s = JSON.parse(raw);
+      delete s.notes; delete s.coms; delete s.dc;
       return {
         tasks: Array.isArray(s.tasks) ? s.tasks : [],
         log: s.log && typeof s.log === 'object' ? s.log : {},
         sessions: typeof s.sessions === 'number' ? s.sessions : 0,
         lastQuote: typeof s.lastQuote === 'number' ? s.lastQuote : -1,
-        notes: s.notes && typeof s.notes === 'object' ? s.notes : {},
-        coms: Array.isArray(s.coms) ? s.coms : null,
         cal: s.cal && typeof s.cal === 'object' ? {
           notes: s.cal.notes && typeof s.cal.notes === 'object' ? s.cal.notes : {},
           days: s.cal.days && typeof s.cal.days === 'object' ? s.cal.days : {},
@@ -1315,13 +912,12 @@ function loadState() {
           running: !!s.timer.running,
           endAt: typeof s.timer.endAt === 'number' ? s.timer.endAt : 0
         } : null,
-        viewLang: s.viewLang === 'en' || s.viewLang === 'ms' ? s.viewLang : 'zh',
         pubWall: Array.isArray(s.pubWall) ? s.pubWall : [],
         taskOpen: s.taskOpen === true
       };
     }
   } catch (e) {}
-  return { tasks: [], log: {}, sessions: 0, lastQuote: -1, notes: {}, coms: null, cal: { notes: {}, days: {}, pass: '' }, timer: null, viewLang: 'zh', pubWall: [], taskOpen: false };
+  return { tasks: [], log: {}, sessions: 0, lastQuote: -1, cal: { notes: {}, days: {}, pass: '' }, timer: null, pubWall: [], taskOpen: false };
 }
 function saveState() {
   try { localStorage.setItem(KEY, JSON.stringify(state)); }
@@ -1465,477 +1061,6 @@ function deleteTask(id) {
   renderTasks();
 }
 
-/* ===== 笔记 ===== */
-function comList() {
-  if (!Array.isArray(state.coms)) {
-    state.coms = COMMUNITIES.map(function (c) { return { id: c.id, cn: c.cn, subs: [] }; });
-  }
-  state.coms.forEach(function (c) { if (!Array.isArray(c.subs)) c.subs = []; });
-  return state.coms;
-}
-function comById(id) {
-  var arr = comList();
-  for (var i = 0; i < arr.length; i++) {
-    if (arr[i].id === id) return arr[i];
-  }
-  return null;
-}
-function subById(cid, sid) {
-  var c = comById(cid);
-  if (!c) return null;
-  for (var i = 0; i < c.subs.length; i++) {
-    if (c.subs[i].id === sid) return c.subs[i];
-  }
-  return null;
-}
-function subNoteCount(cid, sid) {
-  return (state.notes[cid] || []).filter(function (n) { return n.sub === sid; }).length;
-}
-function addSub(cid) {
-  var c = comById(cid);
-  if (!c) return;
-  var name = (prompt('给「' + c.cn + '」建一个子区域，例如：第1周 / 作业 / 课堂练习') || '').trim();
-  if (!name) return;
-  if (name.length > 10) { showToast('名字太长', '10 个字以内就好。'); return; }
-  if (c.subs.some(function (s) { return s.cn === name; })) { showToast('名字重复了', '这个子区域已经存在。'); return; }
-  var sid = 's-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
-  c.subs.push({ id: sid, cn: name });
-  openComs[cid] = true;
-  curCom = cid;
-  curSub = sid;
-  saveState();
-  renderCommunities();
-  renderNotes();
-  updateRecCom();
-  showToast('已新建子区域「' + name + '」', '新笔记会默认保存到这里。');
-}
-function renameSub(cid, sid) {
-  var c = comById(cid);
-  var s = subById(cid, sid);
-  if (!c || !s) return;
-  var name = (prompt('修改子区域名：', s.cn) || '').trim();
-  if (!name || name === s.cn) return;
-  if (name.length > 10) { showToast('名字太长', '10 个字以内就好。'); return; }
-  if (c.subs.some(function (x) { return x.cn === name; })) { showToast('名字重复了', '换一个不一样的名字。'); return; }
-  s.cn = name;
-  saveState();
-  renderCommunities();
-  renderNotes();
-  showToast('子区域已改名', name);
-}
-function removeSub(cid, sid) {
-  var s = subById(cid, sid);
-  if (!s) return;
-  var used = subNoteCount(cid, sid);
-  var msg = used
-    ? '删除子区域「' + s.cn + '」？其中 ' + used + ' 条笔记会移到频道默认分组（笔记本身不会删）。'
-    : '删除子区域「' + s.cn + '」？';
-  if (!confirm(msg)) return;
-  (state.notes[cid] || []).forEach(function (n) { if (n.sub === sid) n.sub = ''; });
-  var c = comById(cid);
-  c.subs = c.subs.filter(function (x) { return x.id !== sid; });
-  if (curSub === sid) curSub = '';
-  saveState();
-  renderCommunities();
-  renderNotes();
-  updateRecCom();
-  showToast('已删除子区域', used ? '相关笔记保留在频道默认分组里。' : '');
-}
-function addCom() {
-  var name = (prompt('给新频道起个名字，例如：速写 / 摄影 / 英语') || '').trim();
-  if (!name) return;
-  if (name.length > 12) { showToast('名字太长', '12 个字以内就好。'); return; }
-  if (comList().some(function (c) { return c.cn === name; })) {
-    showToast('名字重复了', '换一个不一样的频道名。');
-    return;
-  }
-  var id = 'u-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
-  state.coms.push({ id: id, cn: name, subs: [] });
-  curCom = id;
-  curSub = '';
-  searchTerm = '';
-  var si = document.getElementById('noteSearch');
-  if (si) si.value = '';
-  closeEditor();
-  saveState();
-  renderCommunities();
-  renderNotes();
-  updateRecCom();
-  showToast('已新建频道「' + name + '」', '现在可以写第一条笔记了。');
-}
-function removeCom(id) {
-  var list = comList();
-  var c = null;
-  list.forEach(function (x) { if (x.id === id) c = x; });
-  if (!c) return;
-  if (list.length <= 1) { showToast('至少保留一个频道', '先新建一个，再删这个。'); return; }
-  var count = (state.notes[id] || []).length;
-  var msg = count
-    ? '删除频道「' + c.cn + '」？里面 ' + count + ' 条笔记会一起删掉，无法恢复。'
-    : '删除频道「' + c.cn + '」？';
-  if (!confirm(msg)) return;
-  state.coms = list.filter(function (x) { return x.id !== id; });
-  delete state.notes[id];
-  if (curCom === id) curCom = state.coms[0].id;
-  curSub = '';
-  saveState();
-  renderCommunities();
-  renderNotes();
-  updateRecCom();
-  showToast('已删除频道', count ? '该频道的笔记也一起清掉了。' : '');
-}
-function renameCom(id) {
-  var c = comById(id);
-  if (!c) return;
-  var name = (prompt('修改频道名：', c.cn) || '').trim();
-  if (!name || name === c.cn) return;
-  if (name.length > 12) { showToast('名字太长', '12 个字以内就好。'); return; }
-  if (comList().some(function (x) { return x.cn === name; })) {
-    showToast('名字重复了', '换一个不一样的频道名。');
-    return;
-  }
-  c.cn = name;
-  saveState();
-  renderCommunities();
-  renderNotes();
-  updateRecCom();
-  showToast('频道已改名', name);
-}
-function notesOf(cid) {
-  if (!state.notes[cid]) state.notes[cid] = [];
-  return state.notes[cid];
-}
-function fmtDate(ts) {
-  var d = new Date(ts);
-  return d.getFullYear() + '.' + String(d.getMonth() + 1).padStart(2, '0') + '.' + String(d.getDate()).padStart(2, '0');
-}
-
-function renderCommunities() {
-  var box = document.getElementById('nsList');
-  box.innerHTML = '';
-  comList().forEach(function (c) {
-    var b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'ns-item' + (c.id === curCom && !curSub ? ' on' : '');
-
-    var arrow = document.createElement('span');
-    arrow.className = 'ns-arrow';
-    arrow.textContent = openComs[c.id] ? '▾' : '▸';
-    arrow.title = '展开 / 收起子区域';
-
-    var cn = document.createElement('span');
-    cn.className = 'ns-cn';
-    cn.textContent = c.cn;
-
-    var n = document.createElement('span');
-    n.className = 'ns-n';
-    n.textContent = (state.notes[c.id] || []).length;
-
-    var sadd = document.createElement('span');
-    sadd.className = 'ns-sadd';
-    sadd.textContent = '＋';
-    sadd.title = '在这个频道里新建子区域';
-
-    var ren = document.createElement('span');
-    ren.className = 'ns-e';
-    ren.textContent = '✎';
-    ren.title = '修改频道名';
-
-    var del = document.createElement('span');
-    del.className = 'ns-x';
-    del.textContent = '×';
-    del.title = '删除频道';
-
-    b.appendChild(arrow);
-    b.appendChild(cn);
-    b.appendChild(n);
-    b.appendChild(sadd);
-    b.appendChild(ren);
-    b.appendChild(del);
-
-    arrow.addEventListener('click', function (e) {
-      e.stopPropagation();
-      openComs[c.id] = !openComs[c.id];
-      renderCommunities();
-    });
-    sadd.addEventListener('click', function (e) {
-      e.stopPropagation();
-      addSub(c.id);
-    });
-    ren.addEventListener('click', function (e) {
-      e.stopPropagation();
-      renameCom(c.id);
-    });
-    del.addEventListener('click', function (e) {
-      e.stopPropagation();
-      removeCom(c.id);
-    });
-    b.addEventListener('click', function () {
-      if (recOn) stopRec();
-      curCom = c.id;
-      curSub = '';
-      searchTerm = '';
-      document.getElementById('noteSearch').value = '';
-      closeEditor();
-      renderCommunities();
-      renderNotes();
-      updateRecCom();
-    });
-    box.appendChild(b);
-
-    if (openComs[c.id]) {
-      c.subs.forEach(function (s) {
-        var sb = document.createElement('button');
-        sb.type = 'button';
-        sb.className = 'ns-sub' + (c.id === curCom && curSub === s.id ? ' on' : '');
-        var scn = document.createElement('span');
-        scn.className = 'ns-cn';
-        scn.textContent = s.cn;
-        var sn = document.createElement('span');
-        sn.className = 'ns-n';
-        sn.textContent = subNoteCount(c.id, s.id);
-        var sren = document.createElement('span');
-        sren.className = 'ns-e';
-        sren.textContent = '✎';
-        sren.title = '修改子区域名';
-        var sdel = document.createElement('span');
-        sdel.className = 'ns-x';
-        sdel.textContent = '×';
-        sdel.title = '删除子区域';
-        sb.appendChild(scn);
-        sb.appendChild(sn);
-        sb.appendChild(sren);
-        sb.appendChild(sdel);
-        sren.addEventListener('click', function (e) { e.stopPropagation(); renameSub(c.id, s.id); });
-        sdel.addEventListener('click', function (e) { e.stopPropagation(); removeSub(c.id, s.id); });
-        sb.addEventListener('click', function () {
-          if (recOn) stopRec();
-          curCom = c.id;
-          curSub = s.id;
-          searchTerm = '';
-          document.getElementById('noteSearch').value = '';
-          closeEditor();
-          renderCommunities();
-          renderNotes();
-          updateRecCom();
-        });
-        box.appendChild(sb);
-      });
-    }
-  });
-
-  var add = document.createElement('button');
-  add.className = 'ns-add';
-  add.type = 'button';
-  add.textContent = '＋ 新建频道';
-  add.addEventListener('click', addCom);
-  box.appendChild(add);
-}
-
-function renderNotes() {
-  var list = document.getElementById('noteList');
-  var empty = document.getElementById('noteEmpty');
-  list.innerHTML = '';
-
-  var q = searchTerm.trim().toLowerCase();
-  var rows = [];
-
-  if (q) {
-    comList().forEach(function (c) {
-      (state.notes[c.id] || []).forEach(function (n) {
-        var hay = [n.title, n.body, n.en && n.en.body, n.ms && n.ms.body].join(' ').toLowerCase();
-        if (hay.indexOf(q) >= 0) rows.push({ n: n, cid: c.id, sub: n.sub || '' });
-      });
-    });
-    rows.sort(function (a, b) { return b.n.ts - a.n.ts; });
-  } else {
-    notesOf(curCom).slice().sort(function (a, b) { return b.ts - a.ts; }).forEach(function (n) {
-      if (curSub && n.sub !== curSub) return;
-      rows.push({ n: n, cid: curCom, sub: n.sub || '' });
-    });
-  }
-
-  if (!rows.length) {
-    empty.style.display = 'block';
-    document.getElementById('noteEmptyTitle').textContent = q
-      ? '没有找到相关笔记'
-      : (curSub && subById(curCom, curSub) ? '这个子区域还没笔记' : '这个频道还没笔记');
-    return;
-  }
-  empty.style.display = 'none';
-
-  rows.forEach(function (r) {
-    var n = r.n;
-    var c = comById(r.cid);
-    var hasEn = !!(n.en && (n.en.body || '').trim());
-    var hasMs = !!(n.ms && (n.ms.body || '').trim());
-    var miss = [];
-    if (!hasEn) miss.push('EN');
-    if (!hasMs) miss.push('BM');
-
-    var viewTitle = n.title || '无标题';
-    var viewBody = n.body || '';
-    if (viewLang !== 'zh' && n[viewLang] && (n[viewLang].body || '').trim()) {
-      viewTitle = n[viewLang].title || viewTitle;
-      viewBody = n[viewLang].body;
-    }
-
-    var card = document.createElement('article');
-    card.className = 'note';
-    card.dataset.id = String(n.id);
-    card.dataset.cid = r.cid;
-
-    var nh = document.createElement('div');
-    nh.className = 'nh';
-
-    var nt = document.createElement('span');
-    nt.className = 'nt';
-    nt.textContent = viewTitle;
-
-    var nd = document.createElement('span');
-    nd.className = 'nd';
-    nd.textContent = fmtDate(n.ts);
-
-    nh.appendChild(nt);
-    nh.appendChild(nd);
-
-    if (viewBody) {
-      var nb = document.createElement('p');
-      nb.className = 'nb' + (viewBody.length > 110 ? ' clip' : '');
-      nb.textContent = viewBody;
-      card.appendChild(nb);
-    }
-
-    if (n.imgs && n.imgs.length) {
-      var box = document.createElement('div');
-      box.className = 'nimgs';
-      n.imgs.forEach(function (src, i) {
-        var img = document.createElement('img');
-        img.className = 'nimg';
-        img.src = src;
-        img.alt = '笔记配图 ' + (i + 1);
-        img.dataset.i = String(i);
-        box.appendChild(img);
-      });
-      card.appendChild(box);
-    }
-
-    var nf = document.createElement('div');
-    nf.className = 'nf';
-
-    var ncm = document.createElement('span');
-    ncm.className = 'ncm';
-    var sn = r.sub ? subById(r.cid, r.sub) : null;
-    ncm.textContent = c ? (c.cn + (sn ? ' · ' + sn.cn : '')) : '其他';
-
-    var tag = document.createElement('span');
-    if (miss.length) {
-      tag.className = 'ntag miss';
-      tag.textContent = '缺 ' + miss.join(' + ');
-    } else {
-      tag.className = 'ntag';
-      tag.textContent = '中 · EN · BM';
-    }
-
-    var sp = document.createElement('span');
-    sp.className = 'sp';
-
-    var tr = document.createElement('button');
-    tr.className = 'tr';
-    tr.textContent = miss.length ? '翻译' : '重译';
-
-    var ne = document.createElement('button');
-    ne.className = 'ne';
-    ne.textContent = '编辑';
-
-    var nx = document.createElement('button');
-    nx.className = 'nx';
-    nx.textContent = '删除';
-    nx.dataset.confirm = '0';
-
-    nf.appendChild(ncm);
-    nf.appendChild(tag);
-    nf.appendChild(sp);
-    nf.appendChild(tr);
-    nf.appendChild(ne);
-    nf.appendChild(nx);
-
-    card.appendChild(nh);
-    card.appendChild(nf);
-    list.appendChild(card);
-  });
-}
-
-/* ===== 编辑器（三语） ===== */
-var edBuf = { zh: { title: '', body: '' }, en: { title: '', body: '' }, ms: { title: '', body: '' } };
-var edImgs = [];
-var edLang = 'zh';
-
-function renderEdImgs() {
-  var box = document.getElementById('edImgs');
-  var nlab = document.getElementById('noteImgN');
-  box.innerHTML = '';
-  nlab.textContent = edImgs.length ? edImgs.length + ' 张图 · 点 × 移除' : '';
-  edImgs.forEach(function (src, i) {
-    var chip = document.createElement('div');
-    chip.className = 'ed-chip';
-    var im = document.createElement('img');
-    im.src = src;
-    im.alt = '配图 ' + (i + 1);
-    var del = document.createElement('button');
-    del.type = 'button';
-    del.textContent = '×';
-    del.dataset.i = String(i);
-    chip.appendChild(im);
-    chip.appendChild(del);
-    box.appendChild(chip);
-  });
-}
-
-function noteCompressImage(file, cb) {
-  if (!file || String(file.type).indexOf('image/') !== 0) {
-    showToast('这不是图片', '请选择 PNG / JPG / 截图。');
-    return;
-  }
-  var done = function (bmp) {
-    var MAX = 1100;
-    var iw = bmp.width || bmp.videoWidth;
-    var ih = bmp.height || bmp.videoHeight;
-    var sc = Math.min(MAX / Math.max(iw, ih), 1);
-    var w = Math.max(1, Math.round(iw * sc));
-    var h = Math.max(1, Math.round(ih * sc));
-    var cv = document.createElement('canvas');
-    cv.width = w;
-    cv.height = h;
-    var cx = cv.getContext('2d');
-    cx.drawImage(bmp, 0, 0, w, h);
-    try { cb(cv.toDataURL('image/jpeg', 0.76)); }
-    catch (e) { cb(null); showToast('这张图存不下来', '换一张小一点的图试试。'); }
-    if (bmp.close) bmp.close();
-  };
-  if (window.createImageBitmap) {
-    createImageBitmap(file, { imageOrientation: 'from-image' }).then(done).catch(function () {
-      var fr = new FileReader();
-      fr.onload = function () {
-        var im = new Image();
-        im.onload = function () { done(im); };
-        im.onerror = function () { showToast('这张图读不出来', '换一张试试。'); };
-        im.src = fr.result;
-      };
-      fr.readAsDataURL(file);
-    });
-  } else {
-    var fr2 = new FileReader();
-    fr2.onload = function () {
-      var im2 = new Image();
-      im2.onload = function () { done(im2); };
-      im2.onerror = function () { showToast('这张图读不出来', '换一张试试。'); };
-      im2.src = fr2.result;
-    };
-    fr2.readAsDataURL(file);
-  }
-}
-
 function openImgBox(src) {
   var box = document.getElementById('imgBox');
   box.querySelector('img').src = src;
@@ -1944,158 +1069,6 @@ function openImgBox(src) {
 function closeImgBox() {
   document.getElementById('imgBox').classList.remove('open');
 }
-var ED_PH = {
-  zh: { t: '标题，例如：版式作业评分标准', b: '记下老师原话、deadline、评分点、参考链接……' },
-  en: { t: 'Title in English', b: 'English version — 可手动修改，也可点右上「自动翻译」。' },
-  ms: { t: 'Tajuk dalam Bahasa Melayu', b: 'Versi Bahasa Melayu — boleh edit sendiri atau guna terjemahan automatik.' }
-};
-
-function stashEd() {
-  edBuf[edLang] = {
-    title: document.getElementById('noteTitle').value.trim(),
-    body: document.getElementById('noteBody').value
-  };
-}
-function setEdLang(lang, keep) {
-  if (!keep) stashEd();
-  edLang = lang;
-  document.getElementById('noteTitle').value = edBuf[lang].title || '';
-  document.getElementById('noteBody').value = edBuf[lang].body || '';
-  document.getElementById('noteTitle').placeholder = ED_PH[lang].t;
-  document.getElementById('noteBody').placeholder = ED_PH[lang].b;
-  document.querySelectorAll('.ed-tab').forEach(function (b) {
-    b.classList.toggle('on', b.dataset.el === lang);
-  });
-}
-function openNoteEditor(n) {
-  editId = n ? n.id : null;
-  edBuf = {
-    zh: { title: n ? (n.title || '') : '', body: n ? (n.body || '') : '' },
-    en: { title: (n && n.en && n.en.title) || '', body: (n && n.en && n.en.body) || '' },
-    ms: { title: (n && n.ms && n.ms.title) || '', body: (n && n.ms && n.ms.body) || '' }
-  };
-  edImgs = n && Array.isArray(n.imgs) ? n.imgs.slice() : [];
-  renderEdImgs();
-  var ed = document.getElementById('editor');
-  ed.classList.add('open');
-  setEdLang('zh', true);
-  var c = comById(curCom);
-  var sel = document.getElementById('edSub');
-  sel.innerHTML = '';
-  var opt0 = document.createElement('option');
-  opt0.value = '';
-  opt0.textContent = '默认分组（不分子区域）';
-  sel.appendChild(opt0);
-  if (c) c.subs.forEach(function (s) {
-    var o = document.createElement('option');
-    o.value = s.id;
-    o.textContent = s.cn;
-    sel.appendChild(o);
-  });
-  var wantSub = n ? (n.sub || '') : curSub;
-  if (wantSub && !subById(curCom, wantSub)) {
-    var ox = document.createElement('option');
-    ox.value = wantSub;
-    ox.textContent = '（旧分组）';
-    sel.appendChild(ox);
-  }
-  sel.value = wantSub;
-  var sn = sel.value ? subById(curCom, sel.value) : null;
-  document.getElementById('edHint').textContent = '保存到：' + (c ? c.cn : '—') + (sn ? ' · ' + sn.cn : '');
-  ed.scrollIntoView({ behavior: 'smooth', block: 'center' });
-  setTimeout(function () {
-    document.getElementById('noteTitle').focus();
-  }, 220);
-}
-function closeEditor() {
-  editId = null;
-  edBuf = { zh: { title: '', body: '' }, en: { title: '', body: '' }, ms: { title: '', body: '' } };
-  edImgs = [];
-  renderEdImgs();
-  document.getElementById('editor').classList.remove('open');
-}
-function saveNote() {
-  stashEd();
-  var zhTitle = (edBuf.zh.title || '').trim();
-  var zhBody = (edBuf.zh.body || '').trim();
-  var enBody = (edBuf.en.body || '').trim();
-  var msBody = (edBuf.ms.body || '').trim();
-  var title = zhTitle || (edBuf.en.title || '').trim() || (edBuf.ms.title || '').trim();
-  var body = zhBody || enBody || msBody;
-  if (!title && !body && !edImgs.length) {
-    showToast('还没写内容', '至少写一句重点或加一张图，再保存。');
-    return;
-  }
-
-  var note = null;
-  if (editId) {
-    comList().forEach(function (c) {
-      (state.notes[c.id] || []).forEach(function (x) {
-        if (x.id === editId) note = x;
-      });
-    });
-  }
-
-  if (note) {
-    note.title = title || '无标题';
-    note.body = body;
-    note.ts = Date.now();
-    note.en = { title: (edBuf.en.title || '').trim(), body: edBuf.en.body || '' };
-    note.ms = { title: (edBuf.ms.title || '').trim(), body: edBuf.ms.body || '' };
-    note.imgs = edImgs.slice();
-    note.sub = document.getElementById('edSub').value || '';
-    showToast('已更新', '这条笔记改好了。');
-  } else {
-    note = {
-      id: Date.now(), title: title || '无标题', body: body, ts: Date.now(),
-      sub: document.getElementById('edSub').value || '',
-      imgs: edImgs.slice(),
-      en: { title: (edBuf.en.title || '').trim(), body: edBuf.en.body || '' },
-      ms: { title: (edBuf.ms.title || '').trim(), body: edBuf.ms.body || '' }
-    };
-    notesOf(curCom).unshift(note);
-    var sc = comById(curCom);
-    var ss = note.sub ? subById(curCom, note.sub) : null;
-    showToast('已保存到「' + (sc ? sc.cn : '笔记') + (ss ? ' · ' + ss.cn : '') + '」', title || body.slice(0, 20));
-  }
-
-  document.getElementById('noteTitle').value = '';
-  document.getElementById('noteBody').value = '';
-  closeEditor();
-  saveState();
-  renderCommunities();
-  renderNotes();
-
-  var need = [];
-  if (!(note.en.body || '').trim()) need.push('en');
-  if (!(note.ms.body || '').trim()) need.push('ms');
-  if (need.length) {
-    ensureNoteLangs(note, need).then(function () {
-      showToast('三语版已生成', '中 / English / Bahasa Melayu 齐了，右上角可切换查看。');
-    }).catch(function () {
-      showToast('翻译没成功', '内容已保存，可点这条笔记上的「翻译」重试。');
-    });
-  }
-}
-function removeNote(id, cid, btn) {
-  if (btn.dataset.confirm !== '1') {
-    btn.dataset.confirm = '1';
-    btn.textContent = '确认删除';
-    setTimeout(function () {
-      if (btn.isConnected) {
-        btn.dataset.confirm = '0';
-        btn.textContent = '删除';
-      }
-    }, 3000);
-    return;
-  }
-  state.notes[cid] = (state.notes[cid] || []).filter(function (n) { return n.id !== id; });
-  saveState();
-  renderCommunities();
-  renderNotes();
-  showToast('已删除', '这条笔记不会再出现了。');
-}
-
 /* ===== 渲染：战绩 ===== */
 function streak() {
   var n = 0;
@@ -2344,7 +1317,34 @@ var HOLIDAYS = [
   {date:'2026-09-16',type:'fed',zh:'马来西亚日',ms:'Malaysia Day'},
   {date:'2026-11-08',type:'fed',zh:'屠妖节',ms:'Deepavali'},
   {date:'2026-11-09',type:'fed',zh:'屠妖节补假·除砂拉越',ms:'Deepavali replacement'},
-  {date:'2026-12-25',type:'fed',zh:'圣诞节',ms:'Christmas Day'}
+  {date:'2026-12-25',type:'fed',zh:'圣诞节',ms:'Christmas Day'},
+  /* ===== 2027 年（依据首相署 BKPP 官方日程；开斋节 / 哈芝节 / 屠妖节为观月暂定日期，临近可能微调） ===== */
+  {date:'2027-01-01',type:'fed',zh:'元旦',ms:"New Year's Day"},
+  {date:'2027-01-22',type:'state',zh:'大宝森节（部分州）',ms:"Thaipusam"},
+  {date:'2027-02-01',type:'state',zh:'联邦直辖区日',ms:'Federal Territory Day'},
+  {date:'2027-02-06',type:'fed',zh:'农历新年·初一',ms:'Chinese New Year'},
+  {date:'2027-02-07',type:'fed',zh:'农历新年·初二',ms:'CNY Day 2'},
+  {date:'2027-02-08',type:'state',zh:'斋月首日·柔佛/吉打',ms:'Awal Ramadan'},
+  {date:'2027-02-24',type:'state',zh:'古兰经降示节（部分州）',ms:'Nuzul Al-Quran'},
+  {date:'2027-03-10',type:'fed',zh:'开斋节·第一天',ms:'Hari Raya Aidilfitri'},
+  {date:'2027-03-11',type:'fed',zh:'开斋节·第二天',ms:'Aidilfitri Day 2'},
+  {date:'2027-03-12',type:'state',zh:'开斋节第三天·马六甲',ms:'Raya Day 3 (Melaka)'},
+  {date:'2027-03-26',type:'state',zh:'耶稣受难日·沙巴/砂拉越',ms:'Good Friday'},
+  {date:'2027-05-01',type:'fed',zh:'劳动节',ms:'Labour Day'},
+  {date:'2027-05-17',type:'fed',zh:'哈芝节（宰牲节）',ms:'Hari Raya Haji'},
+  {date:'2027-05-18',type:'state',zh:'哈芝节第二天·部分州',ms:'Haji Day 2'},
+  {date:'2027-05-20',type:'fed',zh:'卫塞节',ms:'Wesak Day'},
+  {date:'2027-05-30',type:'state',zh:'丰收节·沙巴/纳闽',ms:'Pesta Kaamatan'},
+  {date:'2027-05-31',type:'state',zh:'丰收节·第二天',ms:'Kaamatan Day 2'},
+  {date:'2027-06-01',type:'state',zh:'达雅丰收节·砂拉越',ms:'Gawai Dayak'},
+  {date:'2027-06-02',type:'state',zh:'达雅丰收节·第二天',ms:'Gawai Dayak Day 2'},
+  {date:'2027-06-06',type:'fed',zh:'伊斯兰新年',ms:'Awal Muharram'},
+  {date:'2027-06-07',type:'fed',zh:'最高元首诞辰',ms:"Agong's Birthday"},
+  {date:'2027-08-15',type:'fed',zh:'先知诞辰',ms:'Maulidur Rasul'},
+  {date:'2027-08-31',type:'fed',zh:'国庆日（独立日）',ms:'Hari Kebangsaan'},
+  {date:'2027-09-16',type:'fed',zh:'马来西亚日',ms:'Malaysia Day'},
+  {date:'2027-10-28',type:'fed',zh:'屠妖节（除砂拉越）',ms:'Deepavali'},
+  {date:'2027-12-25',type:'fed',zh:'圣诞节',ms:'Christmas Day'}
 ];
 var CAL_AUTH_KEY = 'su_cal_auth_v1';
 var calView = new Date(); calView.setDate(1);
@@ -2773,7 +1773,7 @@ document.getElementById('calFile').addEventListener('change', function () {
     if (focusMode) {
       showToast('请先注册或登录', '登录后才能输入和记录内容。');
     } else {
-      showToast('请先注册或登录', '登录后才能使用任务、笔记、日历、画板等功能。');
+      showToast('请先注册或登录', '登录后才能使用任务、日历、画板等功能。');
     }
     if (t && t.blur) { try { t.blur(); } catch (_) {} }
   }
@@ -2818,204 +1818,6 @@ function chime() {
   } catch (e) {}
 }
 
-/* ===== 语音记录（中英同录、原文照录） ===== */
-var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-var recOn = false;
-var recList = [];
-var recTimer = null;
-var recSec = 0;
-var recItems = [];
-var recLangs = { zh: true, en: true };
-
-function normLine(t) {
-  return (t || '').toLowerCase().replace(/[\s，。！？、,.!?;：:~～·…\-—]/g, '');
-}
-function updateRecCom() {
-  var el = document.getElementById('recCom');
-  var c = comById(curCom);
-  var s = curSub ? subById(curCom, curSub) : null;
-  if (el) el.textContent = c ? (c.cn + (s ? ' · ' + s.cn : '')) : '—';
-}
-function setRecUI(on) {
-  var dot = document.getElementById('recDot');
-  var btn = document.getElementById('recBtn');
-  var state = document.getElementById('recState');
-  dot.classList.toggle('on', on);
-  btn.textContent = on ? '停止录音' : '开始录音';
-  state.textContent = on ? '正在录音 · 中英实时转写' : '语音记录 · 已停止';
-}
-function renderRec() {
-  var box = document.getElementById('recLines');
-  var ph = document.getElementById('recPh');
-  box.querySelectorAll('.rec-item').forEach(function (n) { n.remove(); });
-  if (!recItems.length) {
-    if (ph) ph.style.display = 'block';
-  } else {
-    if (ph) ph.style.display = 'none';
-    recItems.forEach(function (it, idx) {
-      var row = document.createElement('div');
-      row.className = 'rec-item';
-      row.dataset.idx = String(idx);
-
-      var tag = document.createElement('span');
-      tag.className = 'rl-tag';
-      tag.textContent = '语音';
-
-      var txt = document.createElement('span');
-      txt.className = 'rl-txt';
-      txt.textContent = it.text;
-
-      var del = document.createElement('button');
-      del.className = 'rl-del';
-      del.type = 'button';
-      del.textContent = '×';
-      del.title = '删除这句';
-
-      row.appendChild(tag);
-      row.appendChild(txt);
-      row.appendChild(del);
-      box.appendChild(row);
-    });
-    box.scrollTop = box.scrollHeight;
-  }
-  document.getElementById('recNoteN').textContent = recItems.length;
-}
-function addRecItem(text) {
-  var t = (text || '').trim();
-  if (t.length < 2) return;
-  var key = normLine(t);
-  if (!key) return;
-  for (var i = Math.max(0, recItems.length - 6); i < recItems.length; i++) {
-    if (normLine(recItems[i].text) === key) return;
-  }
-  recItems.push({ text: t });
-  renderRec();
-}
-function renderRecInterim() {
-  var parts = recList.map(function (r) { return r._interim || ''; }).filter(Boolean);
-  document.getElementById('recInterim').textContent = parts.join(' ');
-}
-function makeRecognizer(locale, tag) {
-  var r = new SR();
-  r.lang = locale;
-  r.continuous = true;
-  r.interimResults = true;
-  r._interim = '';
-  r.onresult = function (e) {
-    var interim = '';
-    for (var i = e.resultIndex; i < e.results.length; i++) {
-      var res = e.results[i];
-      if (res.isFinal) addRecItem(res[0].transcript);
-      else interim += res[0].transcript;
-    }
-    r._interim = interim;
-    renderRecInterim();
-  };
-  r.onerror = function (e) {
-    var err = e.error;
-    if (err === 'not-allowed' || err === 'service-not-allowed') {
-      showToast('麦克风被拒绝', '请在地址栏允许麦克风，再点一次「开始录音」。');
-      stopRec();
-    } else if (err === 'network') {
-      showToast('识别服务连不上', '换个网络重试，或用「粘贴现成文字」。');
-    } else if (err === 'audio-capture') {
-      showToast('找不到麦克风', '检查一下设备，再试一次。');
-    }
-  };
-  r.onend = function () {
-    if (recOn && recLangs[tag]) {
-      try { r.start(); } catch (err) {}
-    }
-  };
-  recList.push(r);
-  return r;
-}
-function startRec() {
-  if (recOn) return;
-  if (!SR) {
-    document.getElementById('recPaste').classList.add('open');
-    showToast('这台设备不支持实时转写', '可以点「粘贴现成文字」，照样能生成草稿。');
-    return;
-  }
-  if (!recLangs.zh && !recLangs.en) {
-    showToast('请至少选一种语言', '点亮「中文」或「EN」再开始录音。');
-    return;
-  }
-  try {
-    recList = [];
-    if (recLangs.zh) makeRecognizer('zh-CN', 'zh');
-    if (recLangs.en) makeRecognizer('en-US', 'en');
-    recList.forEach(function (r) { try { r.start(); } catch (err) {} });
-    recOn = true;
-    recSec = 0;
-    document.getElementById('recTime').textContent = '00:00';
-    document.getElementById('recInterim').textContent = '';
-    setRecUI(true);
-    clearInterval(recTimer);
-    recTimer = setInterval(function () {
-      recSec++;
-      document.getElementById('recTime').textContent = fmt(recSec);
-    }, 1000);
-  } catch (err) {
-    showToast('启动失败', '再点一次「开始录音」，或改用粘贴文字。');
-  }
-}
-function stopRec() {
-  recOn = false;
-  clearInterval(recTimer);
-  recTimer = null;
-  recList.forEach(function (r) { try { r.stop(); } catch (e) {} });
-  recList = [];
-  setRecUI(false);
-  document.getElementById('recInterim').textContent = '';
-}
-function openRecPanel() {
-  var p = document.getElementById('recPanel');
-  p.classList.add('open');
-  updateRecCom();
-  renderRec();
-  p.scrollIntoView({ behavior: 'smooth', block: 'center' });
-}
-function closeRecPanel() {
-  if (recOn) stopRec();
-  document.getElementById('recPanel').classList.remove('open');
-}
-function splitPaste(txt) {
-  return txt.split(/[\n。！？!?；;]+/).map(function (s) { return s.trim(); }).filter(function (s) { return s.length > 1; });
-}
-function organizeSpeech() {
-  var paste = document.getElementById('recPaste').value.trim();
-  var source = recItems.slice();
-  if (paste) {
-    source = splitPaste(paste).map(function (t) { return { text: t }; });
-  }
-  if (!source.length) {
-    showToast('还没有内容', '先录一段，或把文字粘进来。');
-    return;
-  }
-  var seen = {};
-  var lines = [];
-  source.forEach(function (it) {
-    var s = (it.text || '').trim();
-    if (!s || seen[s]) return;
-    seen[s] = 1;
-    lines.push(s);
-  });
-  if (!lines.length) {
-    showToast('没有可用文字', '再录一段，或检查粘贴内容。');
-    return;
-  }
-  var d = new Date();
-  var stamp = (d.getMonth() + 1) + '.' + String(d.getDate()).padStart(2, '0');
-
-  var c = comById(curCom);
-  var cname = c ? c.cn : '笔记';
-  openNoteEditor(null);
-  document.getElementById('noteTitle').value = cname + ' · 语音记录 ' + stamp;
-  document.getElementById('noteBody').value = lines.join('\n');
-  showToast('已生成草稿 ' + lines.length + ' 句', '原文照录、未做重点筛选；确认后点保存，会自动补上 EN / BM。');
-}
-
 /* ===== 跨设备同步码 ===== */
 var syncMode = 'export';
 
@@ -3037,13 +1839,13 @@ function openSync(mode) {
   var isExp = mode === 'export';
   document.getElementById('syncTitle').textContent = isExp ? '导出同步码' : '导入同步码';
   document.getElementById('syncTip').textContent = isExp
-    ? '复制下面这串码，到另一台设备打开同一页，点「导入同步码」粘贴进去，任务、笔记、战绩就会合并过去。'
-    : '把另一台设备导出的那串码粘进来再点「合并进来」。同一天的专注分钟取多的那边，任务和笔记重复的会自动去掉。';
+    ? '复制下面这串码，到另一台设备打开同一页，点「导入同步码」粘贴进去，任务、战绩就会合并过去。'
+    : '把另一台设备导出的那串码粘进来再点「合并进来」。同一天的专注分钟取多的那边，重复任务会自动去掉。';
   document.getElementById('syncCopy').style.display = isExp ? '' : 'none';
   document.getElementById('syncOk').style.display = isExp ? 'none' : '';
   if (isExp) {
     var snap = {};
-    Object.keys(state).forEach(function (k) { if (k !== 'coms') snap[k] = state[k]; });
+    Object.keys(state).forEach(function (k) { snap[k] = state[k]; });
     box.value = 'SUF1.' + b64enc(JSON.stringify(snap));
     box.focus();
     box.select();
@@ -3092,23 +1894,6 @@ function mergeState(raw) {
     });
   });
 
-  state.notes = state.notes || {};
-  var incNotes = inc.notes || {};
-  var newNotes = 0;
-  Object.keys(incNotes).forEach(function (ch) {
-    if (!comById(ch)) return;
-    if (!state.notes[ch]) state.notes[ch] = [];
-    var ids = {};
-    state.notes[ch].forEach(function (n) { ids[n.id] = 1; });
-    (incNotes[ch] || []).forEach(function (n) {
-      if (!n || !n.id || ids[n.id]) return;
-      ids[n.id] = 1;
-      newNotes += 1;
-      state.notes[ch].push(n);
-    });
-    state.notes[ch].sort(function (a, b) { return (b.ts || 0) - (a.ts || 0); });
-  });
-
   state.cal = state.cal || { notes: {}, pass: '' };
   var incCal = inc.cal || {};
   if (incCal.pass && !state.cal.pass) state.cal.pass = incCal.pass;
@@ -3120,7 +1905,7 @@ function mergeState(raw) {
 
   state.sessions = Math.max(state.sessions || 0, inc.sessions || 0);
   saveState();
-  return { min: addedMin, tasks: newTasks, notes: newNotes, calNotes: calAdded };
+  return { min: addedMin, tasks: newTasks, calNotes: calAdded };
 }
 
 document.getElementById('expBtn').addEventListener('click', function () { openSync('export'); });
@@ -3160,9 +1945,8 @@ document.getElementById('syncOk').addEventListener('click', function () {
     var r = mergeState(raw);
     closeSync();
     renderTasks();
-    renderNotes();
     renderStats();
-    showToast('已合并', '新增 ' + r.notes + ' 条笔记、' + r.tasks + ' 条任务、' + r.calNotes + ' 条日历备注，补上 ' + r.min + ' 分钟专注。');
+    showToast('已合并', '新增 ' + r.tasks + ' 条任务、' + r.calNotes + ' 条日历备注，补上 ' + r.min + ' 分钟专注。');
   } catch (e) {
     showToast('这串码读不出来', '检查是否复制完整，开头应该是 SUF1.。');
   }
@@ -3201,11 +1985,6 @@ function wrapText(g, text, x, y, maxW, lh) {
   }
   if (line) g.fillText(line, x, yy);
   return yy;
-}
-function countNotes() {
-  var n = 0;
-  Object.keys(state.notes || {}).forEach(function (k) { n += (state.notes[k] || []).length; });
-  return n;
 }
 function drawShare() {
   var W = 1080, H = 1440;
@@ -3307,8 +2086,7 @@ function drawShare() {
 
   var cells = [
     ['本周专注', weekSum + ' 分钟'],
-    ['累计专注', allSum + ' 分钟'],
-    ['笔记条数', countNotes() + ' 条']
+    ['累计专注', allSum + ' 分钟']
   ];
   g.save();
   g.shadowColor = 'rgba(43,43,43,.05)';
@@ -3319,7 +2097,7 @@ function drawShare() {
   g.fill();
   g.restore();
 
-  var cellW = 920 / 3;
+  var cellW = 920 / 2;
   cells.forEach(function (cl, ci) {
     var cx = pad + ci * cellW + 40;
     if (ci > 0) {
@@ -4588,30 +3366,6 @@ document.getElementById('clearDone').addEventListener('click', function () {
   if (before !== state.tasks.length) showToast('已清空', '做过的事留在战绩里，清单轻装上阵。');
 });
 
-document.getElementById('newNoteBtn').addEventListener('click', function () { openNoteEditor(null); });
-document.getElementById('noteImgBtn').addEventListener('click', function () {
-  document.getElementById('noteFile').click();
-});
-document.getElementById('noteFile').addEventListener('change', function (e) {
-  var files = Array.prototype.slice.call(e.target.files || []);
-  e.target.value = '';
-  if (!files.length) return;
-  var i = 0;
-  (function next() {
-    if (i >= files.length) return;
-    noteCompressImage(files[i], function (d) {
-      if (d) { edImgs.push(d); renderEdImgs(); }
-      i++;
-      next();
-    });
-  })();
-});
-document.getElementById('edImgs').addEventListener('click', function (e) {
-  var b = e.target.closest('.ed-chip button');
-  if (!b) return;
-  edImgs.splice(Number(b.dataset.i), 1);
-  renderEdImgs();
-});
 document.getElementById('imgBox').addEventListener('click', function (e) {
   if (e.target === this || e.target.tagName === 'IMG') closeImgBox();
 });
@@ -4619,148 +3373,6 @@ document.addEventListener('keydown', function (e) {
   if (e.key === 'Escape') closeImgBox();
 });
 
-/* 语音记录 */
-document.getElementById('voiceBtn').addEventListener('click', openRecPanel);
-document.getElementById('recClose').addEventListener('click', closeRecPanel);
-document.getElementById('recBtn').addEventListener('click', function () {
-  if (recOn) stopRec();
-  else startRec();
-});
-document.getElementById('recOrganize').addEventListener('click', organizeSpeech);
-document.getElementById('pasteToggle').addEventListener('click', function () {
-  var ta = document.getElementById('recPaste');
-  ta.classList.toggle('open');
-  if (ta.classList.contains('open')) ta.focus();
-});
-document.querySelector('.rec-lang').addEventListener('click', function (e) {
-  var b = e.target.closest('.lang');
-  if (!b) return;
-  if (recOn) {
-    showToast('先停止录音', '语言开关会在下次录音时生效。');
-    return;
-  }
-  var tag = b.dataset.lang;
-  recLangs[tag] = !recLangs[tag];
-  if (!recLangs.zh && !recLangs.en) {
-    recLangs[tag] = true;
-    showToast('至少保留一种语言', '中文和 EN 可以同时点亮。');
-    return;
-  }
-  b.classList.toggle('on', recLangs[tag]);
-});
-document.getElementById('recLines').addEventListener('click', function (e) {
-  var del = e.target.closest('.rl-del');
-  var row = e.target.closest('.rec-item');
-  if (!row) return;
-  var idx = Number(row.dataset.idx);
-  if (!recItems[idx]) return;
-  if (del) {
-    recItems.splice(idx, 1);
-    renderRec();
-  }
-});
-document.getElementById('recClearAll').addEventListener('click', function () {
-  if (recOn) stopRec();
-  var pasteEl = document.getElementById('recPaste');
-  if (!recItems.length && !pasteEl.value.trim()) {
-    showToast('已是空白', '当前没有可清空的语音内容。');
-    return;
-  }
-  if (!confirm('清空当前这段语音和粘贴文字？已整理保存进笔记的内容不受影响。')) return;
-  recItems = [];
-  pasteEl.value = '';
-  renderRec();
-  showToast('已重置', '语音列表和粘贴框已清空。');
-});
-document.getElementById('saveNoteBtn').addEventListener('click', saveNote);
-document.getElementById('cancelNoteBtn').addEventListener('click', closeEditor);
-document.getElementById('edTabs').addEventListener('click', function (e) {
-  var b = e.target.closest('.ed-tab');
-  if (!b || b.dataset.el === edLang) return;
-  stashEd();
-  setEdLang(b.dataset.el, true);
-});
-document.getElementById('autoTrans').addEventListener('click', autoTranslateEditor);
-document.getElementById('transAll').addEventListener('click', translateAllNotes);
-document.getElementById('viewLang').addEventListener('click', function (e) {
-  var b = e.target.closest('.vl');
-  if (!b) return;
-  viewLang = b.dataset.vl;
-  state.viewLang = viewLang;
-  saveState();
-  document.querySelectorAll('.vl').forEach(function (x) {
-    x.classList.toggle('on', x.dataset.vl === viewLang);
-  });
-  renderNotes();
-});
-document.getElementById('noteSearch').addEventListener('input', function (e) {
-  searchTerm = e.target.value;
-  renderNotes();
-});
-document.getElementById('noteBody').addEventListener('keydown', function (e) {
-  if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') saveNote();
-});
-document.getElementById('noteList').addEventListener('click', function (e) {
-  var card = e.target.closest('.note');
-  if (!card) return;
-  var id = Number(card.dataset.id);
-  var cid = card.dataset.cid;
-
-  var del = e.target.closest('.nx');
-  if (del) { removeNote(id, cid, del); return; }
-
-  var tr = e.target.closest('.tr');
-  if (tr) {
-    var target = null;
-    comList().forEach(function (c) {
-      (state.notes[c.id] || []).forEach(function (n) { if (n.id === id) target = n; });
-    });
-    if (!target) return;
-    var label = tr.textContent;
-    tr.classList.add('busy');
-    tr.textContent = '翻译中…';
-    ensureNoteLangs(target).then(function () {
-      showToast('翻译完成', 'English 和 Bahasa Melayu 都生成好了。');
-    }).catch(function () {
-      showToast('翻译失败', '检查网络后点「翻译」再试一次。');
-    }).then(function () {
-      tr.classList.remove('busy');
-      tr.textContent = label;
-      renderNotes();
-    });
-    return;
-  }
-
-  if (e.target.closest('.ne')) {
-    var found = null;
-    comList().forEach(function (c) {
-      (state.notes[c.id] || []).forEach(function (n) { if (n.id === id) found = n; });
-    });
-    if (!found) return;
-    curSub = found.sub || '';
-    if (cid !== curCom) {
-      curCom = cid;
-      searchTerm = '';
-      document.getElementById('noteSearch').value = '';
-      renderCommunities();
-      renderNotes();
-    }
-    openNoteEditor(found);
-    return;
-  }
-
-  if (e.target.closest('.nimg')) {
-    openImgBox(e.target.closest('.nimg').src);
-    return;
-  }
-
-  if (e.target.closest('.nb')) {
-    var nb = e.target.closest('.nb');
-    if (nb.classList.contains('clip') || nb.scrollHeight > nb.clientHeight + 2) {
-      nb.classList.toggle('clip');
-    }
-  }
-});
 
 document.getElementById('modes').addEventListener('click', function (e) {
   var b = e.target.closest('.mode');
@@ -5188,9 +3800,9 @@ function initAuth() {
     document.body.classList.add('auth-lock');
     if (gate) gate.style.display = 'flex';
     // 未登录：禁用主要输入与操作控件，点击/聚焦一律回到登录门（捕获拦截器兜底其余控件）
-    ['mkDate', 'mkMin', 'bdSize', 'taskInput', 'noteSearch', 'recPaste', 'noteTitle', 'noteBody', 'skSearch', 'syncCode', 'edSub', 'wallText', 'recTitle', 'recDetail', 'recTime', 'recAllDay']
+    ['mkDate', 'mkMin', 'bdSize', 'taskInput', 'skSearch', 'syncCode', 'wallText', 'recTitle', 'recDetail', 'recTime', 'recAllDay']
       .forEach(function (id) { var el = document.getElementById(id); if (el) el.disabled = true; });
-    ['addBtn', 'newNoteBtn', 'recBtn', 'recClearAll', 'icsBtn', 'calImport', 'recAdd', 'noteImgBtn', 'wallPick', 'wallPost', 'wallRefresh']
+    ['addBtn', 'icsBtn', 'calImport', 'recAdd', 'wallPick', 'wallPost', 'wallRefresh']
       .forEach(function (id) { var el = document.getElementById(id); if (el) el.disabled = true; });
   }
   var lo = document.getElementById('logoutBtn');
@@ -5293,12 +3905,6 @@ initAuth();
 renderHeader();
 renderTags();
 renderTasks();
-renderCommunities();
-renderNotes();
-updateRecCom();
-document.querySelectorAll('.vl').forEach(function (x) {
-  x.classList.toggle('on', x.dataset.vl === viewLang);
-});
 renderStats();
 initSkChips();
 renderSk();
